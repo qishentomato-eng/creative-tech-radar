@@ -537,8 +537,9 @@ def _headline(h: dict, idx: int) -> str:
 {_img(lead['thumbnail'], lead.get('thumbnail_fallback',''), lead['title'])}
 {f'<span class="hf-play">{PLAY_SVG}</span>' if lead.get('embed') else ''}
 </div>""" if lead.get("thumbnail") else _svg(lead["source"], lead["topic"])
+    score_label = f"热点指数 {lead['hot_index']:.0f}" if "hot_index" in lead else f"{lead.get('score', 0):.0f} 分"
     caption = f"""<div class="hl-cap"><a href="{e(lead['url'])}" target="_blank" rel="noopener">{e(lead['title'][:90])}</a>
-<small>{e(lead['source_label'])} · {e(_media_metric_line(lead))} · {lead.get('score', lead.get('hot_index', 0)):.0f} 分</small></div>"""
+<small>{e(lead['source_label'])} · {e(_media_metric_line(lead))} · {e(score_label)}</small></div>"""
     thumb_html = "".join(
         f"""<div class="hl-thumb" data-play="{e(t.get('embed',''))}" data-url="{e(t['url'])}" data-title="{e(t['title'])}">
 {_img(t['thumbnail'], t.get('thumbnail_fallback',''), t['title'])}</div>"""

@@ -126,7 +126,15 @@ button.mini:hover{color:var(--ink);border-color:var(--lime)}
 .grade.A{background:var(--lime);color:#101208;box-shadow:3px 3px 0 var(--violet)}
 .hl-title{flex:1;min-width:0}
 .hl-title h3{margin:0;font-size:18px;font-weight:800;line-height:1.4}
-.hl-sub{margin-top:3px;font-size:12.5px;color:var(--lime);font-weight:700}
+.news-kicker{margin-bottom:5px;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+ color:var(--violet);font-family:ui-monospace,Menlo,monospace}
+.news-lead{margin:16px 0 0;font-size:13px;line-height:1.85;color:#E7E4DC}
+html[data-theme="light"] .news-lead{color:#2C2A34}
+.news-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.news-fact{border:1px solid var(--line);border-radius:8px;padding:9px 8px;background:rgba(255,255,255,.025)}
+.news-fact b{display:block;font-size:15px;font-weight:900;font-family:ui-monospace,Menlo,monospace;color:var(--lime)}
+.news-fact span{display:block;margin-top:3px;font-size:10px;color:var(--sub)}
+.hl-sub{margin-top:5px;font-size:12px;color:var(--lime);font-weight:700;line-height:1.5}
 .share{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:6px;
  padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
 .share:hover{color:var(--ink);border-color:var(--lime)}
@@ -405,6 +413,7 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
  .guide-grid,.catmap-grid{grid-template-columns:1fr}
  .card-grid{grid-template-columns:1fr}
  .hl-thumbs,.tshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .news-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
  input.search{width:100%}.wrap{padding:0 18px}section{padding:46px 0}
  .hero-in{padding:54px 0}.hl-body{padding:20px}.hl-media{padding:14px}
  .past-row{grid-template-columns:1fr;gap:4px}.tcard{padding:16px}
@@ -430,12 +439,12 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <div class="hero-actions"><a class="btn btn-lime" href="#monitor">看热点数据监测</a>
 <a class="btn btn-outline" href="timeline.html">看热点时间线</a></div>
 </div><div class="hero-feature">
-<div class="hf-visual" data-play="https://www.youtube.com/embed/4FYLhaVpuYU" data-url="https://www.youtube.com/watch?v=4FYLhaVpuYU" data-title="The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)">
+<div class="hf-visual" data-play="https://www.youtube.com/embed/yoDztCchXO0" data-url="https://www.youtube.com/watch?v=yoDztCchXO0" data-title="Howard Wolowitz Finally Meets His Dad! ( Ai Parody )">
 <span class="hf-k">▶ 本期主推视频</span>
-<img class="" src="https://i.ytimg.com/vi/4FYLhaVpuYU/maxresdefault.jpg" alt="The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/4FYLhaVpuYU/hqdefault.jpg'">
+<img class="" src="https://i.ytimg.com/vi/yoDztCchXO0/maxresdefault.jpg" alt="Howard Wolowitz Finally Meets His Dad! ( Ai Parody )" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/yoDztCchXO0/hqdefault.jpg'">
 <span class="hf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="hf-cap"><a href="https://www.youtube.com/watch?v=4FYLhaVpuYU" target="_blank" rel="noopener">The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)</a>
-<div class="hf-m"><span>YouTube 热点检索 · AI 创意视频</span><span>46 分</span></div></div>
+</div><div class="hf-cap"><a href="https://www.youtube.com/watch?v=yoDztCchXO0" target="_blank" rel="noopener">Howard Wolowitz Finally Meets His Dad! ( Ai Parody )</a>
+<div class="hf-m"><span>YouTube 热点检索 · AI 创意视频</span><span>60 分</span></div></div>
 </div>
 </div><div class="hero-strip"><div class="wrap hero-strip-in">
 <span>Vol. 003 · 2027.01.01 13:11</span>
@@ -458,7 +467,7 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 所有数字来自公开抓取快照 · 无密钥、无付费源</span></div>
 <div class="guide-grid"><a class="guide-card" href="#monitor"><span class="guide-num">01</span>
 <h3>热点数据监测</h3><p>先定义指标与阈值，再由 AI 证据、时效、体量与爆发门槛筛出可播放热点并排名</p><span class="guide-foot">17 条入榜视频 →</span></a><a class="guide-card" href="#headlines"><span class="guide-num">02</span>
-<h3>本期头条</h3><p>S / A 分级的热点判断，附「为什么 / 怎么做 / 下一步 / 要注意」与真实数据依据</p><span class="guide-foot">4 条精选 →</span></a><a class="guide-card" href="timeline.html"><span class="guide-num">03</span>
+<h3>本期头条</h3><p>S / A 分级的热点新闻：讲清发生了什么、代表视频是谁、数据支撑在哪</p><span class="guide-foot">4 条精选 →</span></a><a class="guide-card" href="timeline.html"><span class="guide-num">03</span>
 <h3>热点时间线</h3><p>以今天为中心看前后半年，含观察窗口、逐月文字讲解与历史热点</p><span class="guide-foot">36 条热点 →</span></a><a class="guide-card" href="#viral"><span class="guide-num">04</span>
 <h3>热点创作监测</h3><p>法老替疼、灭霸、哈利波特等二创簇的扩散讲解，与低粉高赞视频拆解</p><span class="guide-foot">4 簇 · 6 条破圈 →</span></a><a class="guide-card" href="#topics"><span class="guide-num">05</span>
 <h3>视频题材</h3><p>把可播放视频按题材聚成小专题，点封面直接看片</p><span class="guide-foot">按题材看片 →</span></a><a class="guide-card" href="#index"><span class="guide-num">06</span>
@@ -484,79 +493,88 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 
 <section id="headlines"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Headline analysis</span>
-<h2>本期头条</h2><p>S / A 分级，每条附真实数据依据与可执行建议；点封面即可看片。</p></div>
+<h2>本期头条</h2><p>按监测数据写成快报：一眼看清热点是什么、哪支视频在带节奏、播放与爆发数据如何；点封面即可看片。</p></div>
 <span style="font-size:12px;color:var(--sub);max-width:420px;text-align:right">本期从 Bluesky、B站热门风向、Facebook（转引）、GitHub、GitHub Trending 等 13 个公开来源收录 144 条内容，归为 5 个方向；其中「AI 创意视频」最集中（85 条），单条最高分来自 GitHub Trending 的「bytedance/deer-flow」。跨期追踪：新出现 67 条，连续在榜 77 条，热度上升 27 条。各方向节奏平稳，可以从下方视觉索引里按来源细看。</span></div>
-<div class="headlines"><article class="panel hl" id="hl-1">
-<div class="hl-media"><div class="hl-main" data-play="https://www.youtube.com/embed/4FYLhaVpuYU" data-url="https://www.youtube.com/watch?v=4FYLhaVpuYU" data-title="The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)">
-<img class="" src="https://i.ytimg.com/vi/4FYLhaVpuYU/maxresdefault.jpg" alt="The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/4FYLhaVpuYU/hqdefault.jpg'">
+<div class="headlines"><article class="panel hl news" id="hl-1">
+<div class="hl-media"><div class="hl-main" data-play="https://www.youtube.com/embed/yoDztCchXO0" data-url="https://www.youtube.com/watch?v=yoDztCchXO0" data-title="Howard Wolowitz Finally Meets His Dad! ( Ai Parody )">
+<img class="" src="https://i.ytimg.com/vi/yoDztCchXO0/maxresdefault.jpg" alt="Howard Wolowitz Finally Meets His Dad! ( Ai Parody )" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/yoDztCchXO0/hqdefault.jpg'">
 <span class="hf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="hl-cap"><a href="https://www.youtube.com/watch?v=4FYLhaVpuYU" target="_blank" rel="noopener">The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)</a>
-<small>YouTube 热点检索 · AIArtDen · 46 分</small></div><div class="hl-thumbs"><div class="hl-thumb" data-play="https://www.youtube.com/embed/O5mOgPnXfWc" data-url="https://www.youtube.com/watch?v=O5mOgPnXfWc" data-title="Pharaoh&#x27;s Harvest | AI Short Film of Ancient Egypt">
-<img class="" src="https://i.ytimg.com/vi/O5mOgPnXfWc/maxresdefault.jpg" alt="Pharaoh&#x27;s Harvest | AI Short Film of Ancient Egypt" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/O5mOgPnXfWc/hqdefault.jpg'"></div><div class="hl-thumb" data-play="" data-url="https://mastodon.social/@axylusion/117879881949398910" data-title="ByteDance Seed has launched SeedWorld 1.0 Preview, which it calls a programmable world model. Users can set scene rules, drag objects to set their motion and control characters wit">
-<img class="" src="https://files.mastodon.social/media_attachments/files/117/879/881/892/336/801/small/bf2d3740abd92e51.png" alt="ByteDance Seed has launched SeedWorld 1.0 Preview, which it calls a programmable world model. Users can set scene rules, drag objects to set their motion and control characters wit" loading="lazy"></div><div class="hl-thumb" data-play="" data-url="https://mastodon.social/@axylusion/117880353125796015" data-title="How to stop characters drifting around an AI video scene, from Roope Rainisto: 1. Block the scene in rough 3D. 2. Move the camera, frame each shot and set its length. 3. Turn those">
-<img class="" src="https://files.mastodon.social/media_attachments/files/117/880/353/088/243/572/small/466b1b63d48892db.png" alt="How to stop characters drifting around an AI video scene, from Roope Rainisto: 1. Block the scene in rough 3D. 2. Move the camera, frame each shot and set its length. 3. Turn those" loading="lazy"></div></div></div>
+</div><div class="hl-cap"><a href="https://www.youtube.com/watch?v=yoDztCchXO0" target="_blank" rel="noopener">Howard Wolowitz Finally Meets His Dad! ( Ai Parody )</a>
+<small>YouTube 热点检索 · Big Bang Fan Ai Parody Channel · 11.7万播放 · 33.9× · 5 天前 · 热点指数 60</small></div><div class="hl-thumbs"><div class="hl-thumb" data-play="https://www.youtube.com/embed/i-26z4YK9ig" data-url="https://www.youtube.com/watch?v=i-26z4YK9ig" data-title="Sheldon Is Home Alone On Christmas! ( Ai Parody )">
+<img class="" src="https://i.ytimg.com/vi/i-26z4YK9ig/maxresdefault.jpg" alt="Sheldon Is Home Alone On Christmas! ( Ai Parody )" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/i-26z4YK9ig/hqdefault.jpg'"></div><div class="hl-thumb" data-play="https://www.youtube.com/embed/8lpf18JCs2s" data-url="https://www.youtube.com/watch?v=8lpf18JCs2s" data-title="harry potter behind the scenes funny ai parody">
+<img class="" src="https://i.ytimg.com/vi/8lpf18JCs2s/maxresdefault.jpg" alt="harry potter behind the scenes funny ai parody" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/8lpf18JCs2s/hqdefault.jpg'"></div><div class="hl-thumb" data-play="https://www.youtube.com/embed/KuOjC502_e4" data-url="https://www.youtube.com/watch?v=KuOjC502_e4" data-title="harry potter deleted scenes funny ai parody">
+<img class="" src="https://i.ytimg.com/vi/KuOjC502_e4/maxresdefault.jpg" alt="harry potter deleted scenes funny ai parody" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/KuOjC502_e4/hqdefault.jpg'"></div></div></div>
 <div class="hl-body"><div class="hl-top">
 <div class="grade S">S</div>
-<div class="hl-title"><h3>AI 影像与创意短片形成可参照的视觉样本</h3><div class="hl-sub">适合做分镜与风格参考</div></div>
+<div class="hl-title"><div class="news-kicker">热点快报 · 2027.01.01 · YouTube</div>
+<h3>AI 恶搞二创：7 条视频合计 49.9万播放，跨期新增 4.3万；代表作达 33.9× 粉丝倍数</h3><div class="hl-sub">代表：《Howard Wolowitz Finally Meets His Dad! ( Ai…》 · YouTube · Big Bang Fan Ai Parody Channel</div></div>
 <button class="share" type="button" data-share="hl-1">分享</button>
-</div><div class="hl-rows">
-<div class="hl-row why"><b>为什么</b><span>6 个来源、12 条相关信号，2 条可播放视频来自 AIArtDen、Leonardo da Alien，5 条本期新出现；最高分 78。</span></div>
-<div class="hl-row how"><b>怎么做</b><span>把画面拆成构图、光线、运动三层，分别记录可借鉴的做法，而不是整段照搬。</span></div>
-<div class="hl-row next"><b>下一步</b><span>选一支代表视频做一页分镜拆解，再用自己的素材复刻其中一个镜头。</span></div>
-<div class="hl-row"><b>要注意</b><span>风格参考与成片搬运边界不同，公开渠道发布前要确认素材授权与平台规则。</span></div>
-</div><div class="hl-chip"><button class="chip" type="button" data-cat-go="AI 创意视频">观察 · 影像与 VFX →</button></div>
-</div></article><article class="panel hl" id="hl-2">
-<div class="hl-media"><div class="hl-main" data-play="" data-url="https://mastodon.social/@koltregaskes/117882441551673676" data-title="RE: https:// mastodon.social/@koltregaskes/ 117876959805763569 AI to Try (7/10): Hailuo AI Paid partnership (complimentary access). Hailuo AI offers image-to-video creation and sta">
-<img class="" src="https://files.mastodon.social/media_attachments/files/117/882/441/477/101/794/small/6de174e07bf56176.png" alt="RE: https:// mastodon.social/@koltregaskes/ 117876959805763569 AI to Try (7/10): Hailuo AI Paid partnership (complimentary access). Hailuo AI offers image-to-video creation and sta" loading="lazy">
-
-</div><div class="hl-cap"><a href="https://mastodon.social/@koltregaskes/117882441551673676" target="_blank" rel="noopener">RE: https:// mastodon.social/@koltregaskes/ 117876959805763569 AI to Try (7/10): Hailuo AI</a>
-<small>Mastodon · #AIvideo · 2026-12-31 · 29 分</small></div><div class="hl-thumbs"><div class="hl-thumb" data-play="" data-url="https://mastodon.social/@aiexpertbangladesh/117881212868992432" data-title="একই চরিত্র বারবার বদলে যাওয়াই AI ভিডিওর বড় সমস্যা। MAGI-2.5 (Sand AI, Higgsfield-এ) সর্বোচ্চ 70টি reference নিয়ে 4–30s, 1080p ভিডিও বানাতে পারে। কিন্তু সাবধান: free নয়, paid cr">
-<img class="" src="https://files.mastodon.social/media_attachments/files/117/881/211/207/591/834/small/f48f931f2a4d6f53.jpg" alt="একই চরিত্র বারবার বদলে যাওয়াই AI ভিডিওর বড় সমস্যা। MAGI-2.5 (Sand AI, Higgsfield-এ) সর্বোচ্চ 70টি reference নিয়ে 4–30s, 1080p ভিডিও বানাতে পারে। কিন্তু সাবধান: free নয়, paid cr" loading="lazy"></div><div class="hl-thumb" data-play="" data-url="https://bsky.app/profile/synthesia.bsky.social/post/3lbuvekn6rs2x" data-title="sweet dreams">
-<img class="" src="https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:3mbudsf5k7zxi6arcosswdfj/bafkreig2uv3j4uca2wasjij5wrk3yzlchhtyhf5fgyb4irtn4zwr6ojpbi" alt="sweet dreams" loading="lazy"></div><div class="hl-thumb" data-play="" data-url="https://bsky.app/profile/synthesia.bsky.social/post/3lbuvh23yvk2x" data-title="you are my sunshine">
-<img class="" src="https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:3mbudsf5k7zxi6arcosswdfj/bafkreibreuhkov7yky7fx4x2h4mvgpyyej42zoaxgmxkook2aoom5ocmsy" alt="you are my sunshine" loading="lazy"></div></div></div>
-<div class="hl-body"><div class="hl-top">
-<div class="grade S">S</div>
-<div class="hl-title"><h3>视频生成模型集中上新，出现新的可测组合</h3><div class="hl-sub">值得马上测</div></div>
-<button class="share" type="button" data-share="hl-2">分享</button>
-</div><div class="hl-rows">
-<div class="hl-row why"><b>为什么</b><span>9 个来源、35 条相关信号，6 条带公开配图，8 条本期新出现；最高分 71。</span></div>
-<div class="hl-row how"><b>怎么做</b><span>先按同一句提示词分别试不同模型，固定运镜与时长，只比较画面稳定性和指令服从度。</span></div>
-<div class="hl-row next"><b>下一步</b><span>挑两条稳定性最好的结果，做一段 5–8 秒的连续镜头测试，记录失败帧。</span></div>
-<div class="hl-row"><b>要注意</b><span>官方演示通常经过挑选，真实生成仍要留出多次重试与后期修补的时间。</span></div>
-</div><div class="hl-chip"><button class="chip" type="button" data-cat-go="AI 创意视频">新起 · AI 视频生成 →</button></div>
-</div></article><article class="panel hl" id="hl-3">
-<div class="hl-media"><div class="hl-main" data-play="" data-url="https://mastodon.social/@furkangozukara/117884396182753727" data-title="PNG vs WebP vs AVIF: Optimize AI Images in Python (Tested) File sizes, PSNR/SSIM and CPU encoding times across PNG, WebP, AVIF and JPEG on AI renders, ComfyUI/SwarmUI metadata rule">
-<img class="" src="https://files.mastodon.social/media_attachments/files/117/884/395/683/791/374/small/f3d5572358700ec6.jpg" alt="PNG vs WebP vs AVIF: Optimize AI Images in Python (Tested) File sizes, PSNR/SSIM and CPU encoding times across PNG, WebP, AVIF and JPEG on AI renders, ComfyUI/SwarmUI metadata rule" loading="lazy">
-
-</div><div class="hl-cap"><a href="https://mastodon.social/@furkangozukara/117884396182753727" target="_blank" rel="noopener">PNG vs WebP vs AVIF: Optimize AI Images in Python (Tested) File sizes, PSNR/SSIM and CPU e</a>
-<small>Mastodon · #generativeAI · 2027-01-01 · 48 分</small></div><div class="hl-thumbs"><div class="hl-thumb" data-play="" data-url="https://mastodon.social/@furkangozukara/117881545851838721" data-title="Pour Your Phone Photos Into an AI Model: LoRA Training Course for Beginners on PC or Cloud GPU This 2-minute showcase introduces the course LoRA Training &amp; AI Model Fine Tuning 202">
-<img class="" src="https://files.mastodon.social/media_attachments/files/117/881/545/381/427/963/small/84c50e5aa4b785ed.jpg" alt="Pour Your Phone Photos Into an AI Model: LoRA Training Course for Beginners on PC or Cloud GPU This 2-minute showcase introduces the course LoRA Training &amp; AI Model Fine Tuning 202" loading="lazy"></div></div></div>
-<div class="hl-body"><div class="hl-top">
-<div class="grade A">A</div>
-<div class="hl-title"><h3>开源视频工作流持续活跃，本地化链路更完整</h3><div class="hl-sub">有法子，可以学一下</div></div>
-<button class="share" type="button" data-share="hl-3">分享</button>
-</div><div class="hl-rows">
-<div class="hl-row why"><b>为什么</b><span>7 个来源、15 条相关信号，2 条带公开配图，7 条本期新出现；最高分 95。</span></div>
-<div class="hl-row how"><b>怎么做</b><span>优先看带节点图或仓库说明的条目，先复现最小流程，再逐步替换成自己的素材。</span></div>
-<div class="hl-row next"><b>下一步</b><span>把常做的两步（如抠像 + 补帧）固化成模板，比较本地与云端的时间成本。</span></div>
-<div class="hl-row"><b>要注意</b><span>开源项目版本迭代快，显存与依赖容易踩坑，动手前先核对发布时间与硬件要求。</span></div>
-</div><div class="hl-chip"><button class="chip" type="button" data-cat-go="AI 创意视频">观察 · 开源工作流 →</button></div>
-</div></article><article class="panel hl" id="hl-4">
-<div class="hl-media"><div class="hl-main" data-play="https://www.youtube.com/embed/V0xli2hJkv8" data-url="https://www.youtube.com/watch?v=V0xli2hJkv8" data-title="Star Trek fan parody film made with help from AI.">
-<img class="" src="https://i.ytimg.com/vi/V0xli2hJkv8/maxresdefault.jpg" alt="Star Trek fan parody film made with help from AI." loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/V0xli2hJkv8/hqdefault.jpg'">
+</div><p class="news-lead">本期热点监测中，AI 恶搞二创簇共收录 7 条可播放视频，合计 49.9万次播放、跨期新增 4.3万次。其中 《Howard Wolowitz Finally Meets…》（YouTube·Big Bang Fan Ai Parody Channel）11.7万播放，33.9× 粉丝倍数，977/小时，Δ+1.1万；《Sheldon Is Home Alone On Christmas…》（YouTube·Big Bang Fan Ai Parody Channel）9.2万播放，26.5× 粉丝倍数，956/小时，Δ+2.4万；《harry potter behind the scenes…》（YouTube·Movies pranks ）3.0万播放，11.4× 粉丝倍数，419/小时。</p>
+<div class="news-facts"><div class="news-fact"><b>49.9万</b><span>簇总播放</span></div><div class="news-fact"><b>7</b><span>入榜视频</span></div><div class="news-fact"><b>+4.3万</b><span>跨期新增</span></div><div class="news-fact"><b>33.9×</b><span>最高粉丝倍数</span></div></div>
+<div class="hl-rows">
+<div class="hl-row why"><b>数据判读</b><span>四道门槛核对：7 条均带 AI 证据、发布于 14 天内且播放 ≥5,000；4 条触发爆发线（7 条 ≥300 播放/小时、5 条 ≥5× 粉丝倍数、4 条跨期增长 ≥5%、2 条 Δ≥5,000）。</span></div>
+<div class="hl-row"><b>观察点</b><span>平台分布：YouTube 7 条。最高 33.9× 的粉丝倍数说明代表作由小体量账号跑出，属于典型低粉高赞。点左侧封面可直接播放代表视频。</span></div>
+</div><div class="hl-chip"><button class="chip" type="button" data-cat-go="ai-video">进入分类 · AI 创意视频 →</button></div>
+</div></article><article class="panel hl news" id="hl-2">
+<div class="hl-media"><div class="hl-main" data-play="https://www.youtube.com/embed/7S1cyfN-ck4" data-url="https://www.youtube.com/watch?v=7S1cyfN-ck4" data-title="When Potter Met Malfoy | Malfoid AI Fan Film">
+<img class="" src="https://i.ytimg.com/vi/7S1cyfN-ck4/maxresdefault.jpg" alt="When Potter Met Malfoy | Malfoid AI Fan Film" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7S1cyfN-ck4/hqdefault.jpg'">
 <span class="hf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="hl-cap"><a href="https://www.youtube.com/watch?v=V0xli2hJkv8" target="_blank" rel="noopener">Star Trek fan parody film made with help from AI.</a>
-<small>YouTube 热点检索 · Brandon Chalmers · 32 分</small></div></div>
+</div><div class="hl-cap"><a href="https://www.youtube.com/watch?v=7S1cyfN-ck4" target="_blank" rel="noopener">When Potter Met Malfoy | Malfoid AI Fan Film</a>
+<small>YouTube 热点检索 · Matiel_AI · 17.1万播放 · 21.2× · 4 天前 · 热点指数 58</small></div><div class="hl-thumbs"><div class="hl-thumb" data-play="https://www.youtube.com/embed/8lpf18JCs2s" data-url="https://www.youtube.com/watch?v=8lpf18JCs2s" data-title="harry potter behind the scenes funny ai parody">
+<img class="" src="https://i.ytimg.com/vi/8lpf18JCs2s/maxresdefault.jpg" alt="harry potter behind the scenes funny ai parody" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/8lpf18JCs2s/hqdefault.jpg'"></div><div class="hl-thumb" data-play="https://www.youtube.com/embed/KuOjC502_e4" data-url="https://www.youtube.com/watch?v=KuOjC502_e4" data-title="harry potter deleted scenes funny ai parody">
+<img class="" src="https://i.ytimg.com/vi/KuOjC502_e4/maxresdefault.jpg" alt="harry potter deleted scenes funny ai parody" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/KuOjC502_e4/hqdefault.jpg'"></div><div class="hl-thumb" data-play="https://www.youtube.com/embed/jnnYaCQCz7E" data-url="https://www.youtube.com/watch?v=jnnYaCQCz7E" data-title="Drarry | A Christmas HONK-HONK-HONKventure | Harry Potter AI Fan Film">
+<img class="" src="https://i.ytimg.com/vi/jnnYaCQCz7E/maxresdefault.jpg" alt="Drarry | A Christmas HONK-HONK-HONKventure | Harry Potter AI Fan Film" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/jnnYaCQCz7E/hqdefault.jpg'"></div></div></div>
 <div class="hl-body"><div class="hl-top">
 <div class="grade A">A</div>
-<div class="hl-title"><h3>创意软件与流程工具出现新的效率切入点</h3><div class="hl-sub">可以顺手纳入工作流</div></div>
+<div class="hl-title"><div class="news-kicker">热点快报 · 2027.01.01 · YouTube</div>
+<h3>哈利波特 AI 同人：4 条视频合计 23.8万播放，跨期新增 1.6万；代表作达 21.2× 粉丝倍数</h3><div class="hl-sub">代表：《When Potter Met Malfoy | Malfoid AI Fan Film》 · YouTube · Matiel_AI</div></div>
+<button class="share" type="button" data-share="hl-2">分享</button>
+</div><p class="news-lead">本期热点监测中，哈利波特 AI 同人簇共收录 4 条可播放视频，合计 23.8万次播放、跨期新增 1.6万次。其中 《When Potter Met Malfoy | Malfoid…》（YouTube·Matiel_AI）17.1万播放，21.2× 粉丝倍数，1,781/小时，Δ+6,298；《harry potter behind the scenes…》（YouTube·Movies pranks ）3.0万播放，11.4× 粉丝倍数，419/小时；《harry potter deleted scenes…》（YouTube·Movies pranks ）1.9万播放，7.2× 粉丝倍数，396/小时。</p>
+<div class="news-facts"><div class="news-fact"><b>23.8万</b><span>簇总播放</span></div><div class="news-fact"><b>4</b><span>入榜视频</span></div><div class="news-fact"><b>+1.6万</b><span>跨期新增</span></div><div class="news-fact"><b>21.2×</b><span>最高粉丝倍数</span></div></div>
+<div class="hl-rows">
+<div class="hl-row why"><b>数据判读</b><span>四道门槛核对：4 条均带 AI 证据、发布于 14 天内且播放 ≥5,000；2 条触发爆发线（3 条 ≥300 播放/小时、4 条 ≥5× 粉丝倍数、3 条跨期增长 ≥5%、1 条 Δ≥5,000）。</span></div>
+<div class="hl-row"><b>观察点</b><span>平台分布：YouTube 4 条。最高 21.2× 的粉丝倍数说明代表作由小体量账号跑出，属于典型低粉高赞。点左侧封面可直接播放代表视频。</span></div>
+</div><div class="hl-chip"><button class="chip" type="button" data-cat-go="ai-video">进入分类 · AI 创意视频 →</button></div>
+</div></article><article class="panel hl news" id="hl-3">
+<div class="hl-media"><div class="hl-main" data-play="https://www.youtube.com/embed/i-26z4YK9ig" data-url="https://www.youtube.com/watch?v=i-26z4YK9ig" data-title="Sheldon Is Home Alone On Christmas! ( Ai Parody )">
+<img class="" src="https://i.ytimg.com/vi/i-26z4YK9ig/maxresdefault.jpg" alt="Sheldon Is Home Alone On Christmas! ( Ai Parody )" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/i-26z4YK9ig/hqdefault.jpg'">
+<span class="hf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="hl-cap"><a href="https://www.youtube.com/watch?v=i-26z4YK9ig" target="_blank" rel="noopener">Sheldon Is Home Alone On Christmas! ( Ai Parody )</a>
+<small>YouTube 热点检索 · Big Bang Fan Ai Parody Channel · 9.2万播放 · 26.5× · 4 天前 · 热点指数 58</small></div><div class="hl-thumbs"><div class="hl-thumb" data-play="https://www.youtube.com/embed/jnnYaCQCz7E" data-url="https://www.youtube.com/watch?v=jnnYaCQCz7E" data-title="Drarry | A Christmas HONK-HONK-HONKventure | Harry Potter AI Fan Film">
+<img class="" src="https://i.ytimg.com/vi/jnnYaCQCz7E/maxresdefault.jpg" alt="Drarry | A Christmas HONK-HONK-HONKventure | Harry Potter AI Fan Film" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/jnnYaCQCz7E/hqdefault.jpg'"></div><div class="hl-thumb" data-play="https://player.bilibili.com/player.html?bvid=BV1v12DzqEM1&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1v12DzqEM1" data-title="异世界食鉴【海獭篇】">
+<img class="" src="http://i1.hdslb.com/bfs/archive/4c011a64a484a4eac9fec081f2df5ac821aad64b.jpg" alt="异世界食鉴【海獭篇】" loading="lazy" onerror="this.onerror=null;this.src='http://i2.hdslb.com/bfs/storyff/_00000sdyc3lhq8e4g22kha63ititm3b_firsti.jpg'"></div><div class="hl-thumb" data-play="https://player.bilibili.com/player.html?bvid=BV1GM2tzeECa&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1GM2tzeECa" data-title="咩霸都被灰太狼炖了，怎么才请两节课的假？【AI整活放映厅】">
+<img class="" src="http://i0.hdslb.com/bfs/archive/f6a43d2d097f2b78956dcbb32b02103949726c8f.jpg" alt="咩霸都被灰太狼炖了，怎么才请两节课的假？【AI整活放映厅】" loading="lazy" onerror="this.onerror=null;this.src='http://i1.hdslb.com/bfs/storyff/_00003t44vptsauuzr2q9r5g30qwqa3b_firsti.jpg'"></div></div></div>
+<div class="hl-body"><div class="hl-top">
+<div class="grade A">A</div>
+<div class="hl-title"><div class="news-kicker">热点快报 · 2027.01.01 · YouTube</div>
+<h3>圣诞主题 AI 二创：2 条视频合计 11.0万播放，跨期新增 2.6万；代表作达 26.5× 粉丝倍数</h3><div class="hl-sub">代表：《Sheldon Is Home Alone On Christmas! ( Ai…》 · YouTube · Big Bang Fan Ai Parody Channel</div></div>
+<button class="share" type="button" data-share="hl-3">分享</button>
+</div><p class="news-lead">本期热点监测中，圣诞主题 AI 二创簇共收录 2 条可播放视频，合计 11.0万次播放、跨期新增 2.6万次。其中 《Sheldon Is Home Alone On Christmas…》（YouTube·Big Bang Fan Ai Parody Channel）9.2万播放，26.5× 粉丝倍数，956/小时，Δ+2.4万；《Drarry | A Christmas HONK-HONK…》（YouTube·Bezexa）1.8万播放，7.0× 粉丝倍数。</p>
+<div class="news-facts"><div class="news-fact"><b>11.0万</b><span>簇总播放</span></div><div class="news-fact"><b>2</b><span>入榜视频</span></div><div class="news-fact"><b>+2.6万</b><span>跨期新增</span></div><div class="news-fact"><b>26.5×</b><span>最高粉丝倍数</span></div></div>
+<div class="hl-rows">
+<div class="hl-row why"><b>数据判读</b><span>四道门槛核对：2 条均带 AI 证据、发布于 14 天内且播放 ≥5,000；1 条触发爆发线（1 条 ≥300 播放/小时、2 条 ≥5× 粉丝倍数、2 条跨期增长 ≥5%、1 条 Δ≥5,000）。</span></div>
+<div class="hl-row"><b>观察点</b><span>平台分布：YouTube 2 条。最高 26.5× 的粉丝倍数说明代表作由小体量账号跑出，属于典型低粉高赞。点左侧封面可直接播放代表视频。</span></div>
+</div><div class="hl-chip"><button class="chip" type="button" data-cat-go="ai-video">进入分类 · AI 创意视频 →</button></div>
+</div></article><article class="panel hl news" id="hl-4">
+<div class="hl-media"><div class="hl-main" data-play="https://player.bilibili.com/player.html?bvid=BV18h24zfEUV&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV18h24zfEUV" data-title="【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开赛】">
+<img class="" src="http://i0.hdslb.com/bfs/archive/0f38106750f2822d0e88550c21b5b7b920fd64a3.jpg" alt="【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开赛】" loading="lazy" onerror="this.onerror=null;this.src='http://i2.hdslb.com/bfs/storyff/_000015b9hvw4mh18c2mu3jp0y85exab_firsti.jpg'">
+<span class="hf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="hl-cap"><a href="https://www.bilibili.com/video/BV18h24zfEUV" target="_blank" rel="noopener">【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开赛】</a>
+<small>B站热门风向 · 超绝可爱无邪酱 · 21.0万播放 · 0.6× · 13 小时前 · 热点指数 56</small></div><div class="hl-thumbs"><div class="hl-thumb" data-play="https://player.bilibili.com/player.html?bvid=BV1uV2xzpEEq&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1uV2xzpEEq" data-title="在B站就能玩到的搜打撤，点击即玩！！【B站AI创造公开赛】">
+<img class="" src="http://i1.hdslb.com/bfs/archive/4a735328968fabeb089286db3850a3154944b6c6.jpg" alt="在B站就能玩到的搜打撤，点击即玩！！【B站AI创造公开赛】" loading="lazy" onerror="this.onerror=null;this.src='http://i1.hdslb.com/bfs/storyff/_00001jbkbeyclnj2g2uapy88wpjnfvb_firsti.jpg'"></div><div class="hl-thumb" data-play="https://player.bilibili.com/player.html?bvid=BV1GQ2DzeERK&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1GQ2DzeERK" data-title="【家主秘闻】去年许的愿，今年实现了吗——坎特蕾拉【可灵AI动画百万挑战赛】">
+<img class="" src="http://i0.hdslb.com/bfs/archive/9e38e12c2ab30b877f5996dcbe45a946c3e14829.jpg" alt="【家主秘闻】去年许的愿，今年实现了吗——坎特蕾拉【可灵AI动画百万挑战赛】" loading="lazy" onerror="this.onerror=null;this.src='http://i1.hdslb.com/bfs/storyff/_00001llhiydlu2a282s4f62idgma7ib_firsti.jpg'"></div><div class="hl-thumb" data-play="https://www.youtube.com/embed/8e8FMSMboHo" data-url="https://www.youtube.com/watch?v=8e8FMSMboHo" data-title="Dr Doom Dancing AI Meme[ Full Clip]">
+<img class="" src="https://i.ytimg.com/vi/8e8FMSMboHo/maxresdefault.jpg" alt="Dr Doom Dancing AI Meme[ Full Clip]" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/8e8FMSMboHo/hqdefault.jpg'"></div></div></div>
+<div class="hl-body"><div class="hl-top">
+<div class="grade A">A</div>
+<div class="hl-title"><div class="news-kicker">热点快报 · 2027.01.01 · B站</div>
+<h3>B站 AI 创造公开赛：2 条视频合计 34.8万播放，每小时 1.2万播放</h3><div class="hl-sub">代表：《【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开赛】》 · B站 · 超绝可爱无邪酱</div></div>
 <button class="share" type="button" data-share="hl-4">分享</button>
-</div><div class="hl-rows">
-<div class="hl-row why"><b>为什么</b><span>5 个来源、6 条相关信号，1 条可播放视频来自 Brandon Chalmers，3 条本期新出现；最高分 72。</span></div>
-<div class="hl-row how"><b>怎么做</b><span>先对照自己现有流程找最耗时的单一环节，只引入能替掉这一步的新工具。</span></div>
-<div class="hl-row next"><b>下一步</b><span>用同一张旧素材做前后对照，确认省下的时间是否抵得上学习成本。</span></div>
-<div class="hl-row"><b>要注意</b><span>工具演示往往只展示理想素材，实际项目里还要考虑兼容性与导出格式。</span></div>
-</div><div class="hl-chip"><button class="chip" type="button" data-cat-go="设计工具与创作流程">观察 · 设计工具 →</button></div>
+</div><p class="news-lead">本期热点监测中，B站 AI 创造公开赛簇共收录 2 条可播放视频，合计 34.8万次播放、平均每小时 1.2万次。其中 《【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开…》（B站·超绝可爱无邪酱）21.0万播放，1.6万/小时；《在B站就能玩到的搜打撤，点击即玩！！【B站AI创造公开赛】》（B站·土豆味小哲）13.8万播放，7,208/小时。</p>
+<div class="news-facts"><div class="news-fact"><b>34.8万</b><span>簇总播放</span></div><div class="news-fact"><b>2</b><span>入榜视频</span></div><div class="news-fact"><b>1.2万/h</b><span>平均每小时</span></div><div class="news-fact"><b>21.0万</b><span>最高单条播放</span></div></div>
+<div class="hl-rows">
+<div class="hl-row why"><b>数据判读</b><span>四道门槛核对：2 条均带 AI 证据、发布于 14 天内且播放 ≥5,000；0 条触发爆发线（2 条 ≥300 播放/小时、0 条 ≥5× 粉丝倍数、0 条跨期增长 ≥5%、0 条 Δ≥5,000）。</span></div>
+<div class="hl-row"><b>观察点</b><span>平台分布：B站 2 条。粉丝倍数偏低而绝对增速高，更接近平台活动分发带来的热度，而非账号粉丝基本盘。点左侧封面可直接播放代表视频。</span></div>
+</div><div class="hl-chip"><button class="chip" type="button" data-cat-go="ai-video">进入分类 · AI 创意视频 →</button></div>
 </div></article></div>
 </div></section>
 

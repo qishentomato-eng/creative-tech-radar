@@ -12,7 +12,7 @@ import html
 import json
 from pathlib import Path
 
-from . import analysis, config, viral
+from . import analysis, config, metrics, viral
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -140,7 +140,15 @@ button.mini:hover{color:var(--ink);border-color:var(--lime)}
 .grade.A{background:var(--lime);color:#101208;box-shadow:3px 3px 0 var(--violet)}
 .hl-title{flex:1;min-width:0}
 .hl-title h3{margin:0;font-size:18px;font-weight:800;line-height:1.4}
-.hl-sub{margin-top:3px;font-size:12.5px;color:var(--lime);font-weight:700}
+.news-kicker{margin-bottom:5px;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+ color:var(--violet);font-family:ui-monospace,Menlo,monospace}
+.news-lead{margin:16px 0 0;font-size:13px;line-height:1.85;color:#E7E4DC}
+html[data-theme="light"] .news-lead{color:#2C2A34}
+.news-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.news-fact{border:1px solid var(--line);border-radius:8px;padding:9px 8px;background:rgba(255,255,255,.025)}
+.news-fact b{display:block;font-size:15px;font-weight:900;font-family:ui-monospace,Menlo,monospace;color:var(--lime)}
+.news-fact span{display:block;margin-top:3px;font-size:10px;color:var(--sub)}
+.hl-sub{margin-top:5px;font-size:12px;color:var(--lime);font-weight:700;line-height:1.5}
 .share{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:6px;
  padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
 .share:hover{color:var(--ink);border-color:var(--lime)}
@@ -419,6 +427,7 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
  .guide-grid,.catmap-grid{grid-template-columns:1fr}
  .card-grid{grid-template-columns:1fr}
  .hl-thumbs,.tshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .news-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
  input.search{width:100%}.wrap{padding:0 18px}section{padding:46px 0}
  .hero-in{padding:54px 0}.hl-body{padding:20px}.hl-media{padding:14px}
  .past-row{grid-template-columns:1fr;gap:4px}.tcard{padding:16px}
@@ -507,6 +516,20 @@ def _card(x: dict, cat_id: str) -> str:
 </div></article>"""
 
 
+def _media_metric_line(it: dict) -> str:
+    """Metric line for a monitored signal (used in headline media captions)."""
+    if "hot_index" in it:
+        bits = [it.get("author", "")]
+        if it.get("views"):
+            bits.append(f"{metrics.fmt_num(it['views'])}播放")
+        if it.get("ratio"):
+            bits.append(f"{it['ratio']:.1f}×")
+        if it.get("age_text"):
+            bits.append(it["age_text"])
+        return " · ".join(b for b in bits if b)
+    return _metric_line(it)
+
+
 def _headline(h: dict, idx: int) -> str:
     lead = h["lead"]
     thumbs = [t for t in h["thumbs"] if t["url"] != lead["url"]][:3]
@@ -515,23 +538,28 @@ def _headline(h: dict, idx: int) -> str:
 {f'<span class="hf-play">{PLAY_SVG}</span>' if lead.get('embed') else ''}
 </div>""" if lead.get("thumbnail") else _svg(lead["source"], lead["topic"])
     caption = f"""<div class="hl-cap"><a href="{e(lead['url'])}" target="_blank" rel="noopener">{e(lead['title'][:90])}</a>
-<small>{e(lead['source_label'])} · {e(_metric_line(lead))} · {lead['score']:.0f} 分</small></div>"""
+<small>{e(lead['source_label'])} · {e(_media_metric_line(lead))} · {lead.get('score', lead.get('hot_index', 0)):.0f} 分</small></div>"""
     thumb_html = "".join(
         f"""<div class="hl-thumb" data-play="{e(t.get('embed',''))}" data-url="{e(t['url'])}" data-title="{e(t['title'])}">
 {_img(t['thumbnail'], t.get('thumbnail_fallback',''), t['title'])}</div>"""
         for t in thumbs
     )
-    return f"""<article class="panel hl" id="hl-{idx}">
+    facts_html = "".join(
+        f"""<div class="news-fact"><b>{e(f['value'])}</b><span>{e(f['label'])}</span></div>"""
+        for f in h.get("facts", [])
+    )
+    return f"""<article class="panel hl news" id="hl-{idx}">
 <div class="hl-media">{main}{caption}{f'<div class="hl-thumbs">{thumb_html}</div>' if thumb_html else ''}</div>
 <div class="hl-body"><div class="hl-top">
 <div class="grade {e(h['grade'])}">{e(h['grade'])}</div>
-<div class="hl-title"><h3>{e(h['title'])}</h3><div class="hl-sub">{e(h['sub'])}</div></div>
+<div class="hl-title"><div class="news-kicker">{e(h.get('kicker',''))}</div>
+<h3>{e(h['title'])}</h3><div class="hl-sub">{e(h['sub'])}</div></div>
 <button class="share" type="button" data-share="hl-{idx}">分享</button>
-</div><div class="hl-rows">
-<div class="hl-row why"><b>为什么</b><span>{e(h['why'])}</span></div>
-<div class="hl-row how"><b>怎么做</b><span>{e(h['how'])}</span></div>
-<div class="hl-row next"><b>下一步</b><span>{e(h['next'])}</span></div>
-<div class="hl-row"><b>要注意</b><span>{e(h['care'])}</span></div>
+</div><p class="news-lead">{e(h['lead_text'])}</p>
+<div class="news-facts">{facts_html}</div>
+<div class="hl-rows">
+<div class="hl-row why"><b>数据判读</b><span>{e(h['judge'])}</span></div>
+<div class="hl-row"><b>观察点</b><span>{e(h['watch'])}</span></div>
 </div><div class="hl-chip"><button class="chip" type="button" data-cat-go="{e(h['category'])}">{e(h['chip'])} →</button></div>
 </div></article>"""
 
@@ -848,7 +876,7 @@ def _guide_section(issue: dict, categories: list[dict]) -> str:
     stats = issue.get("stats", {})
     steps = [
         ("01", "热点数据监测", "先定义指标与阈值，再由 AI 证据、时效、体量与爆发门槛筛出可播放热点并排名", "#monitor", f"{(issue.get('monitor') or {}).get('pool', 0)} 条入榜视频"),
-        ("02", "本期头条", "S / A 分级的热点判断，附「为什么 / 怎么做 / 下一步 / 要注意」与真实数据依据", "#headlines", f"{len(analysis.build_headlines(issue, 4))} 条精选"),
+        ("02", "本期头条", "S / A 分级的热点新闻：讲清发生了什么、代表视频是谁、数据支撑在哪", "#headlines", f"{len(analysis.build_headlines(issue, 4))} 条精选"),
         ("03", "热点时间线", "以今天为中心看前后半年，含观察窗口、逐月文字讲解与历史热点", "timeline.html", f"{stats.get('hot', 0)} 条热点"),
         ("04", "热点创作监测", "法老替疼、灭霸、哈利波特等二创簇的扩散讲解，与低粉高赞视频拆解", "#viral", f"{stats.get('clusters', 0)} 簇 · {stats.get('breakouts', 0)} 条破圈"),
         ("05", "视频题材", "把可播放视频按题材聚成小专题，点封面直接看片", "#topics", "按题材看片"),
@@ -965,7 +993,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 {_img(lead_video['thumbnail'], lead_video.get('thumbnail_fallback',''), lead_video['title'])}
 <span class="hf-play">{PLAY_SVG}</span>
 </div><div class="hf-cap"><a href="{e(lead_video['url'])}" target="_blank" rel="noopener">{e(lead_video['title'][:78])}</a>
-<div class="hf-m"><span>{e(lead_video['source_label'])} · {e(lead_video['topic'])}</span><span>{lead_video['score']:.0f} 分</span></div></div>
+<div class="hf-m"><span>{e(lead_video['source_label'])} · {e(lead_video['topic'])}</span><span>{lead_video.get('score', lead_video.get('hot_index', 0)):.0f} 分</span></div></div>
 </div>"""
 
     tabs = "".join(
@@ -1027,7 +1055,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 
 <section id="headlines"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Headline analysis</span>
-<h2>本期头条</h2><p>S / A 分级，每条附真实数据依据与可执行建议；点封面即可看片。</p></div>
+<h2>本期头条</h2><p>按监测数据写成快报：一眼看清热点是什么、哪支视频在带节奏、播放与爆发数据如何；点封面即可看片。</p></div>
 <span style="font-size:12px;color:var(--sub);max-width:420px;text-align:right">{e(issue['brief'])}</span></div>
 <div class="headlines">{''.join(_headline(h, i+1) for i, h in enumerate(headlines))}</div>
 </div></section>

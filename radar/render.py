@@ -365,6 +365,26 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 .thresh-row{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 20px}
 .thresh{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:9px 13px;font-size:11.5px}
 .thresh b{color:var(--lime);font-family:ui-monospace,Menlo,monospace}
+/* Appendix: collapsed data basis at the end */
+#method{padding-top:26px;border-top:1px solid var(--line)}
+.appendix-head h2{font-size:17px;font-weight:800;margin:4px 0 0;color:var(--sub)}
+.appendix-head p{font-size:12px;color:var(--sub);margin:5px 0 0}
+.appendix-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.appendix-box{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.015)}
+.appendix-box summary{cursor:pointer;padding:12px 15px;font-size:12.5px;font-weight:700;
+ color:var(--sub);list-style:none;display:flex;align-items:center;gap:10px}
+.appendix-box summary::-webkit-details-marker{display:none}
+.appendix-box summary:before{content:"▸";color:var(--lime);font-size:12px;transition:transform .2s}
+.appendix-box[open] summary:before{transform:rotate(90deg)}
+.appendix-box summary:hover{color:var(--ink)}
+.appendix-box summary small{font-weight:500;font-size:10.5px;opacity:.7}
+.appendix-box .def-wrap{margin:0 14px 14px;border-radius:8px}
+.appendix-box .def-table{min-width:640px;font-size:11.5px}
+.appendix-box .def-table td:first-child{white-space:normal;color:var(--ink);font-family:inherit}
+.appendix-box .def-table td:nth-child(3){font-family:inherit;font-size:11.5px;color:var(--sub)}
+.appendix-rules{margin:0 14px 14px;padding-left:18px;font-size:11.5px;line-height:1.8;color:var(--sub)}
+.appendix-rules b{color:var(--lime)}
+@media(max-width:640px){.appendix-grid{gap:8px}}
 .filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;
  border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-bottom:14px}
 .filter-bar label{font-size:11.5px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:6px}
@@ -743,11 +763,6 @@ def _monitor_section(issue: dict) -> str:
     if not signals and not related:
         return ""
 
-    def_rows = "".join(
-        f"<tr><td>{e(d['key'])}</td><td><b>{e(d['name'])}</b></td><td>{e(d['formula'])}</td>"
-        f"<td>{e(d['src'])}</td><td>{e(d['use'])}</td></tr>"
-        for d in defs
-    )
     platform_counts = Counter(s["platform"] for s in signals)
     platform_options = "".join(
         f'<option value="{e(p)}">{e(p)} ({n})</option>'
@@ -755,23 +770,10 @@ def _monitor_section(issue: dict) -> str:
     )
     source_line = " · ".join(f"{e(p)} {n}" for p, n in sorted(platform_counts.items(), key=lambda x: -x[1]))
     avail = issue.get("data_availability") or mx.DATA_AVAILABILITY
-    avail_rows = "".join(
-        f"<tr><td><b>{e(a['platform'])}</b></td><td>{e(a['access'])}</td>"
-        f"<td>{e(a['metrics'])}</td><td>{e(a['video'])}</td><td>{e(a['screen'])}</td></tr>"
-        for a in avail
-    )
-    thresholds = [
-        ("AI 证据", "标题 / 摘要 / 频道名必须命中 AI 生成词（英文按词边界）；只是泛热门、没有 AI 证据的视频不入榜"),
-        ("时效", f"发布时间可核验且 ≤ {win_d} 天；没有发布时间的视频不入榜"),
-        ("体量", f"公开播放 ≥ {mx.fmt_num(mx.HOT_MIN_VIEWS)}"),
-        ("爆发", f"四条满足其一：每小时增速 ≥ {min_vel:.0f} · 倍数 ≥ {min_ratio:.1f}× · 跨期增长 ≥ {min_growth * 100:.0f}% · 跨期增量 ≥ {mx.fmt_num(min_delta)}"),
-        ("破圈", f"{br['window_days']} 天内 · 播放 ≥ {mx.fmt_num(br['min_views'])} · 订阅 ≥ {br['min_followers']} · 倍数 ≥ {br['min_ratio']}×"),
-        ("快增 / 跃升", f"每小时增速 ≥ {mx.fmt_num(mx.FAST_VELOCITY)} 播放/h；跨期增长率 ≥ {mx.SURGE_GROWTH * 100:.0f}% 或增量 ≥ {mx.fmt_num(mx.SURGE_DELTA)}"),
-        ("分级", "S 前 15% / A 前 50% / B 其余，按热点指数在入榜视频内的分位划分"),
-        ("可播放", "入榜视频全部带内嵌播放源，点 ▶ 或标题即播；非视频与仅转引条目单列关联信号，不参与排序"),
-    ]
-    th_html = "".join(
-        f'<div class="thresh"><b>{e(k)}</b> · {e(v)}</div>' for k, v in thresholds
+    compact_rules = (
+        f'<div class="thresh"><b>筛选门槛</b> · AI 证据 + 时效 ≤{win_d} 天 + 播放 ≥{mx.fmt_num(mx.HOT_MIN_VIEWS)}'
+        f' + 爆发四条之一（≥{min_vel:.0f}/h · ≥{min_ratio:.1f}× · 增长 ≥{min_growth * 100:.0f}% · Δ≥{mx.fmt_num(min_delta)}）</div>'
+        f'<div class="thresh"><b>口径依据</b> · 指标定义、分级权重与六平台可得性折叠在文末「口径依据」中备查</div>'
     )
     w = th.get("weights", mx.HOT_INDEX_WEIGHTS)
     zh_w = {"volume": "体量(播放)", "ratio": "破圈倍数", "velocity": "每小时增速",
@@ -829,26 +831,14 @@ def _monitor_section(issue: dict) -> str:
     return f"""<section id="monitor"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Metric-driven monitoring</span>
 <h2>热点数据监测</h2>
-<p>热点榜只收<b style="color:var(--lime)">可播放的 AI 热点视频</b>：先公开指标定义与四道数据门槛，再由数据决定谁入榜、谁排前面；
+<p>热点榜只收<b style="color:var(--lime)">可播放的 AI 热点视频</b>：按 AI 证据、时效、体量与爆发门槛筛出，再由数据决定谁入榜、谁排前面；
 播放很高但没有 AI 证据、发布时间不可核验或不满足爆发条件的视频一律不入榜。本期入榜
 <b style="color:var(--coral)">{mon['pool']}</b> 条（全部可点播），{mon['tracked']} 条跨期在榜、
 {mon['with_delta']} 条有真实播放增量（合计 +{e(mx.fmt_num(mon['total_delta']))}）；
 另有 {mon.get('related', 0)} 条非视频 / 转引关联信号单列。</p></div>
 <span style="font-size:11.5px;color:var(--sub);max-width:320px;text-align:right">
 排序唯一依据：热点指数<br>{e(weight_line)}</span></div>
-<div class="thresh-row" style="margin:0 0 20px"><div class="thresh"><b>入榜来源覆盖</b> · {source_line}</div></div>
-
-<div class="viral-sub"><h3>指标口径 · 数据定义</h3><span>所有数值来自公开抓取快照或相邻两期快照计算，无估算、无模型生成</span></div>
-<div class="def-wrap"><table class="def-table">
-<thead><tr><th>字段</th><th>指标</th><th>定义 / 公式</th><th>数据来源</th><th>在筛选中的作用</th></tr></thead>
-<tbody>{def_rows}</tbody></table></div>
-<div class="thresh-row">{th_html}</div>
-
-<div class="viral-sub"><h3>六平台数据可得性</h3>
-<span>先说清每个平台能拿到什么，再据此筛选；转引平台没有原平台播放数，不编造，也不入热点榜</span></div>
-<div class="def-wrap"><table class="def-table">
-<thead><tr><th>平台</th><th>接入方式</th><th>可核验指标</th><th>视频形态</th><th>参与的筛选</th></tr></thead>
-<tbody>{avail_rows}</tbody></table></div>
+<div class="thresh-row" style="margin:0 0 18px"><div class="thresh"><b>入榜来源覆盖</b> · {source_line}</div>{compact_rules}</div>
 
 <div class="viral-sub"><h3>按数据筛选 · AI 热点视频榜</h3><span>全部为可播放视频，点 ▶ 或标题即播；调整阈值即时过滤，破圈 / 快增 / 跃升 均由指标判定</span></div>
 <div class="filter-bar">
@@ -876,14 +866,14 @@ def _guide_section(issue: dict, categories: list[dict]) -> str:
     """Explicit reading roadmap + mutually exclusive category map."""
     stats = issue.get("stats", {})
     steps = [
-        ("01", "热点数据监测", "先定义指标与阈值，再由 AI 证据、时效、体量与爆发门槛筛出可播放热点并排名", "#monitor", f"{(issue.get('monitor') or {}).get('pool', 0)} 条入榜视频"),
+        ("01", "热点数据监测", "由 AI 证据、时效、体量与爆发门槛筛出可播放热点并排名；完整口径折叠在文末", "#monitor", f"{(issue.get('monitor') or {}).get('pool', 0)} 条入榜视频"),
         ("02", "本期头条", "S / A 分级的热点新闻：讲清发生了什么、代表视频是谁、数据支撑在哪", "#headlines", f"{len(analysis.build_headlines(issue, 4))} 条精选"),
         ("03", "热点时间线", "以今天为中心看前后半年，含观察窗口、逐月文字讲解与历史热点", "timeline.html", f"{stats.get('hot', 0)} 条热点"),
         ("04", "热点创作监测", "法老替疼、灭霸、哈利波特等二创簇的扩散讲解，与低粉高赞视频拆解", "#viral", f"{stats.get('clusters', 0)} 簇 · {stats.get('breakouts', 0)} 条破圈"),
         ("05", "视频题材", "把可播放视频按题材聚成小专题，点封面直接看片", "#topics", "按题材看片"),
         ("06", "分类索引", "全部条目按 6 个互斥分类筛选，支持关键词与来源搜索", "#index", f"{stats.get('total', 0)} 条全量"),
         ("07", "往期", "每天一期存档，回看判断与热点是怎么变化的", "#past", f"已存 {len(issue.get('past_issues', []))} 期"),
-        ("08", "数据定义", "抓取口径、公开来源、破圈与去重规则，全部可核验", "#about", "0 密钥 · 0 费用"),
+        ("08", "口径依据", "指标定义、阈值与六平台可得性折叠备查，全部可核验", "#method", "0 密钥 · 0 费用"),
     ]
     cards = "".join(
         f"""<a class="guide-card" href="{e(href)}"><span class="guide-num">{num}</span>
@@ -975,6 +965,60 @@ def _past_section(issue: dict) -> str:
 </div></section>"""
 
 
+def _appendix_section(issue: dict) -> str:
+    """Collapsed data basis at the end of the page: metric definitions & platform availability."""
+    from . import metrics as mx
+
+    defs = issue.get("metric_defs") or mx.METRIC_DEFS
+    avail = issue.get("data_availability") or mx.DATA_AVAILABILITY
+    th = issue.get("thresholds") or {}
+    br = th.get("breakout", mx.BREAKOUT)
+    w = th.get("weights", mx.HOT_INDEX_WEIGHTS)
+    zh_w = {"volume": "体量(播放)", "ratio": "破圈倍数", "velocity": "每小时增速",
+            "growth": "跨期增长", "persistence": "在榜期数"}
+    weight_line = " + ".join(f"{v:.0f}·{zh_w.get(k, k)}" for k, v in w.items())
+    win_d = th.get("hot_window_days", mx.HOT_WINDOW_DAYS)
+    min_vel = th.get("hot_min_velocity", mx.HOT_MIN_VELOCITY)
+    min_ratio = th.get("hot_min_ratio", mx.HOT_MIN_RATIO)
+    min_growth = th.get("hot_min_growth", mx.HOT_MIN_GROWTH)
+    min_delta = th.get("hot_min_delta", mx.HOT_MIN_DELTA)
+
+    def_rows = "".join(
+        f"<tr><td><code>{e(d['key'])}</code> · <b>{e(d['name'])}</b></td>"
+        f"<td>{e(d['formula'])}</td><td>{e(d['src'])} · {e(d['use'])}</td></tr>"
+        for d in defs
+    )
+    avail_rows = "".join(
+        f"<tr><td><b>{e(a['platform'])}</b></td><td>{e(a['access'])}</td>"
+        f"<td>{e(a['metrics'])} · {e(a['video'])} · {e(a['screen'])}</td></tr>"
+        for a in avail
+    )
+    rules = [
+        ("AI 证据", "标题 / 摘要 / 频道名命中 AI 生成词（英文词边界），泛热门不入榜"),
+        ("时效与体量", f"可核验发布时间 ≤{win_d} 天；公开播放 ≥{mx.fmt_num(mx.HOT_MIN_VIEWS)}"),
+        ("爆发", f"四条满足其一：≥{min_vel:.0f}/h · ≥{min_ratio:.1f}× · 增长 ≥{min_growth * 100:.0f}% · Δ≥{mx.fmt_num(min_delta)}"),
+        ("破圈 / 快增 / 跃升", f"{br['window_days']} 天内播放 ≥{mx.fmt_num(br['min_views'])}、订阅 ≥{br['min_followers']}、倍数 ≥{br['min_ratio']}×；快增 ≥{mx.fmt_num(mx.FAST_VELOCITY)}/h，跃升增长 ≥{mx.SURGE_GROWTH * 100:.0f}% 或 Δ≥{mx.fmt_num(mx.SURGE_DELTA)}"),
+        ("分级与排序", f"按热点指数（{weight_line}）分位：S 前 15% / A 前 50% / B 其余；全部入榜视频带播放源，非视频与转引单列"),
+    ]
+    rule_html = "".join(f"<li><b>{e(k)}</b>：{e(v)}</li>" for k, v in rules)
+    return f"""<section id="method"><div class="wrap">
+<div class="sec-head appendix-head"><div><span class="eyebrow">Appendix · Data basis</span>
+<h2>口径依据</h2><p>指标定义、阈值与六平台可得性折叠备查，供核对榜单计算方式，不作为主要阅读路径。</p></div></div>
+<div class="appendix-grid">
+<details class="appendix-box"><summary>指标口径与数据定义 <small>{len(defs)} 项 · 点击展开</small></summary>
+<div class="def-wrap"><table class="def-table">
+<thead><tr><th>字段 / 指标</th><th>定义 / 公式</th><th>来源 · 作用</th></tr></thead>
+<tbody>{def_rows}</tbody></table></div>
+<ul class="appendix-rules">{rule_html}</ul>
+</details>
+<details class="appendix-box"><summary>六平台数据可得性 <small>{len(avail)} 个平台 · 点击展开</small></summary>
+<div class="def-wrap"><table class="def-table">
+<thead><tr><th>平台</th><th>接入方式</th><th>可核验指标 · 形态 · 参与筛选</th></tr></thead>
+<tbody>{avail_rows}</tbody></table></div>
+</details>
+</div></div></section>"""
+
+
 def render(issue: dict, timeline_data: dict | None = None) -> Path:
     if timeline_data is None:
         from . import timeline as _timeline
@@ -1023,7 +1067,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 <a class="brand" href="#top"><span class="brand-mark">✳</span>{e(issue['site_name'])}<small>{e(issue['site_name_en'])}</small></a>
 <nav class="nav-links"><a href="#guide">阅读导览</a><a href="#monitor">数据监测</a>
 <a href="#headlines">本期头条</a><a href="timeline.html">热点时间线</a><a href="#viral">热点拆解</a>
-<a href="#topics">视频题材</a><a href="#index">分类索引</a><a href="#past">往期</a><a href="#about">关于</a></nav>
+<a href="#topics">视频题材</a><a href="#index">分类索引</a><a href="#past">往期</a><a href="#method">口径依据</a><a href="#about">关于</a></nav>
 <div class="nav-cta"><button class="mini" id="themeBtn" type="button">暗夜 / 日光</button>
 <a class="btn btn-lime" style="padding:8px 16px" href="#monitor">看监测榜</a></div>
 </div></header>
@@ -1089,10 +1133,12 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 
 {_past_section(issue)}
 
+{_appendix_section(issue)}
+
 <section id="about" style="padding-top:10px"><div class="wrap panel about-in">
 <div><span class="eyebrow">Sources &amp; method</span>
 <h2 style="margin:8px 0 0;font-size:20px">可核验的持续检索</h2>
-<p>每天 08:00（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式与阈值完整列在「热点数据监测」里。</p>
+<p>每天 08:00（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式、阈值与六平台可得性见文末「口径依据」。</p>
 </div><div class="about-stats">
 <div><b>{stats.get('channels',0)}</b><span>YouTube 频道</span></div>
 <div><b>{stats.get('sources',0)}</b><span>公开来源</span></div>

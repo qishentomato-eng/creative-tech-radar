@@ -55,66 +55,91 @@ def _label(token: str, group: list[dict]) -> str:
     return f"{plat}「{token}」相关 AI 视频" if plat else f"「{token}」相关 AI 视频"
 
 
-TEMPLATE_HINTS = {
-    "parody": "名场面换台词，短平快反转",
-    "potter": "角色关系改写，适合连载",
-    "创造公开赛": "活动话题 + 高辨识度设定",
-    "christmas": "节日场景 + 熟悉角色二创",
-    "pharaoh": "痛觉转移 + 惨叫卡点",
-    "thanos": "经典台词 + 响指反差",
-}
-
-
-def _span_days(group: list[dict]) -> int:
-    from datetime import date
-    ds = sorted({(s.get("published") or "")[:10] for s in group if len((s.get("published") or "")) >= 10})
-    if len(ds) < 2:
-        return 1
-    try:
-        return max(1, (date.fromisoformat(ds[-1]) - date.fromisoformat(ds[0])).days)
-    except ValueError:
-        return 1
-
-
 def _news_from_cluster(c: dict, date_display: str) -> dict:
-    group = sorted(c["members"] or c["top"], key=lambda x: (x.get("hot_index", 0), x["views"]), reverse=True)
+    group = sorted(c["top"], key=lambda x: (x.get("hot_index", 0), x["views"]), reverse=True)
+    # Re-sort the full cluster members if available so the lead is really the hottest.
+    pool = c.get("members") or group
+    pool = sorted(pool, key=lambda x: (x.get("hot_index", 0), x["views"]), reverse=True)
+    group = pool
     lead = group[0]
     tok = c["token"]
     label = c.get("label") or _label(tok, group)
     count = len(group)
-    authors = {s.get("author") or s.get("channel") or "" for s in group}
-    authors.discard("")
-    n_authors = len(authors)
     views = sum(s["views"] for s in group)
     delta = sum(s.get("delta_views", 0) for s in group)
     avg_vel = round(sum(s.get("velocity", 0) for s in group) / count, 1)
+    avg_ratio = round(sum(s.get("ratio", 0) for s in group) / count, 1)
     max_ratio = max((s.get("ratio", 0) for s in group), default=0)
     plats = sorted({s.get("platform", "") for s in group if s.get("platform")})
-    span = _span_days(group)
     date_short = date_display.split()[0] if date_display else ""
     kicker = f"热点快报 · {date_short} · {' / '.join(plats) if plats else '全平台'}"
 
-    # Short reference-style title: what the template is + how many accounts follow.
-    title = f"{label}，{n_authors}个账号在做" if n_authors >= 2 else f"{label}，{count}条同题"
-    sub = f"{count} 条 · {metrics.fmt_num(views)}播放" + (f" · Δ+{metrics.fmt_num(delta)}" if delta >= 1000 else "")
-    lead_text = (
-        f"近 {span} 天 {n_authors} 个账号跟做，合计 {metrics.fmt_num(views)}播放；"
-        f"最高 {max_ratio:.1f}× 粉丝倍数。"
-    )
-    facts = [
-        {"value": metrics.fmt_num(views), "label": "总播放"},
-        {"value": str(n_authors), "label": "跟风账号"},
-        {
-            "value": f"{max_ratio:.1f}×" if max_ratio >= 2 else (metrics.fmt_num(avg_vel) + "/h"),
-            "label": "最高倍数" if max_ratio >= 2 else "平均增速",
-        },
-    ]
-    n_break = sum(1 for s in group if s.get("breakout"))
-    judge = f"{count} 条过四道门槛，{n_break} 条触发爆发线。"
-    hint = TEMPLATE_HINTS.get(tok, "同题多账号复刻，先看代表视频")
-    watch = f"{hint}；{' / '.join(plats) if plats else '全平台'}在跟。"
+    # Headline: concrete topic + the standout measured fact (no truncated English).
+    title = f"{label}：{count} 条视频合计 {metrics.fmt_num(views)}播放"
+    if delta >= 3000:
+        title += f"，跨期新增 {metrics.fmt_num(delta)}"
+    elif avg_vel >= 300:
+        title += f"，每小时 {metrics.fmt_num(avg_vel)}播放"
+    if max_ratio >= 5:
+        title += f"；代表作达 {max_ratio:.1f}× 粉丝倍数"
+    sub = f"代表：《{_short(lead['title'], 46)}》 · {lead.get('platform','')} · {lead.get('author','')}"
 
-    strength = sum(s.get("hot_index", 0) for s in group) + n_authors * 6 + count * 3 + min(delta, 100000) / 2000
+    # Lead paragraph: what happened, with named examples and real numbers.
+    opening = (
+        f"本期热点监测中，{label}簇共收录 {count} 条可播放视频，合计 {metrics.fmt_num(views)}次播放"
+        + (f"、跨期新增 {metrics.fmt_num(delta)}次" if delta > 0 else f"、平均每小时 {metrics.fmt_num(avg_vel)}次")
+        + "。"
+    )
+    examples = []
+    for s in group[:3]:
+        bits = [f"《{_short(s['title'], 34)}》（{s.get('platform','')}·{s.get('author','')}）{metrics.fmt_num(s['views'])}播放"]
+        if s.get("ratio", 0) >= 1:
+            bits.append(f"{s['ratio']:.1f}× 粉丝倍数")
+        if s.get("velocity", 0) >= 300:
+            bits.append(f"{metrics.fmt_num(s['velocity'])}/小时")
+        if s.get("delta_views", 0) >= 5000:
+            bits.append(f"Δ+{metrics.fmt_num(s['delta_views'])}")
+        examples.append("，".join(bits))
+    lead_text = opening + "其中 " + "；".join(examples) + "。"
+
+    # Fact strip: four measured values, never estimated.
+    max_views = max((s["views"] for s in group), default=0)
+    facts = [
+        {"value": metrics.fmt_num(views), "label": "簇总播放"},
+        {"value": str(count), "label": "入榜视频"},
+        {
+            "value": ("+" + metrics.fmt_num(delta)) if delta >= 1000 else (metrics.fmt_num(avg_vel) + "/h"),
+            "label": "跨期新增" if delta >= 1000 else "平均每小时",
+        },
+        (
+            {"value": f"{max_ratio:.1f}×", "label": "最高粉丝倍数"}
+            if max_ratio >= 2 else
+            {"value": metrics.fmt_num(max_views), "label": "最高单条播放"}
+        ),
+    ]
+
+    # Threshold audit: exactly how many passed each breakout rule.
+    n_fast = sum(1 for s in group if s.get("velocity", 0) >= 300)
+    n_ratio = sum(1 for s in group if s.get("ratio", 0) >= 5)
+    n_surge = sum(1 for s in group if s.get("growth", 0) >= 0.05)
+    n_delta = sum(1 for s in group if s.get("delta_views", 0) >= 5000)
+    n_break = sum(1 for s in group if s.get("breakout"))
+    judge = (
+        f"四道门槛核对：{count} 条均带 AI 证据、发布于 14 天内且播放 ≥5,000；"
+        f"{n_break} 条触发爆发线（{n_fast} 条 ≥300 播放/小时、{n_ratio} 条 ≥5× 粉丝倍数、"
+        f"{n_surge} 条跨期增长 ≥5%、{n_delta} 条 Δ≥5,000）。"
+    )
+
+    # Distribution / distribution-mechanism note derived from ratios and platforms.
+    plat_counts = Counter(s.get("platform", "") for s in group if s.get("platform"))
+    watch = "平台分布：" + "、".join(f"{p} {n} 条" for p, n in plat_counts.most_common()) + "。"
+    if avg_ratio < 2 and avg_vel >= 3000:
+        watch += "粉丝倍数偏低而绝对增速高，更接近平台活动分发带来的热度，而非账号粉丝基本盘。"
+    elif max_ratio >= 10:
+        watch += f"最高 {max_ratio:.1f}× 的粉丝倍数说明代表作由小体量账号跑出，属于典型低粉高赞。"
+    watch += "点左侧封面可直接播放代表视频。"
+
+    strength = sum(s.get("hot_index", 0) for s in group) + count * 4 + min(delta, 100000) / 2000
     return {
         "id": f"news-{tok}", "kicker": kicker,
         "title": title, "sub": sub,

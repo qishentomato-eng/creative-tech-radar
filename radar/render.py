@@ -144,7 +144,7 @@ button.mini:hover{color:var(--ink);border-color:var(--lime)}
  color:var(--violet);font-family:ui-monospace,Menlo,monospace}
 .news-lead{margin:16px 0 0;font-size:13px;line-height:1.85;color:#E7E4DC}
 html[data-theme="light"] .news-lead{color:#2C2A34}
-.news-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.news-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .news-fact{border:1px solid var(--line);border-radius:8px;padding:9px 8px;background:rgba(255,255,255,.025)}
 .news-fact b{display:block;font-size:15px;font-weight:900;font-family:ui-monospace,Menlo,monospace;color:var(--lime)}
 .news-fact span{display:block;margin-top:3px;font-size:10px;color:var(--sub)}
@@ -284,16 +284,6 @@ footer{color:var(--sub);padding:30px 0 34px;font-size:11.5px;border-top:1px soli
 .meme-top{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px}
 .meme-top a{font-size:11px;color:var(--ink);text-decoration:none;line-height:1.4;display:block}
 .meme-top a:hover{color:var(--lime)}
-.meme-samples{display:flex;flex-direction:column;gap:8px}
-.meme-top{flex-direction:row;align-items:flex-start;gap:7px;margin-top:0;padding-top:6px}
-.meme-top .sig-play{flex:none;margin-top:1px}
-.trend-strip{display:flex;gap:10px;flex-wrap:wrap}
-.trend-pill{border:1px solid var(--line);border-radius:9px;background:var(--panel);
- padding:10px 13px;font-size:11.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.trend-pill b{color:var(--ink);font-weight:800}
-.trend-pill small{color:var(--sub);font-size:10.5px}
-.appendix-box .bo-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.appendix-box .bo-row span{margin-left:auto;color:var(--sub);font-size:10.5px}
 .bo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .bo-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;
  display:grid;grid-template-columns:43% minmax(0,1fr);gap:14px;position:relative}
@@ -589,8 +579,8 @@ def _headline(h: dict, idx: int) -> str:
 </div><p class="news-lead">{e(h['lead_text'])}</p>
 <div class="news-facts">{facts_html}</div>
 <div class="hl-rows">
-<div class="hl-row why"><b>数据</b><span>{e(h['judge'])}</span></div>
-<div class="hl-row"><b>怎么跟</b><span>{e(h['watch'])}</span></div>
+<div class="hl-row why"><b>数据判读</b><span>{e(h['judge'])}</span></div>
+<div class="hl-row"><b>观察点</b><span>{e(h['watch'])}</span></div>
 </div><div class="hl-chip"><button class="chip" type="button" data-cat-go="{e(h['category'])}">{e(h['chip'])} →</button></div>
 </div></article>"""
 
@@ -647,91 +637,107 @@ def _past_row(label: str, brief: str, sub: str = "已存档") -> str:
 
 
 def _viral_section(issue: dict) -> str:
-    """Creative-template trends: multi-account follow-the-trend clusters, not single hits."""
-    from . import trends as tr
-
-    data = tr.build_trends(issue, limit=6)
-    active = data["active"]
-    classic = data["classic"]
-    breakouts = viral.build_breakouts(issue, limit=3)
-    if not active and not classic and not breakouts:
+    """Hot meme clusters + low-follower / fast-breakout video teardowns."""
+    clusters = viral.build_meme_clusters(issue, limit=4)
+    breakouts = viral.build_breakouts(issue, limit=4)
+    stats = issue.get("stats", {})
+    if not clusters and not breakouts:
         return ""
-    n_authors = sum(a["authors"] for a in active)
-    n_videos = sum(a["videos"] for a in active)
 
-    intro = (
-        f"看的是<b style='color:var(--lime)'>创意群</b>：同一套玩法有几个账号跟做、起势多久、是否跨平台。"
-        f"本期 <b>{len(active)}</b> 个活跃创意群、<b>{n_authors}</b> 个账号、<b>{n_videos}</b> 条作品；单条爆款放在末尾备查。"
+    total_cluster_views = sum(c["total_views"] for c in clusters)
+    total_cluster_items = sum(c["count"] for c in clusters)
+    lead = clusters[0] if clusters else None
+    narrative = (
+        f"本轮公开热点检索共 <b>{stats.get('hot', 0)}</b> 条，按梗归入 <b>{len(clusters)}</b> 个热点簇、"
+        f"合计 <b>{total_cluster_items}</b> 条视频与 <b>{viral.fmt_num(total_cluster_views)}</b> 播放；"
+        f"筛出 <b>{stats.get('breakouts', len(breakouts))}</b> 条低粉短期高赞候选，最高播放/订阅倍数 "
+        f"<b>{stats.get('top_ratio', breakouts[0]['ratio'] if breakouts else 0):.1f}×</b>。"
     )
+    if lead:
+        narrative += (
+            f"当前体量最大的是「{lead['name']}」：{lead['count']} 条、{viral.fmt_num(lead['total_views'])} 播放，"
+            f"海外 {lead['overseas']} / 中文 {lead['cn']}，判定为「{lead['stage']}」。"
+            "下表与卡片中的条目数、播放、订阅、倍数与发布时间均为抓取快照实数；"
+            "「为什么值得跟」是依据这些数字做的阶段判断，不是平台官方榜单。"
+        )
 
     table_rows = "".join(
-        f"""<tr><td><b>{e(a['name'])}</b></td>
-<td><span class="sticker {'st-lime' if a['stage']=='已成群' else 'st-coral' if a['stage']=='跟风扩散' else 'st-violet'}">{e(a['stage'])}</span></td>
-<td class="num">{a['authors']}</td><td class="num">{a['videos']}</td>
-<td class="num">{e(tr.metrics.fmt_num(a['views']))}</td>
-<td class="num">近 {max(1, a['span'])} 天</td><td>{e(a['template'])}</td></tr>"""
-        for a in active
+        f"""<tr><td><b>{e(c['name'])}</b></td><td><span class="sticker {'st-lime' if c['stage'] in ('已成规模','跨平台扩散') else 'st-coral' if c['stage']=='海外萌芽' else 'st-violet'}">{e(c['stage'])}</span></td>
+<td class="num">{c['count']}</td><td class="num">{e(viral.fmt_num(c['total_views']))}</td>
+<td class="num">海外 {c['overseas']} / 中文 {c['cn']}</td><td class="num">{c['fresh']}</td>
+<td>{e(c['lead'].get('title','')[:44])}</td></tr>"""
+        for c in clusters
     )
     evidence = f"""<div class="evidence-wrap"><table class="evidence">
-<thead><tr><th>创意群</th><th>阶段</th><th>账号</th><th>作品</th><th>合计播放</th><th>起势</th><th>模板</th></tr></thead>
-<tbody>{table_rows}</tbody></table></div>""" if active else ""
+<thead><tr><th>热点簇</th><th>扩散阶段</th><th>条目</th><th>合计播放</th><th>平台分布</th><th>本期新增</th><th>代表作品</th></tr></thead>
+<tbody>{table_rows}</tbody></table></div>""" if clusters else ""
 
-    cards = []
-    for a in active:
-        lead = a["lead"]
+    meme_cards = []
+    for c in clusters:
+        lead_item = c["lead"]
         pic = _img(
-            lead.get("thumbnail", "") or lead.get("metrics", {}).get("thumbnail", ""),
-            lead.get("thumbnail_fallback", ""), lead["title"], "meme-img",
-        ) if (lead.get("thumbnail") or lead.get("metrics", {}).get("thumbnail")) else ""
+            lead_item.get("thumbnail", ""), lead_item.get("thumbnail_fallback", ""),
+            lead_item["title"], "meme-img",
+        ) if lead_item.get("thumbnail") else ""
         visual = (
-            f'<div class="meme-visual" data-play="{e(lead.get("embed", ""))}" data-url="{e(lead["url"])}" '
-            f'data-title="{e(lead["title"])}">{pic}<span class="meme-play">{PLAY_SVG}</span></div>'
+            f'<div class="meme-visual" data-play="{e(lead_item.get("embed", ""))}" data-url="{e(lead_item["url"])}" '
+            f'data-title="{e(lead_item["title"])}">{pic}'
+            f'<span class="meme-play">{PLAY_SVG}</span></div>'
             if pic else ""
         )
-        samples = "".join(
-            f'<div class="meme-top"><button class="sig-play" type="button" data-play="{e(s.get("embed",""))}" '
-            f'data-url="{e(s["url"])}" data-title="{e(s["title"])}">▶</button>'
-            f'<a href="{e(s["url"])}" target="_blank" rel="noopener">'
-            f'{e((s.get("author") or s.get("channel") or "")[:18])} · {e(s["title"][:38])}</a></div>'
-            for s in a["samples"][:3]
+        top_links = "".join(
+            f'<a href="{e(x["url"])}" target="_blank" rel="noopener">'
+            f'{e(x["title"][:56])}</a>'
+            for x in c["top"][:2]
         )
-        cards.append(f"""<article class="meme-card">
+        meme_cards.append(f"""<article class="meme-card">
 {visual}
-<div class="meme-nums"><span>{a['authors']} 账号</span><span>{a['videos']} 条</span>
-<span>{e(tr.metrics.fmt_num(a['views']))} 播放</span><span>近 {max(1, a['span'])} 天</span></div>
-<span class="sticker {'st-lime' if a['stage']=='已成群' else 'st-coral' if a['stage']=='跟风扩散' else 'st-violet'}">{e(a['stage'])}</span>
-<p class="meme-narr"><b>跟风</b> {e(a['why'])}</p>
-<p class="meme-angle">{e(a['template'])}</p>
-<div class="meme-samples">{samples}</div>
+<div class="meme-nums"><span>{c['count']} 条</span><span>{e(viral.fmt_num(c['total_views']))} 播放</span>
+<span>海外 {c['overseas']} · 中文 {c['cn']}</span></div>
+<span class="sticker {'st-lime' if c['stage'] in ('已成规模', '跨平台扩散') else 'st-coral' if c['stage'] == '海外萌芽' else 'st-violet'}">{e(c['stage'])}</span>
+<p class="meme-narr"><b>热点讲解</b> {e(c['brief'])}</p>
+<p class="meme-angle">{e(c['angle'])}</p>
+<p class="meme-why">{e(c['stage_reason'])}</p>
+<p class="meme-how"><b>怎么跟做</b> {e(c['how'][0])}</p>
+<div class="meme-top">{top_links}</div>
 </article>""")
 
-    lineage = "".join(
-        f"""<div class="trend-pill"><b>{e(c['short'])}</b>
-<span class="sticker {'st-lime' if c['stage']!='本期未检出' else 'st-ghost'}">{e(c['stage'])}</span>
-<small>{e(c['template'])} · {e(c['why'])}</small></div>"""
-        for c in classic
-    )
-    lineage_block = f"""<div class="viral-sub"><h3>早期模板 · 谱系</h3>
-<span>反派出场「well well well」等经典模板；仅按本期真实命中显示跟进，未命中即标未检出</span></div>
-<div class="trend-strip">{lineage}</div>""" if lineage else ""
-
-    bo_rows = "".join(
-        f"""<div class="bo-row"><b>{b['ratio']:.1f}×</b>{e(b['title'][:56])}
-<span>{e(b['platform'])} · {e(tr.metrics.fmt_num(b['views']))}播放</span></div>"""
-        for b in breakouts
-    )
-    bo_block = f"""<details class="appendix-box"><summary>单条低粉高赞 <small>{len(breakouts)} 条 · 附</small></summary>
-<div class="bo-list" style="margin:12px 14px">{bo_rows}</div></details>""" if breakouts else ""
+    bo_cards = []
+    for b in breakouts:
+        pic = _img(
+            b["thumbnail"], b["thumbnail_fallback"], b["title"], "bo-img",
+        ) if b.get("thumbnail") else ""
+        media = (
+            f'<div class="bo-media" data-play="{e(b.get("embed", ""))}" data-url="{e(b["url"])}" '
+            f'data-title="{e(b["title"])}">{pic}'
+            f'<span class="bo-ratio">{b["ratio"]:.1f}×</span>'
+            f'<span class="meme-play">{PLAY_SVG}</span></div>'
+            if pic else ""
+        )
+        how = "；".join(b["how"][:2])
+        bo_cards.append(f"""<article class="bo-card">
+{media}<div class="bo-body">
+<div class="bo-metrics"><span>{e(b['platform'])}</span><span>{e(b['age_text'])}</span>
+<span>{e(viral.fmt_num(b['views']))} 播放</span><span>{e(viral.fmt_num(b['followers']))} 订阅</span></div>
+<h4><a href="{e(b['url'])}" target="_blank" rel="noopener">{e(b['title'][:72])}</a></h4>
+<div class="bo-row"><b>为什么爆</b>{e(b['why'])}</div>
+<div class="bo-row"><b>怎么做</b>{e(how)}。</div>
+<div class="bo-row care"><b>要注意</b>{e(b['care'])}</div>
+</div></article>""")
 
     return f"""<section id="viral"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow">Creative trends</span>
-<h2>创意群 · 跟风趋势</h2>
-<p>{intro}</p></div></div>
+<div class="sec-head"><div><span class="eyebrow">Hot meme &amp; breakout</span>
+<h2>热点创作监测</h2>
+<p>追踪法老替疼、灭霸、哈利波特等热点二创的跨平台扩散，并拆解低粉短期高赞视频；播放、订阅与发布时长均为公开抓取实数。</p></div>
+<span style="font-size:12px;color:var(--sub);max-width:360px;text-align:right">
+本轮热点检索 <b style="color:var(--lime)">{stats.get('hot', 0)}</b> 条 ·
+破圈候选 <b style="color:var(--coral)">{stats.get('breakouts', 0)}</b> 条</span></div>
+<div class="viral-lead">{narrative}</div>
 {evidence}
-<div class="viral-sub"><h3>活跃创意群</h3><span>按多账号跟做规模排序，点 ▶ 播放不同作者的跟进视频</span></div>
-<div class="meme-grid">{''.join(cards)}</div>
-{lineage_block}
-{bo_block}
+<div class="viral-sub"><h3>热点梗扩散 · 逐簇讲解</h3><span>每一簇先列数据，再给扩散判断与可执行的跟做方向</span></div>
+<div class="meme-grid">{''.join(meme_cards)}</div>
+<div class="viral-sub"><h3>低粉短期高赞 · 拆解</h3><span>14 天内发布、播放/订阅 ≥ 5 倍，按倍数与绝对播放综合排序</span></div>
+<div class="bo-list">{''.join(bo_cards)}</div>
 </div></section>"""
 
 
@@ -825,7 +831,8 @@ def _monitor_section(issue: dict) -> str:
     return f"""<section id="monitor"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Metric-driven monitoring</span>
 <h2>热点数据监测</h2>
-<p>只收<b style="color:var(--lime)">可播放的 AI 热点视频</b>：过四道门槛、按热点指数排序；不达门槛不入榜。本期
+<p>热点榜只收<b style="color:var(--lime)">可播放的 AI 热点视频</b>：按 AI 证据、时效、体量与爆发门槛筛出，再由数据决定谁入榜、谁排前面；
+播放很高但没有 AI 证据、发布时间不可核验或不满足爆发条件的视频一律不入榜。本期入榜
 <b style="color:var(--coral)">{mon['pool']}</b> 条（全部可点播），{mon['tracked']} 条跨期在榜、
 {mon['with_delta']} 条有真实播放增量（合计 +{e(mx.fmt_num(mon['total_delta']))}）；
 另有 {mon.get('related', 0)} 条非视频 / 转引关联信号单列。</p></div>
@@ -862,7 +869,7 @@ def _guide_section(issue: dict, categories: list[dict]) -> str:
         ("01", "热点数据监测", "由 AI 证据、时效、体量与爆发门槛筛出可播放热点并排名；完整口径折叠在文末", "#monitor", f"{(issue.get('monitor') or {}).get('pool', 0)} 条入榜视频"),
         ("02", "本期头条", "S / A 分级的热点新闻：讲清发生了什么、代表视频是谁、数据支撑在哪", "#headlines", f"{len(analysis.build_headlines(issue, 4))} 条精选"),
         ("03", "热点时间线", "以今天为中心看前后半年，含观察窗口、逐月文字讲解与历史热点", "timeline.html", f"{stats.get('hot', 0)} 条热点"),
-        ("04", "创意群趋势", "多账号跟做的二创模板、起势与早期谱系", "#viral", f"{(issue.get('stats', {})).get('clusters', 0)} 个创意群"),
+        ("04", "热点创作监测", "法老替疼、灭霸、哈利波特等二创簇的扩散讲解，与低粉高赞视频拆解", "#viral", f"{stats.get('clusters', 0)} 簇 · {stats.get('breakouts', 0)} 条破圈"),
         ("05", "视频题材", "把可播放视频按题材聚成小专题，点封面直接看片", "#topics", "按题材看片"),
         ("06", "分类索引", "全部条目按 6 个互斥分类筛选，支持关键词与来源搜索", "#index", f"{stats.get('total', 0)} 条全量"),
         ("07", "往期", "每天一期存档，回看判断与热点是怎么变化的", "#past", f"已存 {len(issue.get('past_issues', []))} 期"),
@@ -1059,7 +1066,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 <header class="nav"><div class="wrap nav-in">
 <a class="brand" href="#top"><span class="brand-mark">✳</span>{e(issue['site_name'])}<small>{e(issue['site_name_en'])}</small></a>
 <nav class="nav-links"><a href="#guide">阅读导览</a><a href="#monitor">数据监测</a>
-<a href="#headlines">本期头条</a><a href="timeline.html">热点时间线</a><a href="#viral">创意群</a>
+<a href="#headlines">本期头条</a><a href="timeline.html">热点时间线</a><a href="#viral">热点拆解</a>
 <a href="#topics">视频题材</a><a href="#index">分类索引</a><a href="#past">往期</a><a href="#method">口径依据</a><a href="#about">关于</a></nav>
 <div class="nav-cta"><button class="mini" id="themeBtn" type="button">暗夜 / 日光</button>
 <a class="btn btn-lime" style="padding:8px 16px" href="#monitor">看监测榜</a></div>
@@ -1093,7 +1100,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 
 <section id="headlines"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Headline analysis</span>
-<h2>本期头条</h2><p>看创意群怎么起势、几个账号在跟；点封面即播。</p></div>
+<h2>本期头条</h2><p>按监测数据写成快报：一眼看清热点是什么、哪支视频在带节奏、播放与爆发数据如何；点封面即可看片。</p></div>
 <span style="font-size:12px;color:var(--sub);max-width:420px;text-align:right">{e(issue['brief'])}</span></div>
 <div class="headlines">{''.join(_headline(h, i+1) for i, h in enumerate(headlines))}</div>
 </div></section>
@@ -1131,7 +1138,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 <section id="about" style="padding-top:10px"><div class="wrap panel about-in">
 <div><span class="eyebrow">Sources &amp; method</span>
 <h2 style="margin:8px 0 0;font-size:20px">可核验的持续检索</h2>
-<p>每天 08:00 轮询公开源，跨期按 URL 去重并追踪跟进账号、播放增量与增长率。热点榜与创意群均基于真实抓取；X / Instagram / TikTok / Facebook 仅作转引线索，不编造播放数。口径见文末。</p>
+<p>每天 08:00（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式、阈值与六平台可得性见文末「口径依据」。</p>
 </div><div class="about-stats">
 <div><b>{stats.get('channels',0)}</b><span>YouTube 频道</span></div>
 <div><b>{stats.get('sources',0)}</b><span>公开来源</span></div>

@@ -140,59 +140,6 @@ HOT_MEME_CLUSTERS = [
     },
 ]
 
-# Creative templates tracked as follow-the-trend clusters, including early classics.
-# Counts are ONLY computed from real captured items; unmatched templates show "本期未检出".
-CREATIVE_TEMPLATES = [
-    {
-        "id": "villain-entrance",
-        "name": "反派出场 · well well well",
-        "short": "反派出场",
-        "origin": "早期热点",
-        "template": "反派缓步入场 + 一句低频台词卡点，换角色 / IP 复刻",
-        "keywords": ["well well well", "反派出场", "villain entrance"],
-    },
-    {
-        "id": "pharaoh",
-        "name": "替法老疼的人",
-        "short": "法老替疼",
-        "origin": "早期热点",
-        "template": "壁画分层 + 痛觉转移 + 惨叫卡点，句式可填空",
-        "keywords": ["替法老疼", "pharaoh", "法老"],
-    },
-    {
-        "id": "thanos",
-        "name": "灭霸响指二创",
-        "short": "灭霸响指",
-        "origin": "早期热点",
-        "template": "经典台词 + 响指反转，换脸换场景制造反差",
-        "keywords": ["thanos", "灭霸", "响指"],
-    },
-    {
-        "id": "harrypotter",
-        "name": "哈利波特角色二创",
-        "short": "哈利波特",
-        "origin": "持续模板",
-        "template": "角色关系改写与平行剧情，演员化镜头",
-        "keywords": ["harry potter", "malfoy", "hogwarts", "draco", "哈利波特", "马尔福", "霍格沃茨", "drarry"],
-    },
-    {
-        "id": "anime-crossover",
-        "name": "日漫跨界对决",
-        "short": "跨界对决",
-        "origin": "在跟趋势",
-        "template": "两个熟悉角色同场对阵，一眼看懂悬念",
-        "keywords": ["vs", "crossover", "matchup", "duel", "对决", "跨界", "fight"],
-    },
-    {
-        "id": "parody",
-        "name": "AI 恶搞 / 台词改写",
-        "short": "AI 恶搞",
-        "origin": "在跟趋势",
-        "template": "名场面换台词或换角色，短平快反转",
-        "keywords": ["parody", "meme", "spoof", "恶搞", "二创", "整活", "remix"],
-    },
-]
-
 # Breakout heuristic: short-window view/follower ratio + absolute floor.
 BREAKOUT_WINDOW_DAYS = 14
 BREAKOUT_MIN_RATIO = 5.0

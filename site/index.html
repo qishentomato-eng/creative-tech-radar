@@ -130,7 +130,7 @@ button.mini:hover{color:var(--ink);border-color:var(--lime)}
  color:var(--violet);font-family:ui-monospace,Menlo,monospace}
 .news-lead{margin:16px 0 0;font-size:13px;line-height:1.85;color:#E7E4DC}
 html[data-theme="light"] .news-lead{color:#2C2A34}
-.news-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.news-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .news-fact{border:1px solid var(--line);border-radius:8px;padding:9px 8px;background:rgba(255,255,255,.025)}
 .news-fact b{display:block;font-size:15px;font-weight:900;font-family:ui-monospace,Menlo,monospace;color:var(--lime)}
 .news-fact span{display:block;margin-top:3px;font-size:10px;color:var(--sub)}
@@ -270,16 +270,6 @@ footer{color:var(--sub);padding:30px 0 34px;font-size:11.5px;border-top:1px soli
 .meme-top{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px}
 .meme-top a{font-size:11px;color:var(--ink);text-decoration:none;line-height:1.4;display:block}
 .meme-top a:hover{color:var(--lime)}
-.meme-samples{display:flex;flex-direction:column;gap:8px}
-.meme-top{flex-direction:row;align-items:flex-start;gap:7px;margin-top:0;padding-top:6px}
-.meme-top .sig-play{flex:none;margin-top:1px}
-.trend-strip{display:flex;gap:10px;flex-wrap:wrap}
-.trend-pill{border:1px solid var(--line);border-radius:9px;background:var(--panel);
- padding:10px 13px;font-size:11.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.trend-pill b{color:var(--ink);font-weight:800}
-.trend-pill small{color:var(--sub);font-size:10.5px}
-.appendix-box .bo-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.appendix-box .bo-row span{margin-left:auto;color:var(--sub);font-size:10.5px}
 .bo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .bo-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;
  display:grid;grid-template-columns:43% minmax(0,1fr);gap:14px;position:relative}
@@ -453,7 +443,7 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <header class="nav"><div class="wrap nav-in">
 <a class="brand" href="#top"><span class="brand-mark">✳</span>信号笔记<small>Signal Notes</small></a>
 <nav class="nav-links"><a href="#guide">阅读导览</a><a href="#monitor">数据监测</a>
-<a href="#headlines">本期头条</a><a href="timeline.html">热点时间线</a><a href="#viral">创意群</a>
+<a href="#headlines">本期头条</a><a href="timeline.html">热点时间线</a><a href="#viral">热点拆解</a>
 <a href="#topics">视频题材</a><a href="#index">分类索引</a><a href="#past">往期</a><a href="#method">口径依据</a><a href="#about">关于</a></nav>
 <div class="nav-cta"><button class="mini" id="themeBtn" type="button">暗夜 / 日光</button>
 <a class="btn btn-lime" style="padding:8px 16px" href="#monitor">看监测榜</a></div>
@@ -499,7 +489,7 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <h3>热点数据监测</h3><p>由 AI 证据、时效、体量与爆发门槛筛出可播放热点并排名；完整口径折叠在文末</p><span class="guide-foot">17 条入榜视频 →</span></a><a class="guide-card" href="#headlines"><span class="guide-num">02</span>
 <h3>本期头条</h3><p>S / A 分级的热点新闻：讲清发生了什么、代表视频是谁、数据支撑在哪</p><span class="guide-foot">4 条精选 →</span></a><a class="guide-card" href="timeline.html"><span class="guide-num">03</span>
 <h3>热点时间线</h3><p>以今天为中心看前后半年，含观察窗口、逐月文字讲解与历史热点</p><span class="guide-foot">36 条热点 →</span></a><a class="guide-card" href="#viral"><span class="guide-num">04</span>
-<h3>创意群趋势</h3><p>多账号跟做的二创模板、起势与早期谱系</p><span class="guide-foot">4 个创意群 →</span></a><a class="guide-card" href="#topics"><span class="guide-num">05</span>
+<h3>热点创作监测</h3><p>法老替疼、灭霸、哈利波特等二创簇的扩散讲解，与低粉高赞视频拆解</p><span class="guide-foot">4 簇 · 6 条破圈 →</span></a><a class="guide-card" href="#topics"><span class="guide-num">05</span>
 <h3>视频题材</h3><p>把可播放视频按题材聚成小专题，点封面直接看片</p><span class="guide-foot">按题材看片 →</span></a><a class="guide-card" href="#index"><span class="guide-num">06</span>
 <h3>分类索引</h3><p>全部条目按 6 个互斥分类筛选，支持关键词与来源搜索</p><span class="guide-foot">144 条全量 →</span></a><a class="guide-card" href="#past"><span class="guide-num">07</span>
 <h3>往期</h3><p>每天一期存档，回看判断与热点是怎么变化的</p><span class="guide-foot">已存 2 期 →</span></a><a class="guide-card" href="#method"><span class="guide-num">08</span>
@@ -523,7 +513,7 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 
 <section id="headlines"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Headline analysis</span>
-<h2>本期头条</h2><p>看创意群怎么起势、几个账号在跟；点封面即播。</p></div>
+<h2>本期头条</h2><p>按监测数据写成快报：一眼看清热点是什么、哪支视频在带节奏、播放与爆发数据如何；点封面即可看片。</p></div>
 <span style="font-size:12px;color:var(--sub);max-width:420px;text-align:right">本期从 Bluesky、B站热门风向、Facebook（转引）、GitHub、GitHub Trending 等 13 个公开来源收录 144 条内容，归为 5 个方向；其中「AI 创意视频」最集中（85 条），单条最高分来自 GitHub Trending 的「bytedance/deer-flow」。跨期追踪：新出现 67 条，连续在榜 77 条，热度上升 27 条。各方向节奏平稳，可以从下方视觉索引里按来源细看。</span></div>
 <div class="headlines"><article class="panel hl news" id="hl-1">
 <div class="hl-media"><div class="hl-main" data-play="https://www.youtube.com/embed/yoDztCchXO0" data-url="https://www.youtube.com/watch?v=yoDztCchXO0" data-title="Howard Wolowitz Finally Meets His Dad! ( Ai Parody )">
@@ -537,13 +527,13 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <div class="hl-body"><div class="hl-top">
 <div class="grade S">S</div>
 <div class="hl-title"><div class="news-kicker">热点快报 · 2027.01.01 · YouTube</div>
-<h3>AI 恶搞二创，4个账号在做</h3><div class="hl-sub">7 条 · 49.9万播放 · Δ+4.3万</div></div>
+<h3>AI 恶搞二创：7 条视频合计 49.9万播放，跨期新增 4.3万；代表作达 33.9× 粉丝倍数</h3><div class="hl-sub">代表：《Howard Wolowitz Finally Meets His Dad! ( Ai…》 · YouTube · Big Bang Fan Ai Parody Channel</div></div>
 <button class="share" type="button" data-share="hl-1">分享</button>
-</div><p class="news-lead">近 4 天 4 个账号跟做，合计 49.9万播放；最高 33.9× 粉丝倍数。</p>
-<div class="news-facts"><div class="news-fact"><b>49.9万</b><span>总播放</span></div><div class="news-fact"><b>4</b><span>跟风账号</span></div><div class="news-fact"><b>33.9×</b><span>最高倍数</span></div></div>
+</div><p class="news-lead">本期热点监测中，AI 恶搞二创簇共收录 7 条可播放视频，合计 49.9万次播放、跨期新增 4.3万次。其中 《Howard Wolowitz Finally Meets…》（YouTube·Big Bang Fan Ai Parody Channel）11.7万播放，33.9× 粉丝倍数，977/小时，Δ+1.1万；《Sheldon Is Home Alone On Christmas…》（YouTube·Big Bang Fan Ai Parody Channel）9.2万播放，26.5× 粉丝倍数，956/小时，Δ+2.4万；《harry potter behind the scenes…》（YouTube·Movies pranks ）3.0万播放，11.4× 粉丝倍数，419/小时。</p>
+<div class="news-facts"><div class="news-fact"><b>49.9万</b><span>簇总播放</span></div><div class="news-fact"><b>7</b><span>入榜视频</span></div><div class="news-fact"><b>+4.3万</b><span>跨期新增</span></div><div class="news-fact"><b>33.9×</b><span>最高粉丝倍数</span></div></div>
 <div class="hl-rows">
-<div class="hl-row why"><b>数据</b><span>7 条过四道门槛，4 条触发爆发线。</span></div>
-<div class="hl-row"><b>怎么跟</b><span>名场面换台词，短平快反转；YouTube在跟。</span></div>
+<div class="hl-row why"><b>数据判读</b><span>四道门槛核对：7 条均带 AI 证据、发布于 14 天内且播放 ≥5,000；4 条触发爆发线（7 条 ≥300 播放/小时、5 条 ≥5× 粉丝倍数、4 条跨期增长 ≥5%、2 条 Δ≥5,000）。</span></div>
+<div class="hl-row"><b>观察点</b><span>平台分布：YouTube 7 条。最高 33.9× 的粉丝倍数说明代表作由小体量账号跑出，属于典型低粉高赞。点左侧封面可直接播放代表视频。</span></div>
 </div><div class="hl-chip"><button class="chip" type="button" data-cat-go="ai-video">进入分类 · AI 创意视频 →</button></div>
 </div></article><article class="panel hl news" id="hl-2">
 <div class="hl-media"><div class="hl-main" data-play="https://www.youtube.com/embed/7S1cyfN-ck4" data-url="https://www.youtube.com/watch?v=7S1cyfN-ck4" data-title="When Potter Met Malfoy | Malfoid AI Fan Film">
@@ -557,13 +547,13 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <div class="hl-body"><div class="hl-top">
 <div class="grade A">A</div>
 <div class="hl-title"><div class="news-kicker">热点快报 · 2027.01.01 · YouTube</div>
-<h3>哈利波特 AI 同人，3个账号在做</h3><div class="hl-sub">4 条 · 23.8万播放 · Δ+1.6万</div></div>
+<h3>哈利波特 AI 同人：4 条视频合计 23.8万播放，跨期新增 1.6万；代表作达 21.2× 粉丝倍数</h3><div class="hl-sub">代表：《When Potter Met Malfoy | Malfoid AI Fan Film》 · YouTube · Matiel_AI</div></div>
 <button class="share" type="button" data-share="hl-2">分享</button>
-</div><p class="news-lead">近 2 天 3 个账号跟做，合计 23.8万播放；最高 21.2× 粉丝倍数。</p>
-<div class="news-facts"><div class="news-fact"><b>23.8万</b><span>总播放</span></div><div class="news-fact"><b>3</b><span>跟风账号</span></div><div class="news-fact"><b>21.2×</b><span>最高倍数</span></div></div>
+</div><p class="news-lead">本期热点监测中，哈利波特 AI 同人簇共收录 4 条可播放视频，合计 23.8万次播放、跨期新增 1.6万次。其中 《When Potter Met Malfoy | Malfoid…》（YouTube·Matiel_AI）17.1万播放，21.2× 粉丝倍数，1,781/小时，Δ+6,298；《harry potter behind the scenes…》（YouTube·Movies pranks ）3.0万播放，11.4× 粉丝倍数，419/小时；《harry potter deleted scenes…》（YouTube·Movies pranks ）1.9万播放，7.2× 粉丝倍数，396/小时。</p>
+<div class="news-facts"><div class="news-fact"><b>23.8万</b><span>簇总播放</span></div><div class="news-fact"><b>4</b><span>入榜视频</span></div><div class="news-fact"><b>+1.6万</b><span>跨期新增</span></div><div class="news-fact"><b>21.2×</b><span>最高粉丝倍数</span></div></div>
 <div class="hl-rows">
-<div class="hl-row why"><b>数据</b><span>4 条过四道门槛，2 条触发爆发线。</span></div>
-<div class="hl-row"><b>怎么跟</b><span>角色关系改写，适合连载；YouTube在跟。</span></div>
+<div class="hl-row why"><b>数据判读</b><span>四道门槛核对：4 条均带 AI 证据、发布于 14 天内且播放 ≥5,000；2 条触发爆发线（3 条 ≥300 播放/小时、4 条 ≥5× 粉丝倍数、3 条跨期增长 ≥5%、1 条 Δ≥5,000）。</span></div>
+<div class="hl-row"><b>观察点</b><span>平台分布：YouTube 4 条。最高 21.2× 的粉丝倍数说明代表作由小体量账号跑出，属于典型低粉高赞。点左侧封面可直接播放代表视频。</span></div>
 </div><div class="hl-chip"><button class="chip" type="button" data-cat-go="ai-video">进入分类 · AI 创意视频 →</button></div>
 </div></article><article class="panel hl news" id="hl-3">
 <div class="hl-media"><div class="hl-main" data-play="https://www.youtube.com/embed/i-26z4YK9ig" data-url="https://www.youtube.com/watch?v=i-26z4YK9ig" data-title="Sheldon Is Home Alone On Christmas! ( Ai Parody )">
@@ -577,13 +567,13 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <div class="hl-body"><div class="hl-top">
 <div class="grade A">A</div>
 <div class="hl-title"><div class="news-kicker">热点快报 · 2027.01.01 · YouTube</div>
-<h3>圣诞主题 AI 二创，2个账号在做</h3><div class="hl-sub">2 条 · 11.0万播放 · Δ+2.6万</div></div>
+<h3>圣诞主题 AI 二创：2 条视频合计 11.0万播放，跨期新增 2.6万；代表作达 26.5× 粉丝倍数</h3><div class="hl-sub">代表：《Sheldon Is Home Alone On Christmas! ( Ai…》 · YouTube · Big Bang Fan Ai Parody Channel</div></div>
 <button class="share" type="button" data-share="hl-3">分享</button>
-</div><p class="news-lead">近 1 天 2 个账号跟做，合计 11.0万播放；最高 26.5× 粉丝倍数。</p>
-<div class="news-facts"><div class="news-fact"><b>11.0万</b><span>总播放</span></div><div class="news-fact"><b>2</b><span>跟风账号</span></div><div class="news-fact"><b>26.5×</b><span>最高倍数</span></div></div>
+</div><p class="news-lead">本期热点监测中，圣诞主题 AI 二创簇共收录 2 条可播放视频，合计 11.0万次播放、跨期新增 2.6万次。其中 《Sheldon Is Home Alone On Christmas…》（YouTube·Big Bang Fan Ai Parody Channel）9.2万播放，26.5× 粉丝倍数，956/小时，Δ+2.4万；《Drarry | A Christmas HONK-HONK…》（YouTube·Bezexa）1.8万播放，7.0× 粉丝倍数。</p>
+<div class="news-facts"><div class="news-fact"><b>11.0万</b><span>簇总播放</span></div><div class="news-fact"><b>2</b><span>入榜视频</span></div><div class="news-fact"><b>+2.6万</b><span>跨期新增</span></div><div class="news-fact"><b>26.5×</b><span>最高粉丝倍数</span></div></div>
 <div class="hl-rows">
-<div class="hl-row why"><b>数据</b><span>2 条过四道门槛，1 条触发爆发线。</span></div>
-<div class="hl-row"><b>怎么跟</b><span>节日场景 + 熟悉角色二创；YouTube在跟。</span></div>
+<div class="hl-row why"><b>数据判读</b><span>四道门槛核对：2 条均带 AI 证据、发布于 14 天内且播放 ≥5,000；1 条触发爆发线（1 条 ≥300 播放/小时、2 条 ≥5× 粉丝倍数、2 条跨期增长 ≥5%、1 条 Δ≥5,000）。</span></div>
+<div class="hl-row"><b>观察点</b><span>平台分布：YouTube 2 条。最高 26.5× 的粉丝倍数说明代表作由小体量账号跑出，属于典型低粉高赞。点左侧封面可直接播放代表视频。</span></div>
 </div><div class="hl-chip"><button class="chip" type="button" data-cat-go="ai-video">进入分类 · AI 创意视频 →</button></div>
 </div></article><article class="panel hl news" id="hl-4">
 <div class="hl-media"><div class="hl-main" data-play="https://player.bilibili.com/player.html?bvid=BV18h24zfEUV&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV18h24zfEUV" data-title="【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开赛】">
@@ -597,13 +587,13 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <div class="hl-body"><div class="hl-top">
 <div class="grade A">A</div>
 <div class="hl-title"><div class="news-kicker">热点快报 · 2027.01.01 · B站</div>
-<h3>B站 AI 创造公开赛，2个账号在做</h3><div class="hl-sub">2 条 · 34.8万播放</div></div>
+<h3>B站 AI 创造公开赛：2 条视频合计 34.8万播放，每小时 1.2万播放</h3><div class="hl-sub">代表：《【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开赛】》 · B站 · 超绝可爱无邪酱</div></div>
 <button class="share" type="button" data-share="hl-4">分享</button>
-</div><p class="news-lead">近 1 天 2 个账号跟做，合计 34.8万播放；最高 0.6× 粉丝倍数。</p>
-<div class="news-facts"><div class="news-fact"><b>34.8万</b><span>总播放</span></div><div class="news-fact"><b>2</b><span>跟风账号</span></div><div class="news-fact"><b>1.2万/h</b><span>平均增速</span></div></div>
+</div><p class="news-lead">本期热点监测中，B站 AI 创造公开赛簇共收录 2 条可播放视频，合计 34.8万次播放、平均每小时 1.2万次。其中 《【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开…》（B站·超绝可爱无邪酱）21.0万播放，1.6万/小时；《在B站就能玩到的搜打撤，点击即玩！！【B站AI创造公开赛】》（B站·土豆味小哲）13.8万播放，7,208/小时。</p>
+<div class="news-facts"><div class="news-fact"><b>34.8万</b><span>簇总播放</span></div><div class="news-fact"><b>2</b><span>入榜视频</span></div><div class="news-fact"><b>1.2万/h</b><span>平均每小时</span></div><div class="news-fact"><b>21.0万</b><span>最高单条播放</span></div></div>
 <div class="hl-rows">
-<div class="hl-row why"><b>数据</b><span>2 条过四道门槛，0 条触发爆发线。</span></div>
-<div class="hl-row"><b>怎么跟</b><span>活动话题 + 高辨识度设定；B站在跟。</span></div>
+<div class="hl-row why"><b>数据判读</b><span>四道门槛核对：2 条均带 AI 证据、发布于 14 天内且播放 ≥5,000；0 条触发爆发线（2 条 ≥300 播放/小时、0 条 ≥5× 粉丝倍数、0 条跨期增长 ≥5%、0 条 Δ≥5,000）。</span></div>
+<div class="hl-row"><b>观察点</b><span>平台分布：B站 2 条。粉丝倍数偏低而绝对增速高，更接近平台活动分发带来的热度，而非账号粉丝基本盘。点左侧封面可直接播放代表视频。</span></div>
 </div><div class="hl-chip"><button class="chip" type="button" data-cat-go="ai-video">进入分类 · AI 创意视频 →</button></div>
 </div></article></div>
 </div></section>
@@ -659,7 +649,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <section id="monitor"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Metric-driven monitoring</span>
 <h2>热点数据监测</h2>
-<p>只收<b style="color:var(--lime)">可播放的 AI 热点视频</b>：过四道门槛、按热点指数排序；不达门槛不入榜。本期
+<p>热点榜只收<b style="color:var(--lime)">可播放的 AI 热点视频</b>：按 AI 证据、时效、体量与爆发门槛筛出，再由数据决定谁入榜、谁排前面；
+播放很高但没有 AI 证据、发布时间不可核验或不满足爆发条件的视频一律不入榜。本期入榜
 <b style="color:var(--coral)">17</b> 条（全部可点播），5 条跨期在榜、
 9 条有真实播放增量（合计 +5.5万）；
 另有 22 条非视频 / 转引关联信号单列。</p></div>
@@ -967,64 +958,104 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 </div></section>
 
 <section id="viral"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow">Creative trends</span>
-<h2>创意群 · 跟风趋势</h2>
-<p>看的是<b style='color:var(--lime)'>创意群</b>：同一套玩法有几个账号跟做、起势多久、是否跨平台。本期 <b>3</b> 个活跃创意群、<b>13</b> 个账号、<b>18</b> 条作品；单条爆款放在末尾备查。</p></div></div>
+<div class="sec-head"><div><span class="eyebrow">Hot meme &amp; breakout</span>
+<h2>热点创作监测</h2>
+<p>追踪法老替疼、灭霸、哈利波特等热点二创的跨平台扩散，并拆解低粉短期高赞视频；播放、订阅与发布时长均为公开抓取实数。</p></div>
+<span style="font-size:12px;color:var(--sub);max-width:360px;text-align:right">
+本轮热点检索 <b style="color:var(--lime)">36</b> 条 ·
+破圈候选 <b style="color:var(--coral)">6</b> 条</span></div>
+<div class="viral-lead">本轮公开热点检索共 <b>36</b> 条，按梗归入 <b>4</b> 个热点簇、合计 <b>36</b> 条视频与 <b>262.9万</b> 播放；筛出 <b>6</b> 条低粉短期高赞候选，最高播放/订阅倍数 <b>40.6×</b>。当前体量最大的是「AI 热梗 / 恶搞短片」：22 条、236.7万 播放，海外 17 / 中文 5，判定为「跨平台扩散」。下表与卡片中的条目数、播放、订阅、倍数与发布时间均为抓取快照实数；「为什么值得跟」是依据这些数字做的阶段判断，不是平台官方榜单。</div>
 <div class="evidence-wrap"><table class="evidence">
-<thead><tr><th>创意群</th><th>阶段</th><th>账号</th><th>作品</th><th>合计播放</th><th>起势</th><th>模板</th></tr></thead>
-<tbody><tr><td><b>AI 恶搞 / 台词改写</b></td>
-<td><span class="sticker st-lime">已成群</span></td>
-<td class="num">8</td><td class="num">11</td>
-<td class="num">91.0万</td>
-<td class="num">近 5 天</td><td>名场面换台词或换角色，短平快反转</td></tr><tr><td><b>哈利波特角色二创</b></td>
-<td><span class="sticker st-coral">跟风扩散</span></td>
-<td class="num">3</td><td class="num">5</td>
-<td class="num">25.5万</td>
-<td class="num">近 2 天</td><td>角色关系改写与平行剧情，演员化镜头</td></tr><tr><td><b>B站 AI 创造公开赛</b></td>
-<td><span class="sticker st-coral">跟风扩散</span></td>
-<td class="num">2</td><td class="num">2</td>
-<td class="num">34.8万</td>
-<td class="num">近 1 天</td><td>同题复刻 · 创造公开赛</td></tr></tbody></table></div>
-<div class="viral-sub"><h3>活跃创意群</h3><span>按多账号跟做规模排序，点 ▶ 播放不同作者的跟进视频</span></div>
+<thead><tr><th>热点簇</th><th>扩散阶段</th><th>条目</th><th>合计播放</th><th>平台分布</th><th>本期新增</th><th>代表作品</th></tr></thead>
+<tbody><tr><td><b>AI 热梗 / 恶搞短片</b></td><td><span class="sticker st-lime">跨平台扩散</span></td>
+<td class="num">22</td><td class="num">236.7万</td>
+<td class="num">海外 17 / 中文 5</td><td class="num">11</td>
+<td>【家主秘闻】去年许的愿，今年实现了吗——坎特蕾拉【可灵AI动画百万挑战赛】</td></tr><tr><td><b>哈利波特 / 角色二创</b></td><td><span class="sticker st-coral">海外萌芽</span></td>
+<td class="num">5</td><td class="num">25.5万</td>
+<td class="num">海外 5 / 中文 0</td><td class="num">1</td>
+<td>When Potter Met Malfoy | Malfoid AI Fan Film</td></tr><tr><td><b>法老替疼 / 古埃及寓言</b></td><td><span class="sticker st-coral">海外萌芽</span></td>
+<td class="num">7</td><td class="num">6,503</td>
+<td class="num">海外 7 / 中文 0</td><td class="num">3</td>
+<td>I Asked Nora AI to Reveal the Biggest Secret</td></tr><tr><td><b>灭霸 / 复联二创</b></td><td><span class="sticker st-coral">海外萌芽</span></td>
+<td class="num">2</td><td class="num">22</td>
+<td class="num">海外 2 / 中文 0</td><td class="num">1</td>
+<td>&quot;Multiverse ka asli mission yahi tha! 😂&quot;Than</td></tr></tbody></table></div>
+<div class="viral-sub"><h3>热点梗扩散 · 逐簇讲解</h3><span>每一簇先列数据，再给扩散判断与可执行的跟做方向</span></div>
 <div class="meme-grid"><article class="meme-card">
-<div class="meme-visual" data-play="https://player.bilibili.com/player.html?bvid=BV1GM2tzeECa&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1GM2tzeECa" data-title="咩霸都被灰太狼炖了，怎么才请两节课的假？【AI整活放映厅】"><img class="meme-img" src="http://i0.hdslb.com/bfs/archive/f6a43d2d097f2b78956dcbb32b02103949726c8f.jpg" alt="咩霸都被灰太狼炖了，怎么才请两节课的假？【AI整活放映厅】" loading="lazy" onerror="this.onerror=null;this.src='http://i1.hdslb.com/bfs/storyff/_00003t44vptsauuzr2q9r5g30qwqa3b_firsti.jpg'"><span class="meme-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></div>
-<div class="meme-nums"><span>8 账号</span><span>11 条</span>
-<span>91.0万 播放</span><span>近 5 天</span></div>
-<span class="sticker st-lime">已成群</span>
-<p class="meme-narr"><b>跟风</b> 近 5 天 8 个账号在做，最高单条 36.9万播放</p>
-<p class="meme-angle">名场面换台词或换角色，短平快反转</p>
-<div class="meme-samples"><div class="meme-top"><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1GM2tzeECa&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1GM2tzeECa" data-title="咩霸都被灰太狼炖了，怎么才请两节课的假？【AI整活放映厅】">▶</button><a href="https://www.bilibili.com/video/BV1GM2tzeECa" target="_blank" rel="noopener">头条号1960765322160 · 咩霸都被灰太狼炖了，怎么才请两节课的假？【AI整活放映厅】</a></div><div class="meme-top"><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/yoDztCchXO0" data-url="https://www.youtube.com/watch?v=yoDztCchXO0" data-title="Howard Wolowitz Finally Meets His Dad! ( Ai Parody )">▶</button><a href="https://www.youtube.com/watch?v=yoDztCchXO0" target="_blank" rel="noopener">Big Bang Fan Ai Pa · Howard Wolowitz Finally Meets His Dad!</a></div><div class="meme-top"><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/8e8FMSMboHo" data-url="https://www.youtube.com/watch?v=8e8FMSMboHo" data-title="Dr Doom Dancing AI Meme[ Full Clip]">▶</button><a href="https://www.youtube.com/watch?v=8e8FMSMboHo" target="_blank" rel="noopener">Clippabl · Dr Doom Dancing AI Meme[ Full Clip]</a></div></div>
+<div class="meme-visual" data-play="https://player.bilibili.com/player.html?bvid=BV1GQ2DzeERK&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1GQ2DzeERK" data-title="【家主秘闻】去年许的愿，今年实现了吗——坎特蕾拉【可灵AI动画百万挑战赛】"><img class="meme-img" src="http://i0.hdslb.com/bfs/archive/9e38e12c2ab30b877f5996dcbe45a946c3e14829.jpg" alt="【家主秘闻】去年许的愿，今年实现了吗——坎特蕾拉【可灵AI动画百万挑战赛】" loading="lazy" onerror="this.onerror=null;this.src='http://i1.hdslb.com/bfs/storyff/_00001llhiydlu2a282s4f62idgma7ib_firsti.jpg'"><span class="meme-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></div>
+<div class="meme-nums"><span>22 条</span><span>236.7万 播放</span>
+<span>海外 17 · 中文 5</span></div>
+<span class="sticker st-lime">跨平台扩散</span>
+<p class="meme-narr"><b>热点讲解</b> 本轮公开检索命中 22 条，合计 236.7万 播放；海外 17 条 / 中文 5 条；其中 11 条本期新增；播放最高的《【家主秘闻】去年许的愿，今年实现了吗——坎特蕾拉【可灵AI动画百万挑战赛】》拿到 51.0万 播放；来自 5.1万 订阅的频道（10.0 倍）。</p>
+<p class="meme-angle">热点句式填空 + 卡点节奏 + 一眼可懂的反转</p>
+<p class="meme-why">跨平台扩散：海外 17 条、中文 5 条同时出现，且累计 236.7万 播放。</p>
+<p class="meme-how"><b>怎么跟做</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="meme-top"><a href="https://www.bilibili.com/video/BV1GQ2DzeERK" target="_blank" rel="noopener">【家主秘闻】去年许的愿，今年实现了吗——坎特蕾拉【可灵AI动画百万挑战赛】</a><a href="https://www.bilibili.com/video/BV1GM2tzeECa" target="_blank" rel="noopener">咩霸都被灰太狼炖了，怎么才请两节课的假？【AI整活放映厅】</a></div>
 </article><article class="meme-card">
 <div class="meme-visual" data-play="https://www.youtube.com/embed/7S1cyfN-ck4" data-url="https://www.youtube.com/watch?v=7S1cyfN-ck4" data-title="When Potter Met Malfoy | Malfoid AI Fan Film"><img class="meme-img" src="https://i.ytimg.com/vi/7S1cyfN-ck4/maxresdefault.jpg" alt="When Potter Met Malfoy | Malfoid AI Fan Film" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7S1cyfN-ck4/hqdefault.jpg'"><span class="meme-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></div>
-<div class="meme-nums"><span>3 账号</span><span>5 条</span>
-<span>25.5万 播放</span><span>近 2 天</span></div>
-<span class="sticker st-coral">跟风扩散</span>
-<p class="meme-narr"><b>跟风</b> 近 2 天 3 个账号在做，最高单条 17.1万播放</p>
-<p class="meme-angle">角色关系改写与平行剧情，演员化镜头</p>
-<div class="meme-samples"><div class="meme-top"><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/7S1cyfN-ck4" data-url="https://www.youtube.com/watch?v=7S1cyfN-ck4" data-title="When Potter Met Malfoy | Malfoid AI Fan Film">▶</button><a href="https://www.youtube.com/watch?v=7S1cyfN-ck4" target="_blank" rel="noopener">Matiel_AI · When Potter Met Malfoy | Malfoid AI Fa</a></div><div class="meme-top"><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/8lpf18JCs2s" data-url="https://www.youtube.com/watch?v=8lpf18JCs2s" data-title="harry potter behind the scenes funny ai parody">▶</button><a href="https://www.youtube.com/watch?v=8lpf18JCs2s" target="_blank" rel="noopener">Movies pranks  · harry potter behind the scenes funny a</a></div><div class="meme-top"><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/jnnYaCQCz7E" data-url="https://www.youtube.com/watch?v=jnnYaCQCz7E" data-title="Drarry | A Christmas HONK-HONK-HONKventure | Harry Potter AI Fan Film">▶</button><a href="https://www.youtube.com/watch?v=jnnYaCQCz7E" target="_blank" rel="noopener">Bezexa · Drarry | A Christmas HONK-HONK-HONKven</a></div></div>
+<div class="meme-nums"><span>5 条</span><span>25.5万 播放</span>
+<span>海外 5 · 中文 0</span></div>
+<span class="sticker st-coral">海外萌芽</span>
+<p class="meme-narr"><b>热点讲解</b> 本轮公开检索命中 5 条，合计 25.5万 播放；海外 5 条 / 中文 0 条；其中 1 条本期新增；播放最高的《When Potter Met Malfoy | Malfoid AI Fan Film》拿到 17.1万 播放；来自 8,080 订阅的频道（21.2 倍）；另有《When Potter Met Malfoy | Malfoid AI 》达到 21.2 倍播放/订阅。</p>
+<p class="meme-angle">角色关系改写与平行剧情，AI 生成演员化镜头</p>
+<p class="meme-why">海外萌芽：海外 5 条、中文 0 条，累计仅 25.5万 播放，尚未形成跨平台复刻。</p>
+<p class="meme-how"><b>怎么跟做</b> 从角色关系切入（师徒 / 对手 / 双主角），比复述主线更容易引发站队讨论</p>
+<div class="meme-top"><a href="https://www.youtube.com/watch?v=7S1cyfN-ck4" target="_blank" rel="noopener">When Potter Met Malfoy | Malfoid AI Fan Film</a><a href="https://www.youtube.com/watch?v=8lpf18JCs2s" target="_blank" rel="noopener">harry potter behind the scenes funny ai parody</a></div>
 </article><article class="meme-card">
-<div class="meme-visual" data-play="https://player.bilibili.com/player.html?bvid=BV18h24zfEUV&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV18h24zfEUV" data-title="【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开赛】"><img class="meme-img" src="http://i0.hdslb.com/bfs/archive/0f38106750f2822d0e88550c21b5b7b920fd64a3.jpg" alt="【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开赛】" loading="lazy" onerror="this.onerror=null;this.src='http://i2.hdslb.com/bfs/storyff/_000015b9hvw4mh18c2mu3jp0y85exab_firsti.jpg'"><span class="meme-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></div>
-<div class="meme-nums"><span>2 账号</span><span>2 条</span>
-<span>34.8万 播放</span><span>近 1 天</span></div>
-<span class="sticker st-coral">跟风扩散</span>
-<p class="meme-narr"><b>跟风</b> 近 2 天 2 个账号在做，最高单条 21.0万播放</p>
-<p class="meme-angle">同题复刻 · 创造公开赛</p>
-<div class="meme-samples"><div class="meme-top"><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV18h24zfEUV&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV18h24zfEUV" data-title="【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开赛】">▶</button><a href="https://www.bilibili.com/video/BV18h24zfEUV" target="_blank" rel="noopener">超绝可爱无邪酱 · 【石流龙无伤宿傩】你这家伙……也太过甜美了吧！！！【B站AI创造公开赛】</a></div><div class="meme-top"><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1uV2xzpEEq&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1uV2xzpEEq" data-title="在B站就能玩到的搜打撤，点击即玩！！【B站AI创造公开赛】">▶</button><a href="https://www.bilibili.com/video/BV1uV2xzpEEq" target="_blank" rel="noopener">土豆味小哲 · 在B站就能玩到的搜打撤，点击即玩！！【B站AI创造公开赛】</a></div></div>
+<div class="meme-visual" data-play="https://www.youtube.com/embed/MXRvpb9uu2Q" data-url="https://www.youtube.com/watch?v=MXRvpb9uu2Q" data-title="I Asked Nora AI to Reveal the Biggest Secrets of the Egyptian Pyramids. Her Answers Are Fascinating"><img class="meme-img" src="https://i.ytimg.com/vi/MXRvpb9uu2Q/maxresdefault.jpg" alt="I Asked Nora AI to Reveal the Biggest Secrets of the Egyptian Pyramids. Her Answers Are Fascinating" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/MXRvpb9uu2Q/hqdefault.jpg'"><span class="meme-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></div>
+<div class="meme-nums"><span>7 条</span><span>6,503 播放</span>
+<span>海外 7 · 中文 0</span></div>
+<span class="sticker st-coral">海外萌芽</span>
+<p class="meme-narr"><b>热点讲解</b> 本轮公开检索命中 7 条，合计 6,503 播放；海外 7 条 / 中文 0 条；其中 3 条本期新增；播放最高的《I Asked Nora AI to Reveal the Biggest Secret》拿到 6,240 播放；来自 479 订阅的频道（13.0 倍）。</p>
+<p class="meme-angle">古埃及壁画视觉 + 痛觉转移设定 + 惨叫被听成配乐的音画错位</p>
+<p class="meme-why">海外萌芽：海外 7 条、中文 0 条，累计仅 6,503 播放，尚未形成跨平台复刻。</p>
+<p class="meme-how"><b>怎么跟做</b> 抓一个能一句话讲清的「代价转移」设定，用固定视觉符号（红绳 / 壁画分层）降低理解成本</p>
+<div class="meme-top"><a href="https://www.youtube.com/watch?v=MXRvpb9uu2Q" target="_blank" rel="noopener">I Asked Nora AI to Reveal the Biggest Secrets of the Egy</a><a href="https://www.youtube.com/watch?v=4FYLhaVpuYU" target="_blank" rel="noopener">The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritu</a></div>
+</article><article class="meme-card">
+<div class="meme-visual" data-play="https://www.youtube.com/embed/lYY0-r5OmKk" data-url="https://www.youtube.com/watch?v=lYY0-r5OmKk" data-title="&quot;Multiverse ka asli mission yahi tha! 😂&quot;Thanos ye dekh kar retreat kare ga!💃# Avengers#MarvelMemes🤣"><img class="meme-img" src="https://i.ytimg.com/vi/lYY0-r5OmKk/maxresdefault.jpg" alt="&quot;Multiverse ka asli mission yahi tha! 😂&quot;Thanos ye dekh kar retreat kare ga!💃# Avengers#MarvelMemes🤣" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/lYY0-r5OmKk/hqdefault.jpg'"><span class="meme-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></div>
+<div class="meme-nums"><span>2 条</span><span>22 播放</span>
+<span>海外 2 · 中文 0</span></div>
+<span class="sticker st-coral">海外萌芽</span>
+<p class="meme-narr"><b>热点讲解</b> 本轮公开检索命中 2 条，合计 22 播放；海外 2 条 / 中文 0 条；其中 1 条本期新增；播放最高的《&quot;Multiverse ka asli mission yahi tha! 😂&quot;Than》拿到 21 播放；来自 12 订阅的频道（1.8 倍）。</p>
+<p class="meme-angle">经典台词与响指桥段重配，用 AI 换脸/换场景制造反差</p>
+<p class="meme-why">海外萌芽：海外 2 条、中文 0 条，累计仅 22 播放，尚未形成跨平台复刻。</p>
+<p class="meme-how"><b>怎么跟做</b> 选全民熟知的经典桥段做反差改写，前 3 秒先给原片记忆点再翻转</p>
+<div class="meme-top"><a href="https://www.youtube.com/watch?v=lYY0-r5OmKk" target="_blank" rel="noopener">&quot;Multiverse ka asli mission yahi tha! 😂&quot;Thanos ye dekh k</a><a href="https://www.youtube.com/watch?v=ir1g7q7LiyY" target="_blank" rel="noopener">AI Had One Job: Stop Baby Thanos From Snapping</a></div>
 </article></div>
-<div class="viral-sub"><h3>早期模板 · 谱系</h3>
-<span>反派出场「well well well」等经典模板；仅按本期真实命中显示跟进，未命中即标未检出</span></div>
-<div class="trend-strip"><div class="trend-pill"><b>反派出场</b>
-<span class="sticker st-ghost">本期未检出</span>
-<small>反派缓步入场 + 一句低频台词卡点，换角色 / IP 复刻 · 本期未检出跟进视频</small></div><div class="trend-pill"><b>法老替疼</b>
-<span class="sticker st-ghost">本期未检出</span>
-<small>壁画分层 + 痛觉转移 + 惨叫卡点，句式可填空 · 本期未检出跟进视频</small></div><div class="trend-pill"><b>灭霸响指</b>
-<span class="sticker st-ghost">本期未检出</span>
-<small>经典台词 + 响指反转，换脸换场景制造反差 · 本期未检出跟进视频</small></div></div>
-<details class="appendix-box"><summary>单条低粉高赞 <small>3 条 · 附</small></summary>
-<div class="bo-list" style="margin:12px 14px"><div class="bo-row"><b>40.6×</b>异世界食鉴【海獭篇】
-<span>B站 · 32.9万播放</span></div><div class="bo-row"><b>33.9×</b>Howard Wolowitz Finally Meets His Dad! ( Ai Parody )
-<span>YouTube · 11.7万播放</span></div><div class="bo-row"><b>21.2×</b>When Potter Met Malfoy | Malfoid AI Fan Film
-<span>YouTube · 17.1万播放</span></div></div></details>
+<div class="viral-sub"><h3>低粉短期高赞 · 拆解</h3><span>14 天内发布、播放/订阅 ≥ 5 倍，按倍数与绝对播放综合排序</span></div>
+<div class="bo-list"><article class="bo-card">
+<div class="bo-media" data-play="https://player.bilibili.com/player.html?bvid=BV1v12DzqEM1&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1v12DzqEM1" data-title="异世界食鉴【海獭篇】"><img class="bo-img" src="http://i1.hdslb.com/bfs/archive/4c011a64a484a4eac9fec081f2df5ac821aad64b.jpg" alt="异世界食鉴【海獭篇】" loading="lazy" onerror="this.onerror=null;this.src='http://i2.hdslb.com/bfs/storyff/_00000sdyc3lhq8e4g22kha63ititm3b_firsti.jpg'"><span class="bo-ratio">40.6×</span><span class="meme-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></div><div class="bo-body">
+<div class="bo-metrics"><span>B站</span><span>1 天前</span>
+<span>32.9万 播放</span><span>8,117 订阅</span></div>
+<h4><a href="https://www.bilibili.com/video/BV1v12DzqEM1" target="_blank" rel="noopener">异世界食鉴【海獭篇】</a></h4>
+<div class="bo-row"><b>为什么爆</b>发布 1 天前，8,117 订阅的频道拿到 32.9万 播放，播放/订阅达 40.6 倍；归属于「AI 热梗 / 恶搞短片」信号簇。</div>
+<div class="bo-row"><b>怎么做</b>先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天；把时长压到能循环观看的尺度，开头即给反转，减少铺垫。</div>
+<div class="bo-row care"><b>要注意</b>播放/订阅倍数为抓取时快照，受平台推荐波动影响；影视 IP 二创注意肖像、版权与 AI 生成标识。</div>
+</div></article><article class="bo-card">
+<div class="bo-media" data-play="https://www.youtube.com/embed/yoDztCchXO0" data-url="https://www.youtube.com/watch?v=yoDztCchXO0" data-title="Howard Wolowitz Finally Meets His Dad! ( Ai Parody )"><img class="bo-img" src="https://i.ytimg.com/vi/yoDztCchXO0/maxresdefault.jpg" alt="Howard Wolowitz Finally Meets His Dad! ( Ai Parody )" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/yoDztCchXO0/hqdefault.jpg'"><span class="bo-ratio">33.9×</span><span class="meme-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></div><div class="bo-body">
+<div class="bo-metrics"><span>YouTube</span><span>5 天前</span>
+<span>11.7万 播放</span><span>3,460 订阅</span></div>
+<h4><a href="https://www.youtube.com/watch?v=yoDztCchXO0" target="_blank" rel="noopener">Howard Wolowitz Finally Meets His Dad! ( Ai Parody )</a></h4>
+<div class="bo-row"><b>为什么爆</b>发布 5 天前，3,460 订阅的频道拿到 11.7万 播放，播放/订阅达 33.9 倍；归属于「AI 热梗 / 恶搞短片」信号簇。</div>
+<div class="bo-row"><b>怎么做</b>先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天；把时长压到能循环观看的尺度，开头即给反转，减少铺垫。</div>
+<div class="bo-row care"><b>要注意</b>播放/订阅倍数为抓取时快照，受平台推荐波动影响；影视 IP 二创注意肖像、版权与 AI 生成标识。</div>
+</div></article><article class="bo-card">
+<div class="bo-media" data-play="https://www.youtube.com/embed/7S1cyfN-ck4" data-url="https://www.youtube.com/watch?v=7S1cyfN-ck4" data-title="When Potter Met Malfoy | Malfoid AI Fan Film"><img class="bo-img" src="https://i.ytimg.com/vi/7S1cyfN-ck4/maxresdefault.jpg" alt="When Potter Met Malfoy | Malfoid AI Fan Film" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7S1cyfN-ck4/hqdefault.jpg'"><span class="bo-ratio">21.2×</span><span class="meme-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></div><div class="bo-body">
+<div class="bo-metrics"><span>YouTube</span><span>4 天前</span>
+<span>17.1万 播放</span><span>8,080 订阅</span></div>
+<h4><a href="https://www.youtube.com/watch?v=7S1cyfN-ck4" target="_blank" rel="noopener">When Potter Met Malfoy | Malfoid AI Fan Film</a></h4>
+<div class="bo-row"><b>为什么爆</b>发布 4 天前，8,080 订阅的频道拿到 17.1万 播放，播放/订阅达 21.2 倍；归属于「哈利波特 / 角色二创」信号簇。</div>
+<div class="bo-row"><b>怎么做</b>从角色关系切入（师徒 / 对手 / 双主角），比复述主线更容易引发站队讨论；统一镜头语言与配色，让 AI 生成片段看起来像同一部「平行宇宙」作品。</div>
+<div class="bo-row care"><b>要注意</b>播放/订阅倍数为抓取时快照，受平台推荐波动影响；影视 IP 二创注意肖像、版权与 AI 生成标识。</div>
+</div></article><article class="bo-card">
+<div class="bo-media" data-play="https://player.bilibili.com/player.html?bvid=BV1GM2tzeECa&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1GM2tzeECa" data-title="咩霸都被灰太狼炖了，怎么才请两节课的假？【AI整活放映厅】"><img class="bo-img" src="http://i0.hdslb.com/bfs/archive/f6a43d2d097f2b78956dcbb32b02103949726c8f.jpg" alt="咩霸都被灰太狼炖了，怎么才请两节课的假？【AI整活放映厅】" loading="lazy" onerror="this.onerror=null;this.src='http://i1.hdslb.com/bfs/storyff/_00003t44vptsauuzr2q9r5g30qwqa3b_firsti.jpg'"><span class="bo-ratio">14.1×</span><span class="meme-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></div><div class="bo-body">
+<div class="bo-metrics"><span>B站</span><span>17 小时前</span>
+<span>36.9万 播放</span><span>2.6万 订阅</span></div>
+<h4><a href="https://www.bilibili.com/video/BV1GM2tzeECa" target="_blank" rel="noopener">咩霸都被灰太狼炖了，怎么才请两节课的假？【AI整活放映厅】</a></h4>
+<div class="bo-row"><b>为什么爆</b>发布 17 小时前，2.6万 订阅的频道拿到 36.9万 播放，播放/订阅达 14.1 倍；归属于「AI 热梗 / 恶搞短片」信号簇。</div>
+<div class="bo-row"><b>怎么做</b>先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天；把时长压到能循环观看的尺度，开头即给反转，减少铺垫。</div>
+<div class="bo-row care"><b>要注意</b>播放/订阅倍数为抓取时快照，受平台推荐波动影响；影视 IP 二创注意肖像、版权与 AI 生成标识。</div>
+</div></article></div>
 </div></section>
 
 <section id="topics"><div class="wrap">
@@ -2906,7 +2937,7 @@ I scripted out a 15-second video in</a></h3>
 <section id="about" style="padding-top:10px"><div class="wrap panel about-in">
 <div><span class="eyebrow">Sources &amp; method</span>
 <h2 style="margin:8px 0 0;font-size:20px">可核验的持续检索</h2>
-<p>每天 08:00 轮询公开源，跨期按 URL 去重并追踪跟进账号、播放增量与增长率。热点榜与创意群均基于真实抓取；X / Instagram / TikTok / Facebook 仅作转引线索，不编造播放数。口径见文末。</p>
+<p>每天 08:00（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式、阈值与六平台可得性见文末「口径依据」。</p>
 </div><div class="about-stats">
 <div><b>12</b><span>YouTube 频道</span></div>
 <div><b>13</b><span>公开来源</span></div>

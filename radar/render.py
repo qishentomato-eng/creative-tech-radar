@@ -935,7 +935,7 @@ def _guide_section(issue: dict, categories: list[dict]) -> str:
         ("05", "视频题材", "把可播放视频按题材聚成小专题，点封面直接看片", "#topics", "按题材看片"),
         ("06", "分类索引", "按视频内容分题材筛选可播视频，支持关键词搜索", "#index", f"{stats.get('video', 0)} 条可播视频"),
         ("07", "往期", "每天一期存档，回看判断与热点是怎么变化的", "#past", f"已存 {len(issue.get('past_issues', []))} 期"),
-        ("08", "我的判断", "主观观察与信息流校准：写清判断、数据核对与推翻条件", "#notes", "与自动榜隔离"),
+        ("08", "我的判断", "主观观察与信息流校准：写清判断、数据核对与推翻条件", "notes.html", "与自动榜隔离"),
         ("09", "口径依据", "指标定义、阈值与六平台可得性折叠备查，全部可核验", "#method", "0 密钥 · 0 费用"),
     ]
     cards = "".join(
@@ -1028,42 +1028,6 @@ def _past_section(issue: dict) -> str:
 <div class="past-list">{"".join(head)}</div>{extra_html}{btn}
 </div></section>"""
 
-
-NOTES_FILE = ROOT / "radar" / "notes.json"
-
-
-def _notes_section() -> str:
-    """Editorial personal-judgment column, strictly separate from measured data."""
-    if not NOTES_FILE.exists():
-        return ""
-    data = json.loads(NOTES_FILE.read_text(encoding="utf-8"))
-    notes = data.get("notes") or []
-    if not notes:
-        return ""
-    vclass = {"已证实": "nv-yes", "待验证": "nv-wait", "未证实": "nv-no"}
-    cards = []
-    for n in notes:
-        links = "".join(
-            f'<a href="{e(l["url"])}" target="_blank" rel="noopener">↗ {e(l["label"])}</a>'
-            for l in (n.get("links") or [])
-        )
-        cards.append(f"""<article class="note-card">
-<div class="note-top"><span class="eyebrow">My note · 主观观察</span>
-<span class="note-verdict {e(vclass.get(n['verdict'], 'nv-no'))}">{e(n['verdict'])}</span></div>
-<h3 class="note-title">{e(n['title'])}</h3>
-<div class="note-row"><b>我的判断</b>{e(n['claim'])}</div>
-<div class="note-src">来源：{e(n.get('source', '个人观察'))}</div>
-<div class="note-row"><b>数据校验</b>{e(n['check'])}</div>
-<div class="note-row"><b>推翻条件</b>{e(n['falsifier'])}</div>
-{f'<div class="note-links">{links}</div>' if links else ''}
-</article>""")
-    return f"""<section id="notes"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow">Editorial notes</span>
-<h2>我的判断</h2><p>{e(data.get('intro', ''))}</p></div>
-<span style="font-size:11.5px;color:var(--sub);max-width:300px;text-align:right">
-手动维护 · 最近更新 {e(data.get('updated', ''))}<br>与自动监测榜完全隔离</span></div>
-<div class="note-grid">{''.join(cards)}</div>
-</div></section>"""
 
 
 def _appendix_section(issue: dict) -> str:
@@ -1181,7 +1145,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 <a class="brand" href="#top"><span class="brand-mark">✳</span>{e(issue['site_name'])}<small>{e(issue['site_name_en'])}</small></a>
 <nav class="nav-links"><a href="#monitor">数据监测</a>
 <a href="#headlines">本期头条</a><a href="timeline.html">热点时间线</a><a href="#viral">热点拆解</a>
-<a href="#index">视频索引</a><a href="#notes">我的判断</a></nav>
+<a href="#index">视频索引</a><a href="notes.html">我的判断</a></nav>
 <div class="nav-cta"><button class="mini" id="themeBtn" type="button">暗夜 / 日光</button>
 <a class="btn btn-lime" style="padding:8px 16px" href="#monitor">看监测榜</a></div>
 </div></header>
@@ -1248,14 +1212,12 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 
 {_past_section(issue)}
 
-{_notes_section()}
-
 {_appendix_section(issue)}
 
 <section id="about" style="padding-top:10px"><div class="wrap panel about-in">
 <div><span class="eyebrow">Sources &amp; method</span>
 <h2 style="margin:8px 0 0;font-size:20px">可核验的持续检索</h2>
-<p>每天 08:00（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式、阈值与六平台可得性见文末「口径依据」；主观观察单列「我的判断」，不参与热点指数与自动分类。</p>
+<p>每天 08:00（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式、阈值与六平台可得性见文末「口径依据」；主观观察独立收录在「我的判断」页（notes.html），不参与热点指数与自动分类。</p>
 </div><div class="about-stats">
 <div><b>{stats.get('channels',0)}</b><span>YouTube 频道</span></div>
 <div><b>{stats.get('sources',0)}</b><span>公开来源</span></div>

@@ -296,7 +296,7 @@ footer{color:var(--sub);padding:30px 0 34px;font-size:11.5px;border-top:1px soli
 html[data-theme="light"] .bo-row{color:#3B3844}
 
 /* Reading guide & category roadmap */
-.guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .guide-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;
  display:flex;flex-direction:column;gap:7px;transition:transform .18s,border-color .18s}
 .guide-card:hover{transform:translateY(-3px);border-color:var(--lime)}
@@ -379,6 +379,28 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 .appendix-rules{margin:0 14px 14px;padding-left:18px;font-size:11.5px;line-height:1.8;color:var(--sub)}
 .appendix-rules b{color:var(--lime)}
 @media(max-width:640px){.appendix-grid{gap:8px}}
+.time-views{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tv{border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:9px;
+ padding:8px 14px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;transition:border-color .18s,color .18s}
+.tv i{font-style:normal;font-family:ui-monospace,Menlo,monospace;opacity:.75;margin-left:5px}
+.tv.on{border-color:var(--lime);color:var(--lime);background:var(--panel-hi)}
+.view-note{font-size:11.5px;color:var(--sub);margin:0 0 12px;line-height:1.55}
+.note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.note-card{border:1px dashed var(--line);border-radius:12px;padding:18px;background:var(--panel);
+ display:flex;flex-direction:column;gap:10px}
+.note-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.note-title{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.note-verdict{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.nv-yes{background:var(--lime);color:#101208}
+.nv-wait{background:var(--yellow);color:#1A1400}
+.nv-no{border:1px solid var(--line);color:var(--sub)}
+.note-row{font-size:12px;line-height:1.65;color:var(--sub)}
+.note-row b{display:block;font-size:10.5px;letter-spacing:.06em;color:var(--lime);margin-bottom:2px}
+.note-src{font-size:11px;color:var(--sub);opacity:.8}
+.note-links{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:6px}
+.note-links a{font-size:11px;color:var(--sky);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.note-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.note-grid{grid-template-columns:1fr}}
 .filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;
  border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-bottom:14px}
 .filter-bar label{font-size:11.5px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:6px}
@@ -453,7 +475,7 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <a class="brand" href="#top"><span class="brand-mark">✳</span>信号笔记<small>Signal Notes</small></a>
 <nav class="nav-links"><a href="#guide">阅读导览</a><a href="#monitor">数据监测</a>
 <a href="#headlines">本期头条</a><a href="timeline.html">热点时间线</a><a href="#viral">热点拆解</a>
-<a href="#topics">视频题材</a><a href="#index">分类索引</a><a href="#past">往期</a><a href="#method">口径依据</a><a href="#about">关于</a></nav>
+<a href="#topics">视频题材</a><a href="#index">分类索引</a><a href="#past">往期</a><a href="#notes">我的判断</a><a href="#method">口径依据</a><a href="#about">关于</a></nav>
 <div class="nav-cta"><button class="mini" id="themeBtn" type="button">暗夜 / 日光</button>
 <a class="btn btn-lime" style="padding:8px 16px" href="#monitor">看监测榜</a></div>
 </div></header>
@@ -501,18 +523,17 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <h3>热点创作监测</h3><p>法老替疼、灭霸、哈利波特等二创簇的扩散讲解，与低粉高赞视频拆解</p><span class="guide-foot">5 簇 · 10 条破圈 →</span></a><a class="guide-card" href="#topics"><span class="guide-num">05</span>
 <h3>视频题材</h3><p>把可播放视频按题材聚成小专题，点封面直接看片</p><span class="guide-foot">按题材看片 →</span></a><a class="guide-card" href="#index"><span class="guide-num">06</span>
 <h3>分类索引</h3><p>按视频内容分题材筛选可播视频，支持关键词搜索</p><span class="guide-foot">181 条可播视频 →</span></a><a class="guide-card" href="#past"><span class="guide-num">07</span>
-<h3>往期</h3><p>每天一期存档，回看判断与热点是怎么变化的</p><span class="guide-foot">已存 4 期 →</span></a><a class="guide-card" href="#method"><span class="guide-num">08</span>
+<h3>往期</h3><p>每天一期存档，回看判断与热点是怎么变化的</p><span class="guide-foot">已存 4 期 →</span></a><a class="guide-card" href="#notes"><span class="guide-num">08</span>
+<h3>我的判断</h3><p>主观观察与信息流校准：写清判断、数据核对与推翻条件</p><span class="guide-foot">与自动榜隔离 →</span></a><a class="guide-card" href="#method"><span class="guide-num">09</span>
 <h3>口径依据</h3><p>指标定义、阈值与六平台可得性折叠备查，全部可核验</p><span class="guide-foot">0 密钥 · 0 费用 →</span></a></div>
 <div class="viral-sub" style="margin-top:24px"><h3>视频内容分类</h3>
 <span>按题材看可播视频；非视频与公开报道转引收在「分类索引」末项</span></div>
-<div class="catmap-grid"><button class="catmap" type="button" data-cat-go="ai-template">
-<div class="catmap-top"><b>创意模板与跟做</b><span>21 条</span></div>
-<small>扎啤小镇 / 替法老疼 / 雨伞绅士：模板正片与 AI 跟做教程</small><span class="catmap-go">跳到该分类 →</span></button><button class="catmap" type="button" data-cat-go="ai-parody">
-<div class="catmap-top"><b>AI 二创与恶搞</b><span>35 条</span></div>
+<div class="catmap-grid"><button class="catmap" type="button" data-cat-go="ai-parody">
+<div class="catmap-top"><b>AI 二创与恶搞</b><span>39 条</span></div>
 <small>角色二创、台词改写、梗与跨界对决，看同一套玩法怎么被复刻</small><span class="catmap-go">跳到该分类 →</span></button><button class="catmap" type="button" data-cat-go="ai-film">
-<div class="catmap-top"><b>AI 短片与视觉</b><span>18 条</span></div>
+<div class="catmap-top"><b>AI 短片与视觉</b><span>27 条</span></div>
 <small>电影感镜头、动画短片与场景搭建，适合拆光线、运镜和世界观</small><span class="catmap-go">跳到该分类 →</span></button><button class="catmap" type="button" data-cat-go="ai-tool">
-<div class="catmap-top"><b>模型实测与教程</b><span>25 条</span></div>
+<div class="catmap-top"><b>模型实测与教程</b><span>33 条</span></div>
 <small>新模型效果对比、提示词与可复现工作流，看工具边界怎么推进</small><span class="catmap-go">跳到该分类 →</span></button><button class="catmap" type="button" data-cat-go="ai-design">
 <div class="catmap-top"><b>设计工具与实操</b><span>18 条</span></div>
 <small>Illustrator / Photoshop 等创作软件与品牌、插画、作品集实操</small><span class="catmap-go">跳到该分类 →</span></button><button class="catmap" type="button" data-cat-go="ai-news">
@@ -669,7 +690,13 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 排序唯一依据：热点指数<br>25·体量(播放) + 30·每小时增速 + 25·破圈倍数 + 10·跨期增长 + 10·在榜期数</span></div>
 <div class="thresh-row" style="margin:0 0 18px"><div class="thresh"><b>入榜来源覆盖</b> · YouTube 16 · B站 9</div><div class="thresh"><b>筛选门槛</b> · AI 证据 + 时效 ≤14 天 + 播放 ≥5,000 + 爆发四条之一（≥300/h · ≥5.0× · 增长 ≥5% · Δ≥5,000）</div><div class="thresh"><b>口径依据</b> · 指标定义、分级权重与六平台可得性折叠在文末「口径依据」中备查</div></div>
 
-<div class="viral-sub"><h3>按数据筛选 · AI 热点视频榜</h3><span>全部为可播放视频，点 ▶ 或标题即播；调整阈值即时过滤，破圈 / 快增 / 跃升 均由指标判定</span></div>
+<div class="viral-sub"><h3>按数据筛选 · AI 热点视频榜</h3><span>全部为可播放视频，点 ▶ 或标题即播；时间视图只切换同一指标下的观察尺度，不重复计数</span></div>
+<div class="time-views" id="fViews">
+<button class="tv on" type="button" data-view="all">全部入榜 <i>25</i></button>
+<button class="tv" type="button" data-view="peak">本期峰值 <i>17</i></button>
+<button class="tv" type="button" data-view="sustain">持续热点 <i>12</i></button>
+</div>
+<div class="view-note" id="fViewNote" data-all="全部入榜：按热点指数降序（25·体量(播放) + 30·每小时增速 + 25·破圈倍数 + 10·跨期增长 + 10·在榜期数），本期共 25 条可播 AI 热点视频。" data-peak="本期峰值：当期快照的数据最高点，热点指数 S 级（前 15%）或增速 ≥1,000/h，共 17 条。" data-sustain="持续热点：连续在榜 ≥2 期，按在榜期数与跨期 Δ 排序，共 12 条；已积累 5 期快照，满 14 期后即两周窗口。">全部入榜：按热点指数降序（25·体量(播放) + 30·每小时增速 + 25·破圈倍数 + 10·跨期增长 + 10·在榜期数），本期共 25 条可播 AI 热点视频。</div>
 <div class="filter-bar">
 <label>倍数 ≥ <select id="fRatio"><option value="0">不限</option><option value="5">5×</option>
 <option value="10">10×</option><option value="20">20×</option><option value="50">50×</option></select></label>
@@ -686,7 +713,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <th>发布</th><th>增速/h</th><th>Δ播放</th><th>增长率</th><th>在榜</th><th>指数</th><th>数据标记</th></tr></thead>
 <tbody id="sigBody"><tr class="sig-row" data-ratio="190.9" data-velocity="51726.4"
  data-growth="0.5005" data-platform="B站" data-breakout="1"
- data-video="1">
+ data-hot="91.2" data-appeara="1" data-delta="516923"
+ data-grade="S" data-rank="1" data-video="1">
 <td><span class="sig-grade S">S</span></td><td class="num">1</td>
 <td><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1fk2azdENe&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1fk2azdENe" data-title="我有一个超能力，按住这本书，我的声音就会变成字" title="播放">▶</button><button class="sig-title" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1fk2azdENe&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1fk2azdENe" data-title="我有一个超能力，按住这本书，我的声音就会变成字">我有一个超能力，按住这本书，我的声音就会变成字</button><a class="sig-src" href="https://www.bilibili.com/video/BV1fk2azdENe" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>B站</td>
@@ -698,7 +726,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">50.0%</td><td class="num">1 期</td>
 <td class="idx">91.2</td><td><span class="sig-flag bo">破圈</span><span class="sig-flag fast">快增</span><span class="sig-flag surge">跃升</span></td></tr><tr class="sig-row" data-ratio="150.0" data-velocity="15873.8"
  data-growth="0.2225" data-platform="B站" data-breakout="1"
- data-video="1">
+ data-hot="90.8" data-appeara="1" data-delta="221584"
+ data-grade="S" data-rank="2" data-video="1">
 <td><span class="sig-grade S">S</span></td><td class="num">2</td>
 <td><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1cZ2kz4ErQ&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1cZ2kz4ErQ" data-title="我有一个超能力，可以身体互换90秒" title="播放">▶</button><button class="sig-title" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1cZ2kz4ErQ&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1cZ2kz4ErQ" data-title="我有一个超能力，可以身体互换90秒">我有一个超能力，可以身体互换90秒</button><a class="sig-src" href="https://www.bilibili.com/video/BV1cZ2kz4ErQ" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>B站</td>
@@ -710,7 +739,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">22.2%</td><td class="num">1 期</td>
 <td class="idx">90.8</td><td><span class="sig-flag bo">破圈</span><span class="sig-flag fast">快增</span><span class="sig-flag surge">跃升</span></td></tr><tr class="sig-row" data-ratio="93.6" data-velocity="25368.7"
  data-growth="0.0" data-platform="B站" data-breakout="1"
- data-video="1">
+ data-hot="81.7" data-appeara="1" data-delta="0"
+ data-grade="S" data-rank="3" data-video="1">
 <td><span class="sig-grade S">S</span></td><td class="num">3</td>
 <td><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1Kr2Pz9EKu&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1Kr2Pz9EKu" data-title="为什么今年很有年味呢，因为这些全都是我们00后的童年【AI全民制作人】" title="播放">▶</button><button class="sig-title" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1Kr2Pz9EKu&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1Kr2Pz9EKu" data-title="为什么今年很有年味呢，因为这些全都是我们00后的童年【AI全民制作人】">为什么今年很有年味呢，因为这些全都是我们00后的童年【AI全民制作人】</button><a class="sig-src" href="https://www.bilibili.com/video/BV1Kr2Pz9EKu" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>B站</td>
@@ -722,7 +752,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">0.0%</td><td class="num">1 期</td>
 <td class="idx">81.7</td><td><span class="sig-flag bo">破圈</span><span class="sig-flag fast">快增</span></td></tr><tr class="sig-row" data-ratio="10.9" data-velocity="35459.0"
  data-growth="0.6655" data-platform="B站" data-breakout="1"
- data-video="1">
+ data-hot="81.2" data-appeara="1" data-delta="376750"
+ data-grade="A" data-rank="4" data-video="1">
 <td><span class="sig-grade A">A</span></td><td class="num">4</td>
 <td><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1xn2xzmEG8&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1xn2xzmEG8" data-title="《天师且慢》第二回 | 【天下第一丑】你丑到我了！滚开，你这个吃人的妖怪！用GPT6.3配合可灵4.5preview，7小时独立完成22分钟【UP动画剧场】" title="播放">▶</button><button class="sig-title" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1xn2xzmEG8&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1xn2xzmEG8" data-title="《天师且慢》第二回 | 【天下第一丑】你丑到我了！滚开，你这个吃人的妖怪！用GPT6.3配合可灵4.5preview，7小时独立完成22分钟【UP动画剧场】">《天师且慢》第二回 | 【天下第一丑】你丑到我了！滚开，你这个吃人的妖怪！用GPT6.3配合可灵4.</button><a class="sig-src" href="https://www.bilibili.com/video/BV1xn2xzmEG8" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>B站</td>
@@ -734,7 +765,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">66.5%</td><td class="num">1 期</td>
 <td class="idx">81.2</td><td><span class="sig-flag bo">破圈</span><span class="sig-flag fast">快增</span><span class="sig-flag surge">跃升</span></td></tr><tr class="sig-row" data-ratio="9.6" data-velocity="41279.9"
  data-growth="1.077" data-platform="B站" data-breakout="1"
- data-video="1">
+ data-hot="80.5" data-appeara="1" data-delta="504743"
+ data-grade="A" data-rank="5" data-video="1">
 <td><span class="sig-grade A">A</span></td><td class="num">5</td>
 <td><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1hE2azVEAQ&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1hE2azVEAQ" data-title="【AGI王】梁武锋VS马斯克【可灵AI动画百万挑战赛】" title="播放">▶</button><button class="sig-title" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1hE2azVEAQ&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1hE2azVEAQ" data-title="【AGI王】梁武锋VS马斯克【可灵AI动画百万挑战赛】">【AGI王】梁武锋VS马斯克【可灵AI动画百万挑战赛】</button><a class="sig-src" href="https://www.bilibili.com/video/BV1hE2azVEAQ" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>B站</td>
@@ -746,7 +778,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">107.7%</td><td class="num">1 期</td>
 <td class="idx">80.5</td><td><span class="sig-flag bo">破圈</span><span class="sig-flag fast">快增</span><span class="sig-flag surge">跃升</span></td></tr><tr class="sig-row" data-ratio="4.0" data-velocity="20872.3"
  data-growth="0.2336" data-platform="B站" data-breakout="0"
- data-video="1">
+ data-hot="75.6" data-appeara="1" data-delta="177382"
+ data-grade="A" data-rank="6" data-video="1">
 <td><span class="sig-grade A">A</span></td><td class="num">6</td>
 <td><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1332tzaELy&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1332tzaELy" data-title="下课先别走，耽误大家一分钟～【可灵AI动画百万挑战赛】" title="播放">▶</button><button class="sig-title" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1332tzaELy&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1332tzaELy" data-title="下课先别走，耽误大家一分钟～【可灵AI动画百万挑战赛】">下课先别走，耽误大家一分钟～【可灵AI动画百万挑战赛】</button><a class="sig-src" href="https://www.bilibili.com/video/BV1332tzaELy" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>B站</td>
@@ -758,7 +791,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">23.4%</td><td class="num">1 期</td>
 <td class="idx">75.6</td><td><span class="sig-flag fast">快增</span><span class="sig-flag surge">跃升</span></td></tr><tr class="sig-row" data-ratio="5.3" data-velocity="28923.1"
  data-growth="0.0" data-platform="B站" data-breakout="1"
- data-video="1">
+ data-hot="67.1" data-appeara="1" data-delta="0"
+ data-grade="A" data-rank="7" data-video="1">
 <td><span class="sig-grade A">A</span></td><td class="num">7</td>
 <td><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1on2bz5Es2&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1on2bz5Es2" data-title="🐔替宗主&quot;你干嘛&quot;的坤🐔【鬼畜星探】" title="播放">▶</button><button class="sig-title" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1on2bz5Es2&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1on2bz5Es2" data-title="🐔替宗主&quot;你干嘛&quot;的坤🐔【鬼畜星探】">🐔替宗主&quot;你干嘛&quot;的坤🐔【鬼畜星探】</button><a class="sig-src" href="https://www.bilibili.com/video/BV1on2bz5Es2" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>B站</td>
@@ -770,7 +804,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">0.0%</td><td class="num">1 期</td>
 <td class="idx">67.1</td><td><span class="sig-flag bo">破圈</span><span class="sig-flag fast">快增</span></td></tr><tr class="sig-row" data-ratio="2.0" data-velocity="35921.6"
  data-growth="0.0" data-platform="B站" data-breakout="0"
- data-video="1">
+ data-hot="62.1" data-appeara="1" data-delta="0"
+ data-grade="A" data-rank="8" data-video="1">
 <td><span class="sig-grade A">A</span></td><td class="num">8</td>
 <td><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1hC2vzXEWT&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1hC2vzXEWT" data-title="《千万别报恩》「开番了!可灵原创动画大赛」" title="播放">▶</button><button class="sig-title" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1hC2vzXEWT&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1hC2vzXEWT" data-title="《千万别报恩》「开番了!可灵原创动画大赛」">《千万别报恩》「开番了!可灵原创动画大赛」</button><a class="sig-src" href="https://www.bilibili.com/video/BV1hC2vzXEWT" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>B站</td>
@@ -782,7 +817,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">0.0%</td><td class="num">1 期</td>
 <td class="idx">62.1</td><td><span class="sig-flag fast">快增</span></td></tr><tr class="sig-row" data-ratio="284.3" data-velocity="1036.4"
  data-growth="0.0427" data-platform="YouTube" data-breakout="1"
- data-video="1">
+ data-hot="57.5" data-appeara="2" data-delta="2037"
+ data-grade="A" data-rank="9" data-video="1">
 <td><span class="sig-grade A">A</span></td><td class="num">9</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/X8MMsDuexN4" data-url="https://www.youtube.com/watch?v=X8MMsDuexN4" data-title="dola ai Memes Roblox ✨ #roblox #robloxedit" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/X8MMsDuexN4" data-url="https://www.youtube.com/watch?v=X8MMsDuexN4" data-title="dola ai Memes Roblox ✨ #roblox #robloxedit">dola ai Memes Roblox ✨ #roblox #robloxedit</button><a class="sig-src" href="https://www.youtube.com/watch?v=X8MMsDuexN4" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -794,7 +830,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">4.3%</td><td class="num">2 期</td>
 <td class="idx">57.5</td><td><span class="sig-flag bo">破圈</span><span class="sig-flag fast">快增</span></td></tr><tr class="sig-row" data-ratio="0.2" data-velocity="31227.1"
  data-growth="0.0" data-platform="B站" data-breakout="0"
- data-video="1">
+ data-hot="56.6" data-appeara="1" data-delta="0"
+ data-grade="A" data-rank="10" data-video="1">
 <td><span class="sig-grade A">A</span></td><td class="num">10</td>
 <td><button class="sig-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1W42tzHEdy&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1W42tzHEdy" data-title="乘坐本趟航班免费，但下飞机要钱！" title="播放">▶</button><button class="sig-title" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1W42tzHEdy&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1W42tzHEdy" data-title="乘坐本趟航班免费，但下飞机要钱！">乘坐本趟航班免费，但下飞机要钱！</button><a class="sig-src" href="https://www.bilibili.com/video/BV1W42tzHEdy" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>B站</td>
@@ -806,7 +843,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">0.0%</td><td class="num">1 期</td>
 <td class="idx">56.6</td><td><span class="sig-flag fast">快增</span></td></tr><tr class="sig-row" data-ratio="21.7" data-velocity="1462.0"
  data-growth="0.0026" data-platform="YouTube" data-breakout="1"
- data-video="1">
+ data-hot="56.5" data-appeara="4" data-delta="460"
+ data-grade="A" data-rank="11" data-video="1">
 <td><span class="sig-grade A">A</span></td><td class="num">11</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/7S1cyfN-ck4" data-url="https://www.youtube.com/watch?v=7S1cyfN-ck4" data-title="When Potter Met Malfoy | Malfoid AI Fan Film" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/7S1cyfN-ck4" data-url="https://www.youtube.com/watch?v=7S1cyfN-ck4" data-title="When Potter Met Malfoy | Malfoid AI Fan Film">When Potter Met Malfoy | Malfoid AI Fan Film</button><a class="sig-src" href="https://www.youtube.com/watch?v=7S1cyfN-ck4" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -818,7 +856,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">0.3%</td><td class="num">4 期</td>
 <td class="idx">56.5</td><td><span class="sig-flag bo">破圈</span><span class="sig-flag fast">快增</span></td></tr><tr class="sig-row" data-ratio="31.9" data-velocity="919.1"
  data-growth="0.0213" data-platform="YouTube" data-breakout="1"
- data-video="1">
+ data-hot="55.0" data-appeara="3" data-delta="2302"
+ data-grade="A" data-rank="12" data-video="1">
 <td><span class="sig-grade A">A</span></td><td class="num">12</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/i-26z4YK9ig" data-url="https://www.youtube.com/watch?v=i-26z4YK9ig" data-title="Sheldon Is Home Alone On Christmas! ( Ai Parody )" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/i-26z4YK9ig" data-url="https://www.youtube.com/watch?v=i-26z4YK9ig" data-title="Sheldon Is Home Alone On Christmas! ( Ai Parody )">Sheldon Is Home Alone On Christmas! ( Ai Parody )</button><a class="sig-src" href="https://www.youtube.com/watch?v=i-26z4YK9ig" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -830,7 +869,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">2.1%</td><td class="num">3 期</td>
 <td class="idx">55.0</td><td><span class="sig-flag bo">破圈</span></td></tr><tr class="sig-row" data-ratio="8.8" data-velocity="1661.0"
  data-growth="0.0816" data-platform="YouTube" data-breakout="1"
- data-video="1">
+ data-hot="54.3" data-appeara="2" data-delta="3009"
+ data-grade="B" data-rank="13" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">13</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/WROOK7vLrYw" data-url="https://www.youtube.com/watch?v=WROOK7vLrYw" data-title="The Three Stooges in The Emir of Schmoe | A Wizard of Oz AI Parody" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/WROOK7vLrYw" data-url="https://www.youtube.com/watch?v=WROOK7vLrYw" data-title="The Three Stooges in The Emir of Schmoe | A Wizard of Oz AI Parody">The Three Stooges in The Emir of Schmoe | A Wizard</button><a class="sig-src" href="https://www.youtube.com/watch?v=WROOK7vLrYw" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -842,7 +882,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">8.2%</td><td class="num">2 期</td>
 <td class="idx">54.3</td><td><span class="sig-flag bo">破圈</span><span class="sig-flag fast">快增</span><span class="sig-flag surge">跃升</span></td></tr><tr class="sig-row" data-ratio="0.2" data-velocity="3192.1"
  data-growth="0.0143" data-platform="YouTube" data-breakout="0"
- data-video="1">
+ data-hot="48.5" data-appeara="3" data-delta="4330"
+ data-grade="B" data-rank="14" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">14</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/OB0quSWlWco" data-url="https://www.youtube.com/watch?v=OB0quSWlWco" data-title="If We Laugh at AI Memes, We Get SLAPPED! 💀" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/OB0quSWlWco" data-url="https://www.youtube.com/watch?v=OB0quSWlWco" data-title="If We Laugh at AI Memes, We Get SLAPPED! 💀">If We Laugh at AI Memes, We Get SLAPPED! 💀</button><a class="sig-src" href="https://www.youtube.com/watch?v=OB0quSWlWco" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -854,7 +895,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">1.4%</td><td class="num">3 期</td>
 <td class="idx">48.5</td><td><span class="sig-flag fast">快增</span></td></tr><tr class="sig-row" data-ratio="0.8" data-velocity="2535.8"
  data-growth="0.0135" data-platform="YouTube" data-breakout="0"
- data-video="1">
+ data-hot="46.2" data-appeara="3" data-delta="2434"
+ data-grade="B" data-rank="15" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">15</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/YlLtShfDWZI" data-url="https://www.youtube.com/watch?v=YlLtShfDWZI" data-title="UFC Sorting Ceremony | AI Parody" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/YlLtShfDWZI" data-url="https://www.youtube.com/watch?v=YlLtShfDWZI" data-title="UFC Sorting Ceremony | AI Parody">UFC Sorting Ceremony | AI Parody</button><a class="sig-src" href="https://www.youtube.com/watch?v=YlLtShfDWZI" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -866,7 +908,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">1.4%</td><td class="num">3 期</td>
 <td class="idx">46.2</td><td><span class="sig-flag fast">快增</span></td></tr><tr class="sig-row" data-ratio="12.1" data-velocity="334.0"
  data-growth="0.0034" data-platform="YouTube" data-breakout="1"
- data-video="1">
+ data-hot="43.3" data-appeara="4" data-delta="110"
+ data-grade="B" data-rank="16" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">16</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/8lpf18JCs2s" data-url="https://www.youtube.com/watch?v=8lpf18JCs2s" data-title="harry potter behind the scenes funny ai parody" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/8lpf18JCs2s" data-url="https://www.youtube.com/watch?v=8lpf18JCs2s" data-title="harry potter behind the scenes funny ai parody">harry potter behind the scenes funny ai parody</button><a class="sig-src" href="https://www.youtube.com/watch?v=8lpf18JCs2s" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -878,7 +921,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">0.3%</td><td class="num">4 期</td>
 <td class="idx">43.3</td><td><span class="sig-flag bo">破圈</span></td></tr><tr class="sig-row" data-ratio="0.8" data-velocity="2701.8"
  data-growth="0.0" data-platform="YouTube" data-breakout="0"
- data-video="1">
+ data-hot="42.6" data-appeara="1" data-delta="0"
+ data-grade="B" data-rank="17" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">17</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/AyF8aUxyZf0" data-url="https://www.youtube.com/watch?v=AyF8aUxyZf0" data-title="SUPER INTELLIGENCE: THE STABLE GENIUS PROJECT | Trump Sci-Fi Parody" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/AyF8aUxyZf0" data-url="https://www.youtube.com/watch?v=AyF8aUxyZf0" data-title="SUPER INTELLIGENCE: THE STABLE GENIUS PROJECT | Trump Sci-Fi Parody">SUPER INTELLIGENCE: THE STABLE GENIUS PROJECT | Tr</button><a class="sig-src" href="https://www.youtube.com/watch?v=AyF8aUxyZf0" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -890,7 +934,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">0.0%</td><td class="num">1 期</td>
 <td class="idx">42.6</td><td><span class="sig-flag fast">快增</span></td></tr><tr class="sig-row" data-ratio="7.8" data-velocity="204.9"
  data-growth="0.0128" data-platform="YouTube" data-breakout="0"
- data-video="1">
+ data-hot="40.1" data-appeara="4" data-delta="249"
+ data-grade="B" data-rank="18" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">18</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/jnnYaCQCz7E" data-url="https://www.youtube.com/watch?v=jnnYaCQCz7E" data-title="Drarry | A Christmas HONK-HONK-HONKventure | Harry Potter AI Fan Film" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/jnnYaCQCz7E" data-url="https://www.youtube.com/watch?v=jnnYaCQCz7E" data-title="Drarry | A Christmas HONK-HONK-HONKventure | Harry Potter AI Fan Film">Drarry | A Christmas HONK-HONK-HONKventure | Harry</button><a class="sig-src" href="https://www.youtube.com/watch?v=jnnYaCQCz7E" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -902,7 +947,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">1.3%</td><td class="num">4 期</td>
 <td class="idx">40.1</td><td></td></tr><tr class="sig-row" data-ratio="7.9" data-velocity="292.7"
  data-growth="0.0043" data-platform="YouTube" data-breakout="1"
- data-video="1">
+ data-hot="40.0" data-appeara="4" data-delta="90"
+ data-grade="B" data-rank="19" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">19</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/KuOjC502_e4" data-url="https://www.youtube.com/watch?v=KuOjC502_e4" data-title="harry potter deleted scenes funny ai parody" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/KuOjC502_e4" data-url="https://www.youtube.com/watch?v=KuOjC502_e4" data-title="harry potter deleted scenes funny ai parody">harry potter deleted scenes funny ai parody</button><a class="sig-src" href="https://www.youtube.com/watch?v=KuOjC502_e4" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -914,7 +960,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">0.4%</td><td class="num">4 期</td>
 <td class="idx">40.0</td><td><span class="sig-flag bo">破圈</span></td></tr><tr class="sig-row" data-ratio="3.1" data-velocity="1059.8"
  data-growth="0.0376" data-platform="YouTube" data-breakout="0"
- data-video="1">
+ data-hot="39.9" data-appeara="2" data-delta="922"
+ data-grade="B" data-rank="20" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">20</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/bT95KHNKgVc" data-url="https://www.youtube.com/watch?v=bT95KHNKgVc" data-title="Potter Can&#x27;t Stop Thinking About Malfoy | Malfoid AI Fan Film S2 E5" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/bT95KHNKgVc" data-url="https://www.youtube.com/watch?v=bT95KHNKgVc" data-title="Potter Can&#x27;t Stop Thinking About Malfoy | Malfoid AI Fan Film S2 E5">Potter Can&#x27;t Stop Thinking About Malfoy | Malfoid </button><a class="sig-src" href="https://www.youtube.com/watch?v=bT95KHNKgVc" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -926,7 +973,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">3.8%</td><td class="num">2 期</td>
 <td class="idx">39.9</td><td><span class="sig-flag fast">快增</span></td></tr><tr class="sig-row" data-ratio="25.8" data-velocity="56.4"
  data-growth="0.0" data-platform="YouTube" data-breakout="0"
- data-video="1">
+ data-hot="38.5" data-appeara="1" data-delta="0"
+ data-grade="B" data-rank="21" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">21</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/L3yTY3AQIug" data-url="https://www.youtube.com/watch?v=L3yTY3AQIug" data-title="The Pharaoh Who Built the Most Beautiful Tomb in Egypt — The Untold Story of Seti I (AI Documentary)" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/L3yTY3AQIug" data-url="https://www.youtube.com/watch?v=L3yTY3AQIug" data-title="The Pharaoh Who Built the Most Beautiful Tomb in Egypt — The Untold Story of Seti I (AI Documentary)">The Pharaoh Who Built the Most Beautiful Tomb in E</button><a class="sig-src" href="https://www.youtube.com/watch?v=L3yTY3AQIug" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -938,7 +986,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">0.0%</td><td class="num">1 期</td>
 <td class="idx">38.5</td><td></td></tr><tr class="sig-row" data-ratio="0.3" data-velocity="1491.6"
  data-growth="0.0182" data-platform="YouTube" data-breakout="0"
- data-video="1">
+ data-hot="36.7" data-appeara="3" data-delta="1283"
+ data-grade="B" data-rank="22" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">22</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/ci07FdY_BCw" data-url="https://www.youtube.com/watch?v=ci07FdY_BCw" data-title="THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parody" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/ci07FdY_BCw" data-url="https://www.youtube.com/watch?v=ci07FdY_BCw" data-title="THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parody">THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parod</button><a class="sig-src" href="https://www.youtube.com/watch?v=ci07FdY_BCw" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -950,7 +999,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">1.8%</td><td class="num">3 期</td>
 <td class="idx">36.7</td><td><span class="sig-flag fast">快增</span></td></tr><tr class="sig-row" data-ratio="7.3" data-velocity="401.8"
  data-growth="0.0" data-platform="YouTube" data-breakout="0"
- data-video="1">
+ data-hot="33.4" data-appeara="1" data-delta="0"
+ data-grade="B" data-rank="23" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">23</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/GczMxCE5Jeg" data-url="https://www.youtube.com/watch?v=GczMxCE5Jeg" data-title="Harry Finds Out Malfoy Is Engaged | AI Drama EP.2" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/GczMxCE5Jeg" data-url="https://www.youtube.com/watch?v=GczMxCE5Jeg" data-title="Harry Finds Out Malfoy Is Engaged | AI Drama EP.2">Harry Finds Out Malfoy Is Engaged | AI Drama EP.2</button><a class="sig-src" href="https://www.youtube.com/watch?v=GczMxCE5Jeg" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -962,7 +1012,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">0.0%</td><td class="num">1 期</td>
 <td class="idx">33.4</td><td></td></tr><tr class="sig-row" data-ratio="1.1" data-velocity="715.2"
  data-growth="0.0285" data-platform="YouTube" data-breakout="0"
- data-video="1">
+ data-hot="32.0" data-appeara="2" data-delta="476"
+ data-grade="B" data-rank="24" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">24</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/SxIKC8UA0kQ" data-url="https://www.youtube.com/watch?v=SxIKC8UA0kQ" data-title="&quot;Whispers In My Head&quot;  (PARODY Star Trek The Original Series Music Video)" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/SxIKC8UA0kQ" data-url="https://www.youtube.com/watch?v=SxIKC8UA0kQ" data-title="&quot;Whispers In My Head&quot;  (PARODY Star Trek The Original Series Music Video)">&quot;Whispers In My Head&quot;  (PARODY Star Trek The Origi</button><a class="sig-src" href="https://www.youtube.com/watch?v=SxIKC8UA0kQ" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -974,7 +1025,8 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <td class="delta">2.9%</td><td class="num">2 期</td>
 <td class="idx">32.0</td><td></td></tr><tr class="sig-row" data-ratio="0.0" data-velocity="589.8"
  data-growth="0.0" data-platform="YouTube" data-breakout="0"
- data-video="1">
+ data-hot="24.4" data-appeara="1" data-delta="0"
+ data-grade="B" data-rank="25" data-video="1">
 <td><span class="sig-grade B">B</span></td><td class="num">25</td>
 <td><button class="sig-play" type="button" data-play="https://www.youtube.com/embed/tUUxA-7H_hU" data-url="https://www.youtube.com/watch?v=tUUxA-7H_hU" data-title="(FREE SKILL) Step by Step to Make Viral “In This Town” Roblox Animations With Claude AI" title="播放">▶</button><button class="sig-title" type="button" data-play="https://www.youtube.com/embed/tUUxA-7H_hU" data-url="https://www.youtube.com/watch?v=tUUxA-7H_hU" data-title="(FREE SKILL) Step by Step to Make Viral “In This Town” Roblox Animations With Claude AI">(FREE SKILL) Step by Step to Make Viral “In This T</button><a class="sig-src" href="https://www.youtube.com/watch?v=tUUxA-7H_hU" target="_blank" rel="noopener" title="打开原视频">↗</a></td>
 <td>YouTube</td>
@@ -1266,246 +1318,15 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 
 <section id="index"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Clean index</span>
-<h2>分类索引</h2><p>按视频内容选题材、再用关键词缩小范围；其他来源线索折叠在下方。<span class="cat-desc" data-desc="ai-template" style="display:inline">— 扎啤小镇 / 替法老疼 / 雨伞绅士：模板正片与 AI 跟做教程</span><span class="cat-desc" data-desc="ai-parody" style="display:none">— 角色二创、台词改写、梗与跨界对决，看同一套玩法怎么被复刻</span><span class="cat-desc" data-desc="ai-film" style="display:none">— 电影感镜头、动画短片与场景搭建，适合拆光线、运镜和世界观</span><span class="cat-desc" data-desc="ai-tool" style="display:none">— 新模型效果对比、提示词与可复现工作流，看工具边界怎么推进</span><span class="cat-desc" data-desc="ai-design" style="display:none">— Illustrator / Photoshop 等创作软件与品牌、插画、作品集实操</span><span class="cat-desc" data-desc="ai-news" style="display:none">— 大模型发布、能力突破与平台动向，用视频讲的行业快讯</span><span class="cat-desc" data-desc="ai-video" style="display:none">— 其余可播放的 AI 创意视频</span></p></div>
+<h2>分类索引</h2><p>按视频内容选题材、再用关键词缩小范围；其他来源线索折叠在下方。<span class="cat-desc" data-desc="ai-parody" style="display:inline">— 角色二创、台词改写、梗与跨界对决，看同一套玩法怎么被复刻</span><span class="cat-desc" data-desc="ai-film" style="display:none">— 电影感镜头、动画短片与场景搭建，适合拆光线、运镜和世界观</span><span class="cat-desc" data-desc="ai-tool" style="display:none">— 新模型效果对比、提示词与可复现工作流，看工具边界怎么推进</span><span class="cat-desc" data-desc="ai-design" style="display:none">— Illustrator / Photoshop 等创作软件与品牌、插画、作品集实操</span><span class="cat-desc" data-desc="ai-news" style="display:none">— 大模型发布、能力突破与平台动向，用视频讲的行业快讯</span><span class="cat-desc" data-desc="ai-video" style="display:none">— 其余可播放的 AI 创意视频</span></p></div>
 <input class="search" id="search" type="search" placeholder="搜索视频标题、作者或关键词…"></div>
-<div class="controls"><div class="tabs" id="tabs"><button class="tab on" type="button" data-cat="ai-template">创意模板与跟做<i>21</i></button><button class="tab" type="button" data-cat="ai-parody">AI 二创与恶搞<i>35</i></button><button class="tab" type="button" data-cat="ai-film">AI 短片与视觉<i>18</i></button><button class="tab" type="button" data-cat="ai-tool">模型实测与教程<i>25</i></button><button class="tab" type="button" data-cat="ai-design">设计工具与实操<i>18</i></button><button class="tab" type="button" data-cat="ai-news">模型与行业动态<i>47</i></button><button class="tab" type="button" data-cat="ai-video">其他 AI 视频<i>32</i></button></div>
+<div class="controls"><div class="tabs" id="tabs"><button class="tab on" type="button" data-cat="ai-parody">AI 二创与恶搞<i>39</i></button><button class="tab" type="button" data-cat="ai-film">AI 短片与视觉<i>27</i></button><button class="tab" type="button" data-cat="ai-tool">模型实测与教程<i>33</i></button><button class="tab" type="button" data-cat="ai-design">设计工具与实操<i>18</i></button><button class="tab" type="button" data-cat="ai-news">模型与行业动态<i>47</i></button><button class="tab" type="button" data-cat="ai-video">其他 AI 视频<i>32</i></button></div>
 <span style="font-size:11px;color:var(--sub)">标记：<span class="tflag new">NEW</span>本期新出现
 <span class="tflag keep">连续</span>在榜</span></div>
 <div class="qchips" id="qchips"><span class="q-label">AI 视频关键词</span>
 <button class="qchip" data-q="AI video" type="button">AI video</button><button class="qchip" data-q="video" type="button">video</button><button class="qchip" data-q="Sora" type="button">Sora</button><button class="qchip" data-q="Veo" type="button">Veo</button><button class="qchip" data-q="Runway" type="button">Runway</button><button class="qchip" data-q="Kling" type="button">Kling</button><button class="qchip" data-q="Luma" type="button">Luma</button><button class="qchip" data-q="diffusion" type="button">diffusion</button><button class="qchip" data-q="VFX" type="button">VFX</button><button class="qchip" data-q="3D" type="button">3D</button>
 </div>
-<div class="card-grid" id="cardList"><article class="panel gcard" data-cat="ai-template"
- data-search="how to create viral “in this town” roblox ai animation videos in 5 minutes [free skill]  ai 创意视频 youtube 热点检索 kash">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/dGqQipRQJ9k" data-url="https://www.youtube.com/watch?v=dGqQipRQJ9k" data-title="How To Create VIRAL “In This Town” Roblox AI Animation Videos In 5 Minutes [Free Skill]">
-<img class="gcard-img" src="https://i.ytimg.com/vi/dGqQipRQJ9k/maxresdefault.jpg" alt="How To Create VIRAL “In This Town” Roblox AI Animation Videos In 5 Minutes [Free Skill]" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/dGqQipRQJ9k/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=dGqQipRQJ9k" target="_blank" rel="noopener">How To Create VIRAL “In This Town” Roblox AI Animation Videos In 5 Minutes [Free Skill]</a></h3>
-
-<div class="gcard-foot"><span>Kash</span><span>66 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="create 3d roblox animation videos  using chatgpt  &quot;in this town&quot; style animation tutorial  ai 创意视频 youtube 热点检索 elena ai">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/I7OvE9BSZsY" data-url="https://www.youtube.com/watch?v=I7OvE9BSZsY" data-title="Create 3D Roblox Animation Videos  Using ChatGPT  &quot;IN THIS TOWN&quot; Style Animation Tutorial">
-<img class="gcard-img" src="https://i.ytimg.com/vi/I7OvE9BSZsY/maxresdefault.jpg" alt="Create 3D Roblox Animation Videos  Using ChatGPT  &quot;IN THIS TOWN&quot; Style Animation Tutorial" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/I7OvE9BSZsY/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=I7OvE9BSZsY" target="_blank" rel="noopener">Create 3D Roblox Animation Videos  Using ChatGPT  &quot;IN THIS TOWN&quot; Style Animation Tutorial</a></h3>
-
-<div class="gcard-foot"><span>Elena Ai</span><span>56 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="(free skill) step by step to make viral “in this town” roblox animations with claude ai  ai 创意视频 youtube 热点检索 shiro studio">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/tUUxA-7H_hU" data-url="https://www.youtube.com/watch?v=tUUxA-7H_hU" data-title="(FREE SKILL) Step by Step to Make Viral “In This Town” Roblox Animations With Claude AI">
-<img class="gcard-img" src="https://i.ytimg.com/vi/tUUxA-7H_hU/maxresdefault.jpg" alt="(FREE SKILL) Step by Step to Make Viral “In This Town” Roblox Animations With Claude AI" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/tUUxA-7H_hU/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=tUUxA-7H_hU" target="_blank" rel="noopener">(FREE SKILL) Step by Step to Make Viral “In This Town” Roblox Animations With Claude AI</a></h3>
-
-<div class="gcard-foot"><span>Shiro Studio</span><span>55 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="fnf vs &quot;in this town&quot; ai videos (nessa cidade - christmas update)  ai 创意视频 youtube 热点检索 lulgamingg">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/gQ5xbJ3MD4c" data-url="https://www.youtube.com/watch?v=gQ5xbJ3MD4c" data-title="FNF Vs &quot;In This Town&quot; AI Videos (Nessa Cidade - Christmas Update)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/gQ5xbJ3MD4c/maxresdefault.jpg" alt="FNF Vs &quot;In This Town&quot; AI Videos (Nessa Cidade - Christmas Update)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/gQ5xbJ3MD4c/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=gQ5xbJ3MD4c" target="_blank" rel="noopener">FNF Vs &quot;In This Town&quot; AI Videos (Nessa Cidade - Christmas Update)</a></h3>
-
-<div class="gcard-foot"><span>LuLGamingg</span><span>49 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how i make viral “in this town” roblox shorts with ai for free| no paid tools  ai 创意视频 youtube 热点检索 brunoe ai | automation">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/F49SrpVe5dE" data-url="https://www.youtube.com/watch?v=F49SrpVe5dE" data-title="How I Make VIRAL “In This Town” Roblox Shorts with AI for FREE| No Paid Tools">
-<img class="gcard-img" src="https://i.ytimg.com/vi/F49SrpVe5dE/maxresdefault.jpg" alt="How I Make VIRAL “In This Town” Roblox Shorts with AI for FREE| No Paid Tools" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/F49SrpVe5dE/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=F49SrpVe5dE" target="_blank" rel="noopener">How I Make VIRAL “In This Town” Roblox Shorts with AI for FREE| No Paid Tools</a></h3>
-
-<div class="gcard-foot"><span>Brunoe AI | Automation</span><span>48 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how to make viral &quot;in this town&quot; ai videos  ai 创意视频 youtube 热点检索 max automates">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/DMt3mlWdHWY" data-url="https://www.youtube.com/watch?v=DMt3mlWdHWY" data-title="How to Make Viral &quot;In This Town&quot; AI Videos">
-<img class="gcard-img" src="https://i.ytimg.com/vi/DMt3mlWdHWY/maxresdefault.jpg" alt="How to Make Viral &quot;In This Town&quot; AI Videos" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DMt3mlWdHWY/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=DMt3mlWdHWY" target="_blank" rel="noopener">How to Make Viral &quot;In This Town&quot; AI Videos</a></h3>
-
-<div class="gcard-foot"><span>Max Automates</span><span>46 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how to make viral “in this town” roblox animations with ai  ai 创意视频 youtube 热点检索 mr. vex">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/i8NwC8tLq0w" data-url="https://www.youtube.com/watch?v=i8NwC8tLq0w" data-title="How to Make Viral “In This Town” Roblox Animations With AI">
-<img class="gcard-img" src="https://i.ytimg.com/vi/i8NwC8tLq0w/maxresdefault.jpg" alt="How to Make Viral “In This Town” Roblox Animations With AI" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/i8NwC8tLq0w/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=i8NwC8tLq0w" target="_blank" rel="noopener">How to Make Viral “In This Town” Roblox Animations With AI</a></h3>
-
-<div class="gcard-foot"><span>Mr. vex</span><span>44 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how to make viral “in this town” roblox animations with ai (part 2)  ai 创意视频 youtube 热点检索 mr. vex">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/O5SfMrxX6NU" data-url="https://www.youtube.com/watch?v=O5SfMrxX6NU" data-title="How to Make Viral “In This Town” Roblox Animations With AI (Part 2)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/O5SfMrxX6NU/maxresdefault.jpg" alt="How to Make Viral “In This Town” Roblox Animations With AI (Part 2)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/O5SfMrxX6NU/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=O5SfMrxX6NU" target="_blank" rel="noopener">How to Make Viral “In This Town” Roblox Animations With AI (Part 2)</a></h3>
-
-<div class="gcard-foot"><span>Mr. vex</span><span>42 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how to make viral &quot;in this town&quot; roblox videos with claude ai (free)  ai 创意视频 youtube 热点检索 ai zenstudios">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/IsK-pVTYbsA" data-url="https://www.youtube.com/watch?v=IsK-pVTYbsA" data-title="How to Make Viral &quot;In This Town&quot; Roblox Videos with Claude AI (FREE)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/IsK-pVTYbsA/maxresdefault.jpg" alt="How to Make Viral &quot;In This Town&quot; Roblox Videos with Claude AI (FREE)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/IsK-pVTYbsA/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=IsK-pVTYbsA" target="_blank" rel="noopener">How to Make Viral &quot;In This Town&quot; Roblox Videos with Claude AI (FREE)</a></h3>
-
-<div class="gcard-foot"><span>AI ZenStudios</span><span>41 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how to get the in this town ai voice on capcut for free  ai 创意视频 youtube 热点检索 rcrants">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/7VTIKfj2GzA" data-url="https://www.youtube.com/watch?v=7VTIKfj2GzA" data-title="HOW TO GET THE IN THIS TOWN AI VOICE ON CapCut FOR FREE">
-<img class="gcard-img" src="https://i.ytimg.com/vi/7VTIKfj2GzA/maxresdefault.jpg" alt="HOW TO GET THE IN THIS TOWN AI VOICE ON CapCut FOR FREE" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7VTIKfj2GzA/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=7VTIKfj2GzA" target="_blank" rel="noopener">HOW TO GET THE IN THIS TOWN AI VOICE ON CapCut FOR FREE</a></h3>
-
-<div class="gcard-foot"><span>RcRants</span><span>39 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how to make &quot;in this town&quot; videos with claude ai (1 prompt + free kit)  ai 创意视频 youtube 热点检索 cubo &amp; friends ⭐">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/Q1FK1CzPEdo" data-url="https://www.youtube.com/watch?v=Q1FK1CzPEdo" data-title="How To Make &quot;In This Town&quot; Videos With Claude AI (1 Prompt + Free Kit)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/Q1FK1CzPEdo/maxresdefault.jpg" alt="How To Make &quot;In This Town&quot; Videos With Claude AI (1 Prompt + Free Kit)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Q1FK1CzPEdo/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=Q1FK1CzPEdo" target="_blank" rel="noopener">How To Make &quot;In This Town&quot; Videos With Claude AI (1 Prompt + Free Kit)</a></h3>
-
-<div class="gcard-foot"><span>Cubo &amp; Friends ⭐</span><span>38 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how i make roblox &quot;in this town&quot; animations free with ai  ai 创意视频 youtube 热点检索 robu edizz">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/xVkPYRS2aQ0" data-url="https://www.youtube.com/watch?v=xVkPYRS2aQ0" data-title="How I Make Roblox &quot;In This Town&quot; Animations FREE With AI">
-<img class="gcard-img" src="https://i.ytimg.com/vi/xVkPYRS2aQ0/maxresdefault.jpg" alt="How I Make Roblox &quot;In This Town&quot; Animations FREE With AI" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/xVkPYRS2aQ0/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=xVkPYRS2aQ0" target="_blank" rel="noopener">How I Make Roblox &quot;In This Town&quot; Animations FREE With AI</a></h3>
-
-<div class="gcard-foot"><span>robu edizz</span><span>37 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how to make &quot;in this town&quot; videos on your phone (roblox ai tutorial)  ai 创意视频 youtube 热点检索 phonemade ai">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/U878iPv0wwg" data-url="https://www.youtube.com/watch?v=U878iPv0wwg" data-title="How to Make &quot;In This Town&quot; Videos on Your Phone (Roblox AI Tutorial)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/U878iPv0wwg/maxresdefault.jpg" alt="How to Make &quot;In This Town&quot; Videos on Your Phone (Roblox AI Tutorial)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/U878iPv0wwg/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=U878iPv0wwg" target="_blank" rel="noopener">How to Make &quot;In This Town&quot; Videos on Your Phone (Roblox AI Tutorial)</a></h3>
-
-<div class="gcard-foot"><span>PhoneMade AI</span><span>35 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="updated how to make viral “in this town” roblox videos with ai (full tutorial)  ai 创意视频 youtube 热点检索 zyloai">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/seU9Y5Wp5xs" data-url="https://www.youtube.com/watch?v=seU9Y5Wp5xs" data-title="Updated How To Make Viral “In This Town” Roblox Videos With AI (Full Tutorial)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/seU9Y5Wp5xs/maxresdefault.jpg" alt="Updated How To Make Viral “In This Town” Roblox Videos With AI (Full Tutorial)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/seU9Y5Wp5xs/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=seU9Y5Wp5xs" target="_blank" rel="noopener">Updated How To Make Viral “In This Town” Roblox Videos With AI (Full Tutorial)</a></h3>
-
-<div class="gcard-foot"><span>zyloAI</span><span>35 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how to make viral &quot;in this town&quot; roblox animation with claude ai (free)  ai 创意视频 youtube 热点检索 inara lumen">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/4wthi5R-Sgs" data-url="https://www.youtube.com/watch?v=4wthi5R-Sgs" data-title="How to Make Viral &quot;In This Town&quot; Roblox Animation with Claude AI (FREE)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/4wthi5R-Sgs/maxresdefault.jpg" alt="How to Make Viral &quot;In This Town&quot; Roblox Animation with Claude AI (FREE)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/4wthi5R-Sgs/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=4wthi5R-Sgs" target="_blank" rel="noopener">How to Make Viral &quot;In This Town&quot; Roblox Animation with Claude AI (FREE)</a></h3>
-
-<div class="gcard-foot"><span>Inara Lumen</span><span>35 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how to make viral roblox animated shorts videos with ai (&quot;in this town&quot; style)  ai 创意视频 youtube 热点检索 blocktale shorts">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/EATGU-PNxuY" data-url="https://www.youtube.com/watch?v=EATGU-PNxuY" data-title="How to Make Viral Roblox Animated Shorts Videos With AI (&quot;In This Town&quot; Style)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/EATGU-PNxuY/maxresdefault.jpg" alt="How to Make Viral Roblox Animated Shorts Videos With AI (&quot;In This Town&quot; Style)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/EATGU-PNxuY/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=EATGU-PNxuY" target="_blank" rel="noopener">How to Make Viral Roblox Animated Shorts Videos With AI (&quot;In This Town&quot; Style)</a></h3>
-
-<div class="gcard-foot"><span>BlockTale Shorts</span><span>34 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how to make in this town roblox stories with ai (full tutorial, no recording)  ai 创意视频 youtube 热点检索 makefacelessvideo">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/exF4QCNiNlo" data-url="https://www.youtube.com/watch?v=exF4QCNiNlo" data-title="How to Make In This Town Roblox Stories with AI (Full Tutorial, No Recording)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/exF4QCNiNlo/maxresdefault.jpg" alt="How to Make In This Town Roblox Stories with AI (Full Tutorial, No Recording)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/exF4QCNiNlo/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=exF4QCNiNlo" target="_blank" rel="noopener">How to Make In This Town Roblox Stories with AI (Full Tutorial, No Recording)</a></h3>
-
-<div class="gcard-foot"><span>MakeFacelessVideo</span><span>32 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="how to make &quot;in this town&quot; roblox story videos with ai (full fableclip tutorial)  ai 创意视频 youtube 热点检索 fableclip">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/bR3TXy-oXEQ" data-url="https://www.youtube.com/watch?v=bR3TXy-oXEQ" data-title="How to Make &quot;In This Town&quot; Roblox Story Videos with AI (Full Fableclip Tutorial)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/bR3TXy-oXEQ/maxresdefault.jpg" alt="How to Make &quot;In This Town&quot; Roblox Story Videos with AI (Full Fableclip Tutorial)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/bR3TXy-oXEQ/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag new">NEW</span></div>
-<h3><a href="https://www.youtube.com/watch?v=bR3TXy-oXEQ" target="_blank" rel="noopener">How to Make &quot;In This Town&quot; Roblox Story Videos with AI (Full Fableclip Tutorial)</a></h3>
-
-<div class="gcard-foot"><span>Fableclip</span><span>25 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="the pharaoh who built the most beautiful tomb in egypt — the untold story of seti i (ai documentary)  ai 创意视频 youtube 热点检索 benjamin – legends of history">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/L3yTY3AQIug" data-url="https://www.youtube.com/watch?v=L3yTY3AQIug" data-title="The Pharaoh Who Built the Most Beautiful Tomb in Egypt — The Untold Story of Seti I (AI Documentary)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/L3yTY3AQIug/maxresdefault.jpg" alt="The Pharaoh Who Built the Most Beautiful Tomb in Egypt — The Untold Story of Seti I (AI Documentary)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/L3yTY3AQIug/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag keep">连续 2 期</span></div>
-<h3><a href="https://www.youtube.com/watch?v=L3yTY3AQIug" target="_blank" rel="noopener">The Pharaoh Who Built the Most Beautiful Tomb in Egypt — The Untold Story of Seti I (AI Documentary)</a></h3>
-
-<div class="gcard-foot"><span>Benjamin – Legends of History</span><span>45 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="the golden pharaoh queen | epic ancient egypt dance ritual (ai cinematic)  ai 创意视频 youtube 热点检索 aiartden">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/4FYLhaVpuYU" data-url="https://www.youtube.com/watch?v=4FYLhaVpuYU" data-title="The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)">
-<img class="gcard-img" src="https://i.ytimg.com/vi/4FYLhaVpuYU/maxresdefault.jpg" alt="The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/4FYLhaVpuYU/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag keep">连续 4 期</span></div>
-<h3><a href="https://www.youtube.com/watch?v=4FYLhaVpuYU" target="_blank" rel="noopener">The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)</a></h3>
-
-<div class="gcard-foot"><span>AIArtDen</span><span>44 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-template"
- data-search="the helicopter in pharaoh&#x27;s temple: what the stone really says | ai documentary  ai 创意视频 youtube 热点检索 pharaonic insight films">
-<div class="gcard-media" data-play="https://www.youtube.com/embed/nWumxXBr-xU" data-url="https://www.youtube.com/watch?v=nWumxXBr-xU" data-title="The Helicopter in Pharaoh&#x27;s Temple: What the Stone Really Says | AI Documentary">
-<img class="gcard-img" src="https://i.ytimg.com/vi/nWumxXBr-xU/maxresdefault.jpg" alt="The Helicopter in Pharaoh&#x27;s Temple: What the Stone Really Says | AI Documentary" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/nWumxXBr-xU/hqdefault.jpg'">
-<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
-</div><div class="gcard-body">
-<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
-<div><span class="tflag keep">连续 2 期</span></div>
-<h3><a href="https://www.youtube.com/watch?v=nWumxXBr-xU" target="_blank" rel="noopener">The Helicopter in Pharaoh&#x27;s Temple: What the Stone Really Says | AI Documentary</a></h3>
-
-<div class="gcard-foot"><span>Pharaonic Insight Films</span><span>20 分</span></div>
-</div></article><article class="panel gcard" data-cat="ai-parody"
+<div class="card-grid" id="cardList"><article class="panel gcard" data-cat="ai-parody"
  data-search="chatgpt vs claude: 3d giant squid animation  ai 创意视频 youtube higgsfield ai">
 <div class="gcard-media" data-play="https://www.youtube.com/embed/bkvr3OZtdRY" data-url="https://www.youtube.com/watch?v=bkvr3OZtdRY" data-title="ChatGPT vs Claude: 3D Giant Squid Animation">
 <img class="gcard-img" src="https://i.ytimg.com/vi/bkvr3OZtdRY/maxresdefault.jpg" alt="ChatGPT vs Claude: 3D Giant Squid Animation" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/bkvr3OZtdRY/hqdefault.jpg'">
@@ -1538,6 +1359,17 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <h3><a href="https://www.youtube.com/watch?v=HkTPwAtEvs0" target="_blank" rel="noopener">FAIRY TALES | The Darkest AI Anime | Higgsfield Originals (2026)</a></h3>
 
 <div class="gcard-foot"><span>Higgsfield AI · 2026-12-30</span><span>49 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-parody"
+ data-search="fnf vs &quot;in this town&quot; ai videos (nessa cidade - christmas update)  ai 创意视频 youtube 热点检索 lulgamingg">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/gQ5xbJ3MD4c" data-url="https://www.youtube.com/watch?v=gQ5xbJ3MD4c" data-title="FNF Vs &quot;In This Town&quot; AI Videos (Nessa Cidade - Christmas Update)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/gQ5xbJ3MD4c/maxresdefault.jpg" alt="FNF Vs &quot;In This Town&quot; AI Videos (Nessa Cidade - Christmas Update)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/gQ5xbJ3MD4c/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=gQ5xbJ3MD4c" target="_blank" rel="noopener">FNF Vs &quot;In This Town&quot; AI Videos (Nessa Cidade - Christmas Update)</a></h3>
+
+<div class="gcard-foot"><span>LuLGamingg</span><span>49 分</span></div>
 </div></article><article class="panel gcard" data-cat="ai-parody"
  data-search="what if batman met the office? (ai parody)  ai 创意视频 youtube 热点检索 wrong batman">
 <div class="gcard-media" data-play="https://www.youtube.com/embed/j27M_Hp4Ik4" data-url="https://www.youtube.com/watch?v=j27M_Hp4Ik4" data-title="What If Batman Met The Office? (AI Parody)">
@@ -1704,6 +1536,17 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 
 <div class="gcard-foot"><span>Rourke</span><span>46 分</span></div>
 </div></article><article class="panel gcard" data-cat="ai-parody"
+ data-search="the pharaoh who built the most beautiful tomb in egypt — the untold story of seti i (ai documentary)  ai 创意视频 youtube 热点检索 benjamin – legends of history">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/L3yTY3AQIug" data-url="https://www.youtube.com/watch?v=L3yTY3AQIug" data-title="The Pharaoh Who Built the Most Beautiful Tomb in Egypt — The Untold Story of Seti I (AI Documentary)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/L3yTY3AQIug/maxresdefault.jpg" alt="The Pharaoh Who Built the Most Beautiful Tomb in Egypt — The Untold Story of Seti I (AI Documentary)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/L3yTY3AQIug/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag keep">连续 2 期</span></div>
+<h3><a href="https://www.youtube.com/watch?v=L3yTY3AQIug" target="_blank" rel="noopener">The Pharaoh Who Built the Most Beautiful Tomb in Egypt — The Untold Story of Seti I (AI Documentary)</a></h3>
+
+<div class="gcard-foot"><span>Benjamin – Legends of History</span><span>45 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-parody"
  data-search="the way of the grifter | trump kung fu movie parody  ai 创意视频 youtube 热点检索 mr. newberger&#x27;s ai funnies">
 <div class="gcard-media" data-play="https://www.youtube.com/embed/ci07FdY_BCw" data-url="https://www.youtube.com/watch?v=ci07FdY_BCw" data-title="THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parody">
 <img class="gcard-img" src="https://i.ytimg.com/vi/ci07FdY_BCw/maxresdefault.jpg" alt="THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parody" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ci07FdY_BCw/hqdefault.jpg'">
@@ -1714,6 +1557,17 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <h3><a href="https://www.youtube.com/watch?v=ci07FdY_BCw" target="_blank" rel="noopener">THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parody</a></h3>
 
 <div class="gcard-foot"><span>Mr. Newberger&#x27;s AI Funnies</span><span>45 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-parody"
+ data-search="the golden pharaoh queen | epic ancient egypt dance ritual (ai cinematic)  ai 创意视频 youtube 热点检索 aiartden">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/4FYLhaVpuYU" data-url="https://www.youtube.com/watch?v=4FYLhaVpuYU" data-title="The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/4FYLhaVpuYU/maxresdefault.jpg" alt="The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/4FYLhaVpuYU/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag keep">连续 4 期</span></div>
+<h3><a href="https://www.youtube.com/watch?v=4FYLhaVpuYU" target="_blank" rel="noopener">The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)</a></h3>
+
+<div class="gcard-foot"><span>AIArtDen</span><span>44 分</span></div>
 </div></article><article class="panel gcard" data-cat="ai-parody"
  data-search="what if batman joined star trek: the next generation? (ai parody)  ai 创意视频 youtube 热点检索 wrong batman">
 <div class="gcard-media" data-play="https://www.youtube.com/embed/Ra9nn5DGXgQ" data-url="https://www.youtube.com/watch?v=Ra9nn5DGXgQ" data-title="What If Batman Joined Star Trek: The Next Generation? (AI Parody)">
@@ -1894,6 +1748,83 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <h3><a href="https://www.youtube.com/watch?v=GnCPa-TWY_0" target="_blank" rel="noopener">Avengers endgame fight with Thanos lron  man,thor,captain america</a></h3>
 
 <div class="gcard-foot"><span>AI generator Pranay</span><span>24 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-parody"
+ data-search="the helicopter in pharaoh&#x27;s temple: what the stone really says | ai documentary  ai 创意视频 youtube 热点检索 pharaonic insight films">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/nWumxXBr-xU" data-url="https://www.youtube.com/watch?v=nWumxXBr-xU" data-title="The Helicopter in Pharaoh&#x27;s Temple: What the Stone Really Says | AI Documentary">
+<img class="gcard-img" src="https://i.ytimg.com/vi/nWumxXBr-xU/maxresdefault.jpg" alt="The Helicopter in Pharaoh&#x27;s Temple: What the Stone Really Says | AI Documentary" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/nWumxXBr-xU/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag keep">连续 2 期</span></div>
+<h3><a href="https://www.youtube.com/watch?v=nWumxXBr-xU" target="_blank" rel="noopener">The Helicopter in Pharaoh&#x27;s Temple: What the Stone Really Says | AI Documentary</a></h3>
+
+<div class="gcard-foot"><span>Pharaonic Insight Films</span><span>20 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-film"
+ data-search="how to create viral “in this town” roblox ai animation videos in 5 minutes [free skill]  ai 创意视频 youtube 热点检索 kash">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/dGqQipRQJ9k" data-url="https://www.youtube.com/watch?v=dGqQipRQJ9k" data-title="How To Create VIRAL “In This Town” Roblox AI Animation Videos In 5 Minutes [Free Skill]">
+<img class="gcard-img" src="https://i.ytimg.com/vi/dGqQipRQJ9k/maxresdefault.jpg" alt="How To Create VIRAL “In This Town” Roblox AI Animation Videos In 5 Minutes [Free Skill]" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/dGqQipRQJ9k/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=dGqQipRQJ9k" target="_blank" rel="noopener">How To Create VIRAL “In This Town” Roblox AI Animation Videos In 5 Minutes [Free Skill]</a></h3>
+
+<div class="gcard-foot"><span>Kash</span><span>66 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-film"
+ data-search="create 3d roblox animation videos  using chatgpt  &quot;in this town&quot; style animation tutorial  ai 创意视频 youtube 热点检索 elena ai">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/I7OvE9BSZsY" data-url="https://www.youtube.com/watch?v=I7OvE9BSZsY" data-title="Create 3D Roblox Animation Videos  Using ChatGPT  &quot;IN THIS TOWN&quot; Style Animation Tutorial">
+<img class="gcard-img" src="https://i.ytimg.com/vi/I7OvE9BSZsY/maxresdefault.jpg" alt="Create 3D Roblox Animation Videos  Using ChatGPT  &quot;IN THIS TOWN&quot; Style Animation Tutorial" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/I7OvE9BSZsY/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=I7OvE9BSZsY" target="_blank" rel="noopener">Create 3D Roblox Animation Videos  Using ChatGPT  &quot;IN THIS TOWN&quot; Style Animation Tutorial</a></h3>
+
+<div class="gcard-foot"><span>Elena Ai</span><span>56 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-film"
+ data-search="(free skill) step by step to make viral “in this town” roblox animations with claude ai  ai 创意视频 youtube 热点检索 shiro studio">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/tUUxA-7H_hU" data-url="https://www.youtube.com/watch?v=tUUxA-7H_hU" data-title="(FREE SKILL) Step by Step to Make Viral “In This Town” Roblox Animations With Claude AI">
+<img class="gcard-img" src="https://i.ytimg.com/vi/tUUxA-7H_hU/maxresdefault.jpg" alt="(FREE SKILL) Step by Step to Make Viral “In This Town” Roblox Animations With Claude AI" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/tUUxA-7H_hU/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=tUUxA-7H_hU" target="_blank" rel="noopener">(FREE SKILL) Step by Step to Make Viral “In This Town” Roblox Animations With Claude AI</a></h3>
+
+<div class="gcard-foot"><span>Shiro Studio</span><span>55 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-film"
+ data-search="how i make viral “in this town” roblox shorts with ai for free| no paid tools  ai 创意视频 youtube 热点检索 brunoe ai | automation">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/F49SrpVe5dE" data-url="https://www.youtube.com/watch?v=F49SrpVe5dE" data-title="How I Make VIRAL “In This Town” Roblox Shorts with AI for FREE| No Paid Tools">
+<img class="gcard-img" src="https://i.ytimg.com/vi/F49SrpVe5dE/maxresdefault.jpg" alt="How I Make VIRAL “In This Town” Roblox Shorts with AI for FREE| No Paid Tools" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/F49SrpVe5dE/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=F49SrpVe5dE" target="_blank" rel="noopener">How I Make VIRAL “In This Town” Roblox Shorts with AI for FREE| No Paid Tools</a></h3>
+
+<div class="gcard-foot"><span>Brunoe AI | Automation</span><span>48 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-film"
+ data-search="how to make viral “in this town” roblox animations with ai  ai 创意视频 youtube 热点检索 mr. vex">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/i8NwC8tLq0w" data-url="https://www.youtube.com/watch?v=i8NwC8tLq0w" data-title="How to Make Viral “In This Town” Roblox Animations With AI">
+<img class="gcard-img" src="https://i.ytimg.com/vi/i8NwC8tLq0w/maxresdefault.jpg" alt="How to Make Viral “In This Town” Roblox Animations With AI" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/i8NwC8tLq0w/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=i8NwC8tLq0w" target="_blank" rel="noopener">How to Make Viral “In This Town” Roblox Animations With AI</a></h3>
+
+<div class="gcard-foot"><span>Mr. vex</span><span>44 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-film"
+ data-search="how to make viral “in this town” roblox animations with ai (part 2)  ai 创意视频 youtube 热点检索 mr. vex">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/O5SfMrxX6NU" data-url="https://www.youtube.com/watch?v=O5SfMrxX6NU" data-title="How to Make Viral “In This Town” Roblox Animations With AI (Part 2)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/O5SfMrxX6NU/maxresdefault.jpg" alt="How to Make Viral “In This Town” Roblox Animations With AI (Part 2)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/O5SfMrxX6NU/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=O5SfMrxX6NU" target="_blank" rel="noopener">How to Make Viral “In This Town” Roblox Animations With AI (Part 2)</a></h3>
+
+<div class="gcard-foot"><span>Mr. vex</span><span>42 分</span></div>
 </div></article><article class="panel gcard" data-cat="ai-film"
  data-search="《千万别报恩》「开番了!可灵原创动画大赛」 本视频由可灵4.5生成，搭配libtv平台，效果非常不错。
 本作品使用@libtv 制作
@@ -1917,6 +1848,39 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 “我话还没说完呢！”
 “我们当年都说完了。</p>
 <div class="gcard-foot"><span>Flicker2045</span><span>38 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-film"
+ data-search="how i make roblox &quot;in this town&quot; animations free with ai  ai 创意视频 youtube 热点检索 robu edizz">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/xVkPYRS2aQ0" data-url="https://www.youtube.com/watch?v=xVkPYRS2aQ0" data-title="How I Make Roblox &quot;In This Town&quot; Animations FREE With AI">
+<img class="gcard-img" src="https://i.ytimg.com/vi/xVkPYRS2aQ0/maxresdefault.jpg" alt="How I Make Roblox &quot;In This Town&quot; Animations FREE With AI" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/xVkPYRS2aQ0/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=xVkPYRS2aQ0" target="_blank" rel="noopener">How I Make Roblox &quot;In This Town&quot; Animations FREE With AI</a></h3>
+
+<div class="gcard-foot"><span>robu edizz</span><span>37 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-film"
+ data-search="how to make viral &quot;in this town&quot; roblox animation with claude ai (free)  ai 创意视频 youtube 热点检索 inara lumen">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/4wthi5R-Sgs" data-url="https://www.youtube.com/watch?v=4wthi5R-Sgs" data-title="How to Make Viral &quot;In This Town&quot; Roblox Animation with Claude AI (FREE)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/4wthi5R-Sgs/maxresdefault.jpg" alt="How to Make Viral &quot;In This Town&quot; Roblox Animation with Claude AI (FREE)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/4wthi5R-Sgs/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=4wthi5R-Sgs" target="_blank" rel="noopener">How to Make Viral &quot;In This Town&quot; Roblox Animation with Claude AI (FREE)</a></h3>
+
+<div class="gcard-foot"><span>Inara Lumen</span><span>35 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-film"
+ data-search="how to make viral roblox animated shorts videos with ai (&quot;in this town&quot; style)  ai 创意视频 youtube 热点检索 blocktale shorts">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/EATGU-PNxuY" data-url="https://www.youtube.com/watch?v=EATGU-PNxuY" data-title="How to Make Viral Roblox Animated Shorts Videos With AI (&quot;In This Town&quot; Style)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/EATGU-PNxuY/maxresdefault.jpg" alt="How to Make Viral Roblox Animated Shorts Videos With AI (&quot;In This Town&quot; Style)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/EATGU-PNxuY/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=EATGU-PNxuY" target="_blank" rel="noopener">How to Make Viral Roblox Animated Shorts Videos With AI (&quot;In This Town&quot; Style)</a></h3>
+
+<div class="gcard-foot"><span>BlockTale Shorts</span><span>34 分</span></div>
 </div></article><article class="panel gcard" data-cat="ai-film"
  data-search="我有一个超能力，可以身体互换90秒 本次视频完全由可灵4.5生成，这个模型非常强力啊！特别是搭配 lib tv 平台，我们可以很快地生成出一个非常满意的短片。基本上可以做到一站式，不需要思考
 这次还出了新的活动，叫做“开番了！可灵原创动画大赛”，也是一个非常不错的机会啊。建议大家都去试试 ai 创意视频 b站热门风向 呆毛王喵喵">
@@ -2110,6 +2074,94 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <h3><a href="https://www.youtube.com/watch?v=Wxoyobli28o" target="_blank" rel="noopener">@KREAAI GATO MISTICO SUBREALISTA CON LLAMAS DE FUEGO #shorts #parati #ai</a></h3>
 
 <div class="gcard-foot"><span>KREA AI · 2024-06-18</span><span>11 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-tool"
+ data-search="how to make viral &quot;in this town&quot; ai videos  ai 创意视频 youtube 热点检索 max automates">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/DMt3mlWdHWY" data-url="https://www.youtube.com/watch?v=DMt3mlWdHWY" data-title="How to Make Viral &quot;In This Town&quot; AI Videos">
+<img class="gcard-img" src="https://i.ytimg.com/vi/DMt3mlWdHWY/maxresdefault.jpg" alt="How to Make Viral &quot;In This Town&quot; AI Videos" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DMt3mlWdHWY/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=DMt3mlWdHWY" target="_blank" rel="noopener">How to Make Viral &quot;In This Town&quot; AI Videos</a></h3>
+
+<div class="gcard-foot"><span>Max Automates</span><span>46 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-tool"
+ data-search="how to make viral &quot;in this town&quot; roblox videos with claude ai (free)  ai 创意视频 youtube 热点检索 ai zenstudios">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/IsK-pVTYbsA" data-url="https://www.youtube.com/watch?v=IsK-pVTYbsA" data-title="How to Make Viral &quot;In This Town&quot; Roblox Videos with Claude AI (FREE)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/IsK-pVTYbsA/maxresdefault.jpg" alt="How to Make Viral &quot;In This Town&quot; Roblox Videos with Claude AI (FREE)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/IsK-pVTYbsA/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=IsK-pVTYbsA" target="_blank" rel="noopener">How to Make Viral &quot;In This Town&quot; Roblox Videos with Claude AI (FREE)</a></h3>
+
+<div class="gcard-foot"><span>AI ZenStudios</span><span>41 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-tool"
+ data-search="how to get the in this town ai voice on capcut for free  ai 创意视频 youtube 热点检索 rcrants">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/7VTIKfj2GzA" data-url="https://www.youtube.com/watch?v=7VTIKfj2GzA" data-title="HOW TO GET THE IN THIS TOWN AI VOICE ON CapCut FOR FREE">
+<img class="gcard-img" src="https://i.ytimg.com/vi/7VTIKfj2GzA/maxresdefault.jpg" alt="HOW TO GET THE IN THIS TOWN AI VOICE ON CapCut FOR FREE" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7VTIKfj2GzA/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=7VTIKfj2GzA" target="_blank" rel="noopener">HOW TO GET THE IN THIS TOWN AI VOICE ON CapCut FOR FREE</a></h3>
+
+<div class="gcard-foot"><span>RcRants</span><span>39 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-tool"
+ data-search="how to make &quot;in this town&quot; videos with claude ai (1 prompt + free kit)  ai 创意视频 youtube 热点检索 cubo &amp; friends ⭐">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/Q1FK1CzPEdo" data-url="https://www.youtube.com/watch?v=Q1FK1CzPEdo" data-title="How To Make &quot;In This Town&quot; Videos With Claude AI (1 Prompt + Free Kit)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/Q1FK1CzPEdo/maxresdefault.jpg" alt="How To Make &quot;In This Town&quot; Videos With Claude AI (1 Prompt + Free Kit)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Q1FK1CzPEdo/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=Q1FK1CzPEdo" target="_blank" rel="noopener">How To Make &quot;In This Town&quot; Videos With Claude AI (1 Prompt + Free Kit)</a></h3>
+
+<div class="gcard-foot"><span>Cubo &amp; Friends ⭐</span><span>38 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-tool"
+ data-search="how to make &quot;in this town&quot; videos on your phone (roblox ai tutorial)  ai 创意视频 youtube 热点检索 phonemade ai">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/U878iPv0wwg" data-url="https://www.youtube.com/watch?v=U878iPv0wwg" data-title="How to Make &quot;In This Town&quot; Videos on Your Phone (Roblox AI Tutorial)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/U878iPv0wwg/maxresdefault.jpg" alt="How to Make &quot;In This Town&quot; Videos on Your Phone (Roblox AI Tutorial)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/U878iPv0wwg/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=U878iPv0wwg" target="_blank" rel="noopener">How to Make &quot;In This Town&quot; Videos on Your Phone (Roblox AI Tutorial)</a></h3>
+
+<div class="gcard-foot"><span>PhoneMade AI</span><span>35 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-tool"
+ data-search="updated how to make viral “in this town” roblox videos with ai (full tutorial)  ai 创意视频 youtube 热点检索 zyloai">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/seU9Y5Wp5xs" data-url="https://www.youtube.com/watch?v=seU9Y5Wp5xs" data-title="Updated How To Make Viral “In This Town” Roblox Videos With AI (Full Tutorial)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/seU9Y5Wp5xs/maxresdefault.jpg" alt="Updated How To Make Viral “In This Town” Roblox Videos With AI (Full Tutorial)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/seU9Y5Wp5xs/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=seU9Y5Wp5xs" target="_blank" rel="noopener">Updated How To Make Viral “In This Town” Roblox Videos With AI (Full Tutorial)</a></h3>
+
+<div class="gcard-foot"><span>zyloAI</span><span>35 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-tool"
+ data-search="how to make in this town roblox stories with ai (full tutorial, no recording)  ai 创意视频 youtube 热点检索 makefacelessvideo">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/exF4QCNiNlo" data-url="https://www.youtube.com/watch?v=exF4QCNiNlo" data-title="How to Make In This Town Roblox Stories with AI (Full Tutorial, No Recording)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/exF4QCNiNlo/maxresdefault.jpg" alt="How to Make In This Town Roblox Stories with AI (Full Tutorial, No Recording)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/exF4QCNiNlo/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=exF4QCNiNlo" target="_blank" rel="noopener">How to Make In This Town Roblox Stories with AI (Full Tutorial, No Recording)</a></h3>
+
+<div class="gcard-foot"><span>MakeFacelessVideo</span><span>32 分</span></div>
+</div></article><article class="panel gcard" data-cat="ai-tool"
+ data-search="how to make &quot;in this town&quot; roblox story videos with ai (full fableclip tutorial)  ai 创意视频 youtube 热点检索 fableclip">
+<div class="gcard-media" data-play="https://www.youtube.com/embed/bR3TXy-oXEQ" data-url="https://www.youtube.com/watch?v=bR3TXy-oXEQ" data-title="How to Make &quot;In This Town&quot; Roblox Story Videos with AI (Full Fableclip Tutorial)">
+<img class="gcard-img" src="https://i.ytimg.com/vi/bR3TXy-oXEQ/maxresdefault.jpg" alt="How to Make &quot;In This Town&quot; Roblox Story Videos with AI (Full Fableclip Tutorial)" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/bR3TXy-oXEQ/hqdefault.jpg'">
+<span class="gcard-tag">▶ VIDEO</span><span class="gcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span>
+</div><div class="gcard-body">
+<div class="gcard-src">YouTube 热点检索 · AI 创意视频</div>
+<div><span class="tflag new">NEW</span></div>
+<h3><a href="https://www.youtube.com/watch?v=bR3TXy-oXEQ" target="_blank" rel="noopener">How to Make &quot;In This Town&quot; Roblox Story Videos with AI (Full Fableclip Tutorial)</a></h3>
+
+<div class="gcard-foot"><span>Fableclip</span><span>25 分</span></div>
 </div></article><article class="panel gcard" data-cat="ai-tool"
  data-search="try the luma mcp for claude and chatgpt  ai 模型与智能体 youtube luma">
 <div class="gcard-media" data-play="https://www.youtube.com/embed/nnZtTiQFWGo" data-url="https://www.youtube.com/watch?v=nnZtTiQFWGo" data-title="Try the Luma MCP for Claude and ChatGPT">
@@ -3476,6 +3528,41 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <div class="past-line">本期从 Bluesky、B站热门风向、Facebook（转引）、GitHub、GitHub Trending 等 14 个公开来源收录 277 条内容，归为 5 个方向；值得先看的是：AI 模型与智能体，判断依据写在各卡片下方。</div></div></div><div class="past-more"><span style="font-size:11.5px;color:var(--sub)">已存档 5 期 · 每天 08:00 自动新增一期</span></div>
 </div></section>
 
+<section id="notes"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Editorial notes</span>
+<h2>我的判断</h2><p>这里记录的是「我刷到、我怀疑」的主观观察，不进入热点榜、不参与指标计算、不占自动分类。每条都附上数据校验状态与推翻条件，用来区分个人信息流与全平台可核验数据。</p></div>
+<span style="font-size:11.5px;color:var(--sub);max-width:300px;text-align:right">
+手动维护 · 最近更新 2027-01-02<br>与自动监测榜完全隔离</span></div>
+<div class="note-grid"><article class="note-card">
+<div class="note-top"><span class="eyebrow">My note · 主观观察</span>
+<span class="note-verdict nv-wait">待验证</span></div>
+<h3 class="note-title">扎啤小镇 / In This Town</h3>
+<div class="note-row"><b>我的判断</b>我刷到很多扎啤小镇系列，怀疑它已经是全平台 AI 视频热点。</div>
+<div class="note-src">来源：个人推荐流（TikTok / 抖音 / 小红书），2026.12 起高频出现</div>
+<div class="note-row"><b>数据校验</b>外网确有同名模板 #inthistown / #inthisworld；但 2027.01.02 17:35 期实抓 307 条中，18 条命中模板词的全是「How to Make / Free Skill」制作教程，模板正片 0 条进入 25 条热点榜。属于「教程热」，尚不能称为本站口径下的「正片热」。</div>
+<div class="note-row"><b>推翻条件</b>若后续连续 ≥2 期出现 ≥5,000 播放、带 AI 证据、发布 ≤14 天的 #inthistown 正片入榜，则上调为「已证实」。</div>
+<div class="note-links"><a href="https://kapwing.com/resources/how-to-make-viral-in-this-town-ai-videos-with-claude-free-skill" target="_blank" rel="noopener">↗ Kapwing · How to Make Viral &quot;In This Town&quot; AI Videos</a><a href="https://www.huxiu.com/article/4911428.html" target="_blank" rel="noopener">↗ 虎嗅 · 刷屏全球的「扎啤小镇」</a></div>
+</article><article class="note-card">
+<div class="note-top"><span class="eyebrow">My note · 主观观察</span>
+<span class="note-verdict nv-yes">已证实</span></div>
+<h3 class="note-title">雨伞绅士 / No Ordinary Love</h3>
+<div class="note-row"><b>我的判断</b>雨伞绅士是被大量替换 CP 的 AI 二创模板，值得持续关注。</div>
+<div class="note-src">来源：站外公开报道与二创传播（X / B站）</div>
+<div class="note-row"><b>数据校验</b>模板真实存在：antrofrog《No Ordinary Love》雨中撑伞名场面在 X 有 5800 万+ 播放，B站灰太狼×红太狼二创约 1500 万。但本站 2027.01.02 期 307 条中 0 命中，主阵地 X / B站 在当前采集口径下不产出该模板原片，因此只保留为观察项，不设空板块。</div>
+<div class="note-row"><b>推翻条件</b>若证实上述传播数据来自非公开估算，或 B站二创与雨伞绅士模板无直接关系，则撤销该判断。</div>
+
+</article><article class="note-card">
+<div class="note-top"><span class="eyebrow">My note · 主观观察</span>
+<span class="note-verdict nv-no">未证实</span></div>
+<h3 class="note-title">替法老疼的人</h3>
+<div class="note-row"><b>我的判断</b>替法老疼的人属于当下 AI 创意模板热点。</div>
+<div class="note-src">来源：个人刷屏印象 + 早期热点词表</div>
+<div class="note-row"><b>数据校验</b>2027.01.02 17:35 期关键词命中 3 条，均为泛古埃及 AI 纪录片与壁画短片，无一符合「痛觉转移 + 惨叫被听成配乐」的设定；此前把它单列为「创意模板」分类属于关键词误收，已撤回。</div>
+<div class="note-row"><b>推翻条件</b>若出现明确命中「替法老疼 / Pharaoh&#x27;s Pain」设定、播放 ≥5,000 且带 AI 证据的视频进入热点榜，则重新纳入观察并收紧关键词。</div>
+
+</article></div>
+</div></section>
+
 <section id="method"><div class="wrap">
 <div class="sec-head appendix-head"><div><span class="eyebrow">Appendix · Data basis</span>
 <h2>口径依据</h2><p>指标定义、阈值与六平台可得性折叠备查，供核对榜单计算方式，不作为主要阅读路径。</p></div></div>
@@ -3496,7 +3583,7 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 <section id="about" style="padding-top:10px"><div class="wrap panel about-in">
 <div><span class="eyebrow">Sources &amp; method</span>
 <h2 style="margin:8px 0 0;font-size:20px">可核验的持续检索</h2>
-<p>每天 08:00（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式、阈值与六平台可得性见文末「口径依据」。</p>
+<p>每天 08:00（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式、阈值与六平台可得性见文末「口径依据」；主观观察单列「我的判断」，不参与热点指数与自动分类。</p>
 </div><div class="about-stats">
 <div><b>12</b><span>YouTube 频道</span></div>
 <div><b>14</b><span>公开来源</span></div>
@@ -3529,7 +3616,7 @@ var tabs=document.querySelectorAll('#tabs .tab'),
  searchBox=document.getElementById('search'),
  moreBtn=document.getElementById('moreBtn'),
  descs=document.querySelectorAll('.cat-desc');
-var cur='ai-template',shown=12,STEP=12;
+var cur='ai-parody',shown=12,STEP=12;
 function applyFilter(){
  var q=(searchBox.value||'').trim().toLowerCase(),n=0;
  cards.forEach(function(c){
@@ -3608,23 +3695,49 @@ document.addEventListener('click',function(ev){
  var el=ev.target.closest('[data-play]');
  if(el){ev.preventDefault();openPlayer(el.dataset.play,el.dataset.title,el.dataset.url);}
 });
-var sigRows=document.querySelectorAll('#sigBody .sig-row'),fHit=document.getElementById('fHit'),
+var sigBody=document.getElementById('sigBody'),sigRows=Array.prototype.slice.call(document.querySelectorAll('#sigBody .sig-row')),
+ baseOrder=sigRows.slice(),tvBtns=document.querySelectorAll('#fViews .tv'),
+ fViewNote=document.getElementById('fViewNote'),fHit=document.getElementById('fHit'),
  fRatio=document.getElementById('fRatio'),fVel=document.getElementById('fVel'),
  fGrowth=document.getElementById('fGrowth'),fPlatform=document.getElementById('fPlatform'),
- fBreakout=document.getElementById('fBreakout');
+ fBreakout=document.getElementById('fBreakout'),curView='all';
+function inView(r){
+ if(curView==='peak')return r.dataset.grade==='S'||parseFloat(r.dataset.velocity)>=1000;
+ if(curView==='sustain')return parseInt(r.dataset.appeara,10)>=2;
+ return true;
+}
+function reorderRows(){
+ var ordered=baseOrder;
+ if(curView==='sustain'){
+  ordered=sigRows.slice().sort(function(a,b){
+   return (parseInt(b.dataset.appeara,10)-parseInt(a.dataset.appeara,10))
+    ||(parseFloat(b.dataset.delta)-parseFloat(a.dataset.delta))
+    ||(parseFloat(b.dataset.hot)-parseFloat(a.dataset.hot));
+  });
+ }
+ ordered.forEach(function(r){sigBody.appendChild(r);});
+}
 function applySignalFilter(){
  if(!sigRows.length)return;
+ reorderRows();
  var minR=parseFloat(fRatio.value),minV=parseFloat(fVel.value),minG=parseFloat(fGrowth.value),
-  plat=fPlatform.value,bo=fBreakout.dataset.on==='1',hit=0;
+  plat=fPlatform.value,bo=fBreakout.dataset.on==='1',hit=0,total=0;
  sigRows.forEach(function(r){
-  var ok=parseFloat(r.dataset.ratio)>=minR&&parseFloat(r.dataset.velocity)>=minV
+  var okView=inView(r);
+  if(okView)total++;
+  var ok=okView&&parseFloat(r.dataset.ratio)>=minR&&parseFloat(r.dataset.velocity)>=minV
    &&parseFloat(r.dataset.growth)>=minG&&(plat==='all'||r.dataset.platform===plat)
    &&(!bo||r.dataset.breakout==='1');
   if(ok)hit++;
   r.style.display=ok?'':'none';
  });
- fHit.textContent='命中 '+hit+' / '+sigRows.length;
+ fHit.textContent='命中 '+hit+' / '+total;
+ if(fViewNote)fViewNote.textContent=fViewNote.dataset[curView]||'';
 }
+tvBtns.forEach(function(b){b.onclick=function(){
+ tvBtns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ curView=b.dataset.view;applySignalFilter();
+};});
 [fRatio,fVel,fGrowth,fPlatform].forEach(function(x){x.onchange=applySignalFilter;});
 [fBreakout].forEach(function(b){b.onclick=function(){
  var on=b.dataset.on==='1';b.dataset.on=on?'0':'1';

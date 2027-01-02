@@ -310,7 +310,7 @@ footer{color:var(--sub);padding:30px 0 34px;font-size:11.5px;border-top:1px soli
 html[data-theme="light"] .bo-row{color:#3B3844}
 
 /* Reading guide & category roadmap */
-.guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .guide-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;
  display:flex;flex-direction:column;gap:7px;transition:transform .18s,border-color .18s}
 .guide-card:hover{transform:translateY(-3px);border-color:var(--lime)}
@@ -393,6 +393,28 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 .appendix-rules{margin:0 14px 14px;padding-left:18px;font-size:11.5px;line-height:1.8;color:var(--sub)}
 .appendix-rules b{color:var(--lime)}
 @media(max-width:640px){.appendix-grid{gap:8px}}
+.time-views{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tv{border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:9px;
+ padding:8px 14px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;transition:border-color .18s,color .18s}
+.tv i{font-style:normal;font-family:ui-monospace,Menlo,monospace;opacity:.75;margin-left:5px}
+.tv.on{border-color:var(--lime);color:var(--lime);background:var(--panel-hi)}
+.view-note{font-size:11.5px;color:var(--sub);margin:0 0 12px;line-height:1.55}
+.note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.note-card{border:1px dashed var(--line);border-radius:12px;padding:18px;background:var(--panel);
+ display:flex;flex-direction:column;gap:10px}
+.note-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.note-title{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.note-verdict{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.nv-yes{background:var(--lime);color:#101208}
+.nv-wait{background:var(--yellow);color:#1A1400}
+.nv-no{border:1px solid var(--line);color:var(--sub)}
+.note-row{font-size:12px;line-height:1.65;color:var(--sub)}
+.note-row b{display:block;font-size:10.5px;letter-spacing:.06em;color:var(--lime);margin-bottom:2px}
+.note-src{font-size:11px;color:var(--sub);opacity:.8}
+.note-links{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:6px}
+.note-links a{font-size:11px;color:var(--sky);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.note-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.note-grid{grid-template-columns:1fr}}
 .filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;
  border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-bottom:14px}
 .filter-bar label{font-size:11.5px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:6px}
@@ -815,7 +837,8 @@ def _monitor_section(issue: dict) -> str:
         )
         rows.append(f"""<tr class="sig-row" data-ratio="{s['ratio']}" data-velocity="{s['velocity']}"
  data-growth="{s['growth']}" data-platform="{e(s['platform'])}" data-breakout="{int(s['breakout'])}"
- data-video="1">
+ data-hot="{s['hot_index']}" data-appeara="{s['appearances']}" data-delta="{s['delta_views']}"
+ data-grade="{e(s['grade'])}" data-rank="{s['rank']}" data-video="1">
 <td><span class="sig-grade {s['grade']}">{s['grade']}</span></td><td class="num">{s['rank']}</td>
 <td>{title}</td>
 <td>{e(s['platform'])}</td>
@@ -847,6 +870,17 @@ def _monitor_section(issue: dict) -> str:
         + (f'<div class="rel-grid">{rel_cards}</div>' if rel_cards else '')
     )
 
+    snap_n = len(issue.get("past_issues", [])) + 1
+    peak_n = sum(1 for s in signals if s["grade"] == "S" or s["velocity"] >= mx.FAST_VELOCITY)
+    sustain_n = sum(1 for s in signals if s["appearances"] >= 2)
+    view_note = (
+        f'<div class="view-note" id="fViewNote"'
+        f' data-all="全部入榜：按热点指数降序（{e(weight_line)}），本期共 {len(signals)} 条可播 AI 热点视频。"'
+        f' data-peak="本期峰值：当期快照的数据最高点，热点指数 S 级（前 15%）或增速 ≥{e(mx.fmt_num(mx.FAST_VELOCITY))}/h，共 {peak_n} 条。"'
+        f' data-sustain="持续热点：连续在榜 ≥2 期，按在榜期数与跨期 Δ 排序，共 {sustain_n} 条；已积累 {snap_n} 期快照，满 14 期后即两周窗口。">'
+        f'全部入榜：按热点指数降序（{e(weight_line)}），本期共 {len(signals)} 条可播 AI 热点视频。</div>'
+    )
+
     return f"""<section id="monitor"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Metric-driven monitoring</span>
 <h2>热点数据监测</h2>
@@ -859,7 +893,13 @@ def _monitor_section(issue: dict) -> str:
 排序唯一依据：热点指数<br>{e(weight_line)}</span></div>
 <div class="thresh-row" style="margin:0 0 18px"><div class="thresh"><b>入榜来源覆盖</b> · {source_line}</div>{compact_rules}</div>
 
-<div class="viral-sub"><h3>按数据筛选 · AI 热点视频榜</h3><span>全部为可播放视频，点 ▶ 或标题即播；调整阈值即时过滤，破圈 / 快增 / 跃升 均由指标判定</span></div>
+<div class="viral-sub"><h3>按数据筛选 · AI 热点视频榜</h3><span>全部为可播放视频，点 ▶ 或标题即播；时间视图只切换同一指标下的观察尺度，不重复计数</span></div>
+<div class="time-views" id="fViews">
+<button class="tv on" type="button" data-view="all">全部入榜 <i>{len(signals)}</i></button>
+<button class="tv" type="button" data-view="peak">本期峰值 <i>{peak_n}</i></button>
+<button class="tv" type="button" data-view="sustain">持续热点 <i>{sustain_n}</i></button>
+</div>
+{view_note}
 <div class="filter-bar">
 <label>倍数 ≥ <select id="fRatio"><option value="0">不限</option><option value="5">5×</option>
 <option value="10">10×</option><option value="20">20×</option><option value="50">50×</option></select></label>
@@ -892,7 +932,8 @@ def _guide_section(issue: dict, categories: list[dict]) -> str:
         ("05", "视频题材", "把可播放视频按题材聚成小专题，点封面直接看片", "#topics", "按题材看片"),
         ("06", "分类索引", "按视频内容分题材筛选可播视频，支持关键词搜索", "#index", f"{stats.get('video', 0)} 条可播视频"),
         ("07", "往期", "每天一期存档，回看判断与热点是怎么变化的", "#past", f"已存 {len(issue.get('past_issues', []))} 期"),
-        ("08", "口径依据", "指标定义、阈值与六平台可得性折叠备查，全部可核验", "#method", "0 密钥 · 0 费用"),
+        ("08", "我的判断", "主观观察与信息流校准：写清判断、数据核对与推翻条件", "#notes", "与自动榜隔离"),
+        ("09", "口径依据", "指标定义、阈值与六平台可得性折叠备查，全部可核验", "#method", "0 密钥 · 0 费用"),
     ]
     cards = "".join(
         f"""<a class="guide-card" href="{e(href)}"><span class="guide-num">{num}</span>
@@ -982,6 +1023,43 @@ def _past_section(issue: dict) -> str:
 <div class="sec-head"><div><span class="eyebrow">Archive</span><h2>往期</h2>
 <p>每天一期的判断留档，可回看趋势是怎么变化的。</p></div></div>
 <div class="past-list">{"".join(head)}</div>{extra_html}{btn}
+</div></section>"""
+
+
+NOTES_FILE = ROOT / "radar" / "notes.json"
+
+
+def _notes_section() -> str:
+    """Editorial personal-judgment column, strictly separate from measured data."""
+    if not NOTES_FILE.exists():
+        return ""
+    data = json.loads(NOTES_FILE.read_text(encoding="utf-8"))
+    notes = data.get("notes") or []
+    if not notes:
+        return ""
+    vclass = {"已证实": "nv-yes", "待验证": "nv-wait", "未证实": "nv-no"}
+    cards = []
+    for n in notes:
+        links = "".join(
+            f'<a href="{e(l["url"])}" target="_blank" rel="noopener">↗ {e(l["label"])}</a>'
+            for l in (n.get("links") or [])
+        )
+        cards.append(f"""<article class="note-card">
+<div class="note-top"><span class="eyebrow">My note · 主观观察</span>
+<span class="note-verdict {e(vclass.get(n['verdict'], 'nv-no'))}">{e(n['verdict'])}</span></div>
+<h3 class="note-title">{e(n['title'])}</h3>
+<div class="note-row"><b>我的判断</b>{e(n['claim'])}</div>
+<div class="note-src">来源：{e(n.get('source', '个人观察'))}</div>
+<div class="note-row"><b>数据校验</b>{e(n['check'])}</div>
+<div class="note-row"><b>推翻条件</b>{e(n['falsifier'])}</div>
+{f'<div class="note-links">{links}</div>' if links else ''}
+</article>""")
+    return f"""<section id="notes"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Editorial notes</span>
+<h2>我的判断</h2><p>{e(data.get('intro', ''))}</p></div>
+<span style="font-size:11.5px;color:var(--sub);max-width:300px;text-align:right">
+手动维护 · 最近更新 {e(data.get('updated', ''))}<br>与自动监测榜完全隔离</span></div>
+<div class="note-grid">{''.join(cards)}</div>
 </div></section>"""
 
 
@@ -1100,7 +1178,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 <a class="brand" href="#top"><span class="brand-mark">✳</span>{e(issue['site_name'])}<small>{e(issue['site_name_en'])}</small></a>
 <nav class="nav-links"><a href="#guide">阅读导览</a><a href="#monitor">数据监测</a>
 <a href="#headlines">本期头条</a><a href="timeline.html">热点时间线</a><a href="#viral">热点拆解</a>
-<a href="#topics">视频题材</a><a href="#index">分类索引</a><a href="#past">往期</a><a href="#method">口径依据</a><a href="#about">关于</a></nav>
+<a href="#topics">视频题材</a><a href="#index">分类索引</a><a href="#past">往期</a><a href="#notes">我的判断</a><a href="#method">口径依据</a><a href="#about">关于</a></nav>
 <div class="nav-cta"><button class="mini" id="themeBtn" type="button">暗夜 / 日光</button>
 <a class="btn btn-lime" style="padding:8px 16px" href="#monitor">看监测榜</a></div>
 </div></header>
@@ -1167,12 +1245,14 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 
 {_past_section(issue)}
 
+{_notes_section()}
+
 {_appendix_section(issue)}
 
 <section id="about" style="padding-top:10px"><div class="wrap panel about-in">
 <div><span class="eyebrow">Sources &amp; method</span>
 <h2 style="margin:8px 0 0;font-size:20px">可核验的持续检索</h2>
-<p>每天 08:00（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式、阈值与六平台可得性见文末「口径依据」。</p>
+<p>每天 08:00（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式、阈值与六平台可得性见文末「口径依据」；主观观察单列「我的判断」，不参与热点指数与自动分类。</p>
 </div><div class="about-stats">
 <div><b>{stats.get('channels',0)}</b><span>YouTube 频道</span></div>
 <div><b>{stats.get('sources',0)}</b><span>公开来源</span></div>
@@ -1284,23 +1364,49 @@ document.addEventListener('click',function(ev){{
  var el=ev.target.closest('[data-play]');
  if(el){{ev.preventDefault();openPlayer(el.dataset.play,el.dataset.title,el.dataset.url);}}
 }});
-var sigRows=document.querySelectorAll('#sigBody .sig-row'),fHit=document.getElementById('fHit'),
+var sigBody=document.getElementById('sigBody'),sigRows=Array.prototype.slice.call(document.querySelectorAll('#sigBody .sig-row')),
+ baseOrder=sigRows.slice(),tvBtns=document.querySelectorAll('#fViews .tv'),
+ fViewNote=document.getElementById('fViewNote'),fHit=document.getElementById('fHit'),
  fRatio=document.getElementById('fRatio'),fVel=document.getElementById('fVel'),
  fGrowth=document.getElementById('fGrowth'),fPlatform=document.getElementById('fPlatform'),
- fBreakout=document.getElementById('fBreakout');
+ fBreakout=document.getElementById('fBreakout'),curView='all';
+function inView(r){{
+ if(curView==='peak')return r.dataset.grade==='S'||parseFloat(r.dataset.velocity)>={metrics.FAST_VELOCITY};
+ if(curView==='sustain')return parseInt(r.dataset.appeara,10)>=2;
+ return true;
+}}
+function reorderRows(){{
+ var ordered=baseOrder;
+ if(curView==='sustain'){{
+  ordered=sigRows.slice().sort(function(a,b){{
+   return (parseInt(b.dataset.appeara,10)-parseInt(a.dataset.appeara,10))
+    ||(parseFloat(b.dataset.delta)-parseFloat(a.dataset.delta))
+    ||(parseFloat(b.dataset.hot)-parseFloat(a.dataset.hot));
+  }});
+ }}
+ ordered.forEach(function(r){{sigBody.appendChild(r);}});
+}}
 function applySignalFilter(){{
  if(!sigRows.length)return;
+ reorderRows();
  var minR=parseFloat(fRatio.value),minV=parseFloat(fVel.value),minG=parseFloat(fGrowth.value),
-  plat=fPlatform.value,bo=fBreakout.dataset.on==='1',hit=0;
+  plat=fPlatform.value,bo=fBreakout.dataset.on==='1',hit=0,total=0;
  sigRows.forEach(function(r){{
-  var ok=parseFloat(r.dataset.ratio)>=minR&&parseFloat(r.dataset.velocity)>=minV
+  var okView=inView(r);
+  if(okView)total++;
+  var ok=okView&&parseFloat(r.dataset.ratio)>=minR&&parseFloat(r.dataset.velocity)>=minV
    &&parseFloat(r.dataset.growth)>=minG&&(plat==='all'||r.dataset.platform===plat)
    &&(!bo||r.dataset.breakout==='1');
   if(ok)hit++;
   r.style.display=ok?'':'none';
  }});
- fHit.textContent='命中 '+hit+' / '+sigRows.length;
+ fHit.textContent='命中 '+hit+' / '+total;
+ if(fViewNote)fViewNote.textContent=fViewNote.dataset[curView]||'';
 }}
+tvBtns.forEach(function(b){{b.onclick=function(){{
+ tvBtns.forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');
+ curView=b.dataset.view;applySignalFilter();
+}};}});
 [fRatio,fVel,fGrowth,fPlatform].forEach(function(x){{x.onchange=applySignalFilter;}});
 [fBreakout].forEach(function(b){{b.onclick=function(){{
  var on=b.dataset.on==='1';b.dataset.on=on?'0':'1';

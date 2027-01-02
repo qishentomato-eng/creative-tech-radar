@@ -1,0 +1,39 @@
+{
+  "updated": "2027-01-02",
+  "intro": "这里记录的是「我刷到、我怀疑」的主观观察，不进入热点榜、不参与指标计算、不占自动分类。每条都附上数据校验状态与推翻条件，用来区分个人信息流与全平台可核验数据。",
+  "notes": [
+    {
+      "id": "inthistown",
+      "title": "扎啤小镇 / In This Town",
+      "verdict": "待验证",
+      "claim": "我刷到很多扎啤小镇系列，怀疑它已经是全平台 AI 视频热点。",
+      "source": "个人推荐流（TikTok / 抖音 / 小红书），2026.12 起高频出现",
+      "check": "外网确有同名模板 #inthistown / #inthisworld；但 2027.01.02 17:35 期实抓 307 条中，18 条命中模板词的全是「How to Make / Free Skill」制作教程，模板正片 0 条进入 25 条热点榜。属于「教程热」，尚不能称为本站口径下的「正片热」。",
+      "falsifier": "若后续连续 ≥2 期出现 ≥5,000 播放、带 AI 证据、发布 ≤14 天的 #inthistown 正片入榜，则上调为「已证实」。",
+      "links": [
+        {"label": "Kapwing · How to Make Viral \"In This Town\" AI Videos", "url": "https://kapwing.com/resources/how-to-make-viral-in-this-town-ai-videos-with-claude-free-skill"},
+        {"label": "虎嗅 · 刷屏全球的「扎啤小镇」", "url": "https://www.huxiu.com/article/4911428.html"}
+      ]
+    },
+    {
+      "id": "umbrella",
+      "title": "雨伞绅士 / No Ordinary Love",
+      "verdict": "已证实",
+      "claim": "雨伞绅士是被大量替换 CP 的 AI 二创模板，值得持续关注。",
+      "source": "站外公开报道与二创传播（X / B站）",
+      "check": "模板真实存在：antrofrog《No Ordinary Love》雨中撑伞名场面在 X 有 5800 万+ 播放，B站灰太狼×红太狼二创约 1500 万。但本站 2027.01.02 期 307 条中 0 命中，主阵地 X / B站 在当前采集口径下不产出该模板原片，因此只保留为观察项，不设空板块。",
+      "falsifier": "若证实上述传播数据来自非公开估算，或 B站二创与雨伞绅士模板无直接关系，则撤销该判断。",
+      "links": []
+    },
+    {
+      "id": "pharaoh",
+      "title": "替法老疼的人",
+      "verdict": "未证实",
+      "claim": "替法老疼的人属于当下 AI 创意模板热点。",
+      "source": "个人刷屏印象 + 早期热点词表",
+      "check": "2027.01.02 17:35 期关键词命中 3 条，均为泛古埃及 AI 纪录片与壁画短片，无一符合「痛觉转移 + 惨叫被听成配乐」的设定；此前把它单列为「创意模板」分类属于关键词误收，已撤回。",
+      "falsifier": "若出现明确命中「替法老疼 / Pharaoh's Pain」设定、播放 ≥5,000 且带 AI 证据的视频进入热点榜，则重新纳入观察并收紧关键词。",
+      "links": []
+    }
+  ]
+}

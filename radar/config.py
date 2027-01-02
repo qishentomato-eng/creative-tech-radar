@@ -99,6 +99,8 @@ SOCIAL_NOISE_WORDS = [
 
 # --- Hot creative-video / meme monitoring (free public endpoints) ---
 # YouTube search with a time filter returns real view counts and relative upload age.
+# These are ordinary search clusters: they feed the public crawl only, never a
+# subjective "hot trend" classification. Personal hunches live in radar/notes.json.
 YT_SEARCH_SP_WEEK = "EgQIAxAB"    # past week
 YT_SEARCH_SP_MONTH = "EgQIBBAB"   # past month
 YT_SEARCH_PER_QUERY = 20
@@ -155,31 +157,6 @@ HOT_MEME_CLUSTERS = [
         "keywords": ["no ordinary love", "antrofrog", "雨伞绅士", "非凡之爱",
                      "umbrella gentleman", "george and gina"],
         "angle": "雨中撑伞的浪漫名场面被替换成各种 CP，AI 渲染二创模板",
-    },
-]
-
-# Named creative templates shared by the video-content classifier and monitoring.
-# origin / home_platform are descriptive only; counts are always computed from real items.
-CREATIVE_TEMPLATES = [
-    {
-        "id": "inthistown", "name": "扎啤小镇 / In This Town", "short": "扎啤小镇",
-        "origin": "海外 #inthistown / #inthisworld 方块人规则怪谈短剧，2026.11 起全球刷屏",
-        "home_platform": "TikTok / YouTube Shorts",
-        "keywords": ["in this town", "inthistown", "inthisworld", "in this world",
-                     "扎啤小镇", "在这个小镇上", "huss huss", "larpniverse"],
-    },
-    {
-        "id": "pharaoh", "name": "法老替疼 / 古埃及寓言", "short": "替法老疼",
-        "origin": "古埃及壁画视觉 + 痛觉转移设定的 AI 寓言短剧",
-        "home_platform": "YouTube / B站",
-        "keywords": ["pharaoh", "法老", "替法老疼", "pharaoh's pain"],
-    },
-    {
-        "id": "umbrella", "name": "雨伞绅士 / 非凡之爱", "short": "雨伞绅士",
-        "origin": "antrofrog《No Ordinary Love》雨中撑伞名场面，被替换成各式 CP 二创",
-        "home_platform": "X / B站",
-        "keywords": ["no ordinary love", "antrofrog", "雨伞绅士", "非凡之爱",
-                     "umbrella gentleman", "george and gina"],
     },
 ]
 

@@ -296,7 +296,7 @@ footer{color:var(--sub);padding:30px 0 34px;font-size:11.5px;border-top:1px soli
 html[data-theme="light"] .bo-row{color:#3B3844}
 
 /* Reading guide & category roadmap */
-.guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .guide-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;
  display:flex;flex-direction:column;gap:7px;transition:transform .18s,border-color .18s}
 .guide-card:hover{transform:translateY(-3px);border-color:var(--lime)}
@@ -379,6 +379,28 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
 .appendix-rules{margin:0 14px 14px;padding-left:18px;font-size:11.5px;line-height:1.8;color:var(--sub)}
 .appendix-rules b{color:var(--lime)}
 @media(max-width:640px){.appendix-grid{gap:8px}}
+.time-views{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tv{border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:9px;
+ padding:8px 14px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;transition:border-color .18s,color .18s}
+.tv i{font-style:normal;font-family:ui-monospace,Menlo,monospace;opacity:.75;margin-left:5px}
+.tv.on{border-color:var(--lime);color:var(--lime);background:var(--panel-hi)}
+.view-note{font-size:11.5px;color:var(--sub);margin:0 0 12px;line-height:1.55}
+.note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.note-card{border:1px dashed var(--line);border-radius:12px;padding:18px;background:var(--panel);
+ display:flex;flex-direction:column;gap:10px}
+.note-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.note-title{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.note-verdict{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.nv-yes{background:var(--lime);color:#101208}
+.nv-wait{background:var(--yellow);color:#1A1400}
+.nv-no{border:1px solid var(--line);color:var(--sub)}
+.note-row{font-size:12px;line-height:1.65;color:var(--sub)}
+.note-row b{display:block;font-size:10.5px;letter-spacing:.06em;color:var(--lime);margin-bottom:2px}
+.note-src{font-size:11px;color:var(--sub);opacity:.8}
+.note-links{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:6px}
+.note-links a{font-size:11px;color:var(--sky);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.note-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.note-grid{grid-template-columns:1fr}}
 .filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;
  border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-bottom:14px}
 .filter-bar label{font-size:11.5px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:6px}
@@ -1056,40 +1078,40 @@ B站 · 1 天前 · 在榜 1 期</div></div></div>
 <thead><tr><th>视频</th><th>频道</th><th>峰值播放</th><th>最高倍数</th><th>在榜</th><th>首见 → 末见</th></tr></thead>
 <tbody><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/7S1cyfN-ck4" data-url="https://www.youtube.com/watch?v=7S1cyfN-ck4" data-title="When Potter Met Malfoy | Malfoid AI Fan Film" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=7S1cyfN-ck4" target="_blank" rel="noopener">When Potter Met Malfoy | Malfoid AI Fan Film</a></td>
 <td>Matiel_AI</td><td class="num">17.5万</td>
-<td class="num">21.7×</td><td class="num">4 期</td>
+<td class="num">21.7×</td><td class="num">5 期</td>
 <td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/8lpf18JCs2s" data-url="https://www.youtube.com/watch?v=8lpf18JCs2s" data-title="harry potter behind the scenes funny ai parody" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=8lpf18JCs2s" target="_blank" rel="noopener">harry potter behind the scenes funny ai parody</a></td>
 <td>Movies pranks </td><td class="num">3.2万</td>
-<td class="num">12.0×</td><td class="num">4 期</td>
+<td class="num">12.1×</td><td class="num">5 期</td>
 <td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/KuOjC502_e4" data-url="https://www.youtube.com/watch?v=KuOjC502_e4" data-title="harry potter deleted scenes funny ai parody" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=KuOjC502_e4" target="_blank" rel="noopener">harry potter deleted scenes funny ai parody</a></td>
 <td>Movies pranks </td><td class="num">2.1万</td>
-<td class="num">7.9×</td><td class="num">4 期</td>
+<td class="num">7.9×</td><td class="num">5 期</td>
 <td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/jnnYaCQCz7E" data-url="https://www.youtube.com/watch?v=jnnYaCQCz7E" data-title="Drarry | A Christmas HONK-HONK-HONKventure | Harry Potter AI Fan Film" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=jnnYaCQCz7E" target="_blank" rel="noopener">Drarry | A Christmas HONK-HONK-HONKventure | Harry Potter AI Fan</a></td>
-<td>Bezexa</td><td class="num">1.9万</td>
-<td class="num">7.7×</td><td class="num">4 期</td>
+<td>Bezexa</td><td class="num">2.0万</td>
+<td class="num">7.8×</td><td class="num">5 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/OB0quSWlWco" data-url="https://www.youtube.com/watch?v=OB0quSWlWco" data-title="If We Laugh at AI Memes, We Get SLAPPED! 💀" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=OB0quSWlWco" target="_blank" rel="noopener">If We Laugh at AI Memes, We Get SLAPPED! 💀</a></td>
+<td>YesSmartyPie Shorts</td><td class="num">30.6万</td>
+<td class="num">0.2×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/YlLtShfDWZI" data-url="https://www.youtube.com/watch?v=YlLtShfDWZI" data-title="UFC Sorting Ceremony | AI Parody" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=YlLtShfDWZI" target="_blank" rel="noopener">UFC Sorting Ceremony | AI Parody</a></td>
+<td>Cage Culture</td><td class="num">18.3万</td>
+<td class="num">0.8×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/i-26z4YK9ig" data-url="https://www.youtube.com/watch?v=i-26z4YK9ig" data-title="Sheldon Is Home Alone On Christmas! ( Ai Parody )" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=i-26z4YK9ig" target="_blank" rel="noopener">Sheldon Is Home Alone On Christmas! ( Ai Parody )</a></td>
+<td>Big Bang Fan Ai Parody Channel</td><td class="num">11.0万</td>
+<td class="num">31.9×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/ci07FdY_BCw" data-url="https://www.youtube.com/watch?v=ci07FdY_BCw" data-title="THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parody" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=ci07FdY_BCw" target="_blank" rel="noopener">THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parody</a></td>
+<td>Mr. Newberger&#x27;s AI Funnies</td><td class="num">7.2万</td>
+<td class="num">0.3×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/4FYLhaVpuYU" data-url="https://www.youtube.com/watch?v=4FYLhaVpuYU" data-title="The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=4FYLhaVpuYU" target="_blank" rel="noopener">The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI C</a></td>
+<td>AIArtDen</td><td class="num">264</td>
+<td class="num">6.3×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/PNP3xLJublk" data-url="https://www.youtube.com/watch?v=PNP3xLJublk" data-title="new Gilla ai meme 👀👀👀👀👀👀👀👀👀👀👀👀👀👀👀👀🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=PNP3xLJublk" target="_blank" rel="noopener">new Gilla ai meme 👀👀👀👀👀👀👀👀👀👀👀👀👀👀👀👀🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥</a></td>
+<td>foxxoyt </td><td class="num">70</td>
+<td class="num">0.2×</td><td class="num">4 期</td>
 <td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/ConAeii-SLk" data-url="https://www.youtube.com/watch?v=ConAeii-SLk" data-title="You Wake Up in Ancient Egypt With AI on Your Phone" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=ConAeii-SLk" target="_blank" rel="noopener">You Wake Up in Ancient Egypt With AI on Your Phone</a></td>
 <td>Sciencionary</td><td class="num">22</td>
 <td class="num">0.1×</td><td class="num">4 期</td>
 <td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/O5mOgPnXfWc" data-url="https://www.youtube.com/watch?v=O5mOgPnXfWc" data-title="Pharaoh&#x27;s Harvest | AI Short Film of Ancient Egypt" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=O5mOgPnXfWc" target="_blank" rel="noopener">Pharaoh&#x27;s Harvest | AI Short Film of Ancient Egypt</a></td>
 <td>Leonardo da Alien</td><td class="num">19</td>
 <td class="num">0.1×</td><td class="num">4 期</td>
-<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/OB0quSWlWco" data-url="https://www.youtube.com/watch?v=OB0quSWlWco" data-title="If We Laugh at AI Memes, We Get SLAPPED! 💀" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=OB0quSWlWco" target="_blank" rel="noopener">If We Laugh at AI Memes, We Get SLAPPED! 💀</a></td>
-<td>YesSmartyPie Shorts</td><td class="num">30.2万</td>
-<td class="num">0.2×</td><td class="num">3 期</td>
-<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/YlLtShfDWZI" data-url="https://www.youtube.com/watch?v=YlLtShfDWZI" data-title="UFC Sorting Ceremony | AI Parody" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=YlLtShfDWZI" target="_blank" rel="noopener">UFC Sorting Ceremony | AI Parody</a></td>
-<td>Cage Culture</td><td class="num">18.0万</td>
-<td class="num">0.8×</td><td class="num">3 期</td>
-<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/yoDztCchXO0" data-url="https://www.youtube.com/watch?v=yoDztCchXO0" data-title="Howard Wolowitz Finally Meets His Dad! ( Ai Parody )" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=yoDztCchXO0" target="_blank" rel="noopener">Howard Wolowitz Finally Meets His Dad! ( Ai Parody )</a></td>
-<td>Big Bang Fan Ai Parody Channel</td><td class="num">12.3万</td>
-<td class="num">35.5×</td><td class="num">3 期</td>
-<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/i-26z4YK9ig" data-url="https://www.youtube.com/watch?v=i-26z4YK9ig" data-title="Sheldon Is Home Alone On Christmas! ( Ai Parody )" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=i-26z4YK9ig" target="_blank" rel="noopener">Sheldon Is Home Alone On Christmas! ( Ai Parody )</a></td>
-<td>Big Bang Fan Ai Parody Channel</td><td class="num">10.8万</td>
-<td class="num">31.2×</td><td class="num">3 期</td>
-<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/ci07FdY_BCw" data-url="https://www.youtube.com/watch?v=ci07FdY_BCw" data-title="THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parody" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=ci07FdY_BCw" target="_blank" rel="noopener">THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parody</a></td>
-<td>Mr. Newberger&#x27;s AI Funnies</td><td class="num">7.0万</td>
-<td class="num">0.3×</td><td class="num">3 期</td>
-<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/pa6QUCoDg5o" data-url="https://www.youtube.com/watch?v=pa6QUCoDg5o" data-title="Leonard Time Travels To Audit His Mom. ( Ai Parody )" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=pa6QUCoDg5o" target="_blank" rel="noopener">Leonard Time Travels To Audit His Mom. ( Ai Parody )</a></td>
-<td>Big Bang Fan Ai Parody Channel</td><td class="num">3.1万</td>
-<td class="num">8.9×</td><td class="num">3 期</td>
 <td>2026-12-31 → 2027-01-02</td></tr></tbody></table></div>
 </div></section>
 

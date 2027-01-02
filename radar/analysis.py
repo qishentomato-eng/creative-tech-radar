@@ -232,8 +232,8 @@ VIDEO_KINDS = [
         "words": ["parody", "meme", "funny", "spoof", "roast", "prank", "crossover",
                   "matchup", "vs", "thanos", "avengers", "marvel", "harry potter",
                   "hogwarts", "pharaoh", "villain", "well well well", "anime",
-                  "luffy", "goku", "naruto", "doraemon", "灭霸", "法老", "恶搞",
-                  "二创", "反派", "配音", "台词"],
+                  "luffy", "goku", "naruto", "doraemon", "egypt", "整活",
+                  "灭霸", "法老", "恶搞", "二创", "反派", "配音", "台词"],
     },
     {
         "id": "ai-film", "label": "AI 短片与视觉",
@@ -246,9 +246,23 @@ VIDEO_KINDS = [
         "id": "ai-tool", "label": "模型实测与教程",
         "desc": "新模型效果对比、提示词与可复现工作流，看工具边界怎么推进",
         "words": ["sora", "veo", "kling", "runway", "luma", "seedance", "higgsfield",
-                  "pika", "demo", "test", "model", "tutorial", "workflow", "prompt",
+                  "pika", "demo", "test", "tutorial", "workflow", "prompt",
                   "comfyui", "diffusion", "editing", "how to", "实测", "教程",
                   "工作流", "提示词"],
+    },
+    {
+        "id": "ai-design", "label": "设计工具与实操",
+        "desc": "Illustrator / Photoshop 等创作软件与品牌、插画、作品集实操",
+        "words": ["illustrator", "photoshop", "indesign", "adobe", "creative cloud",
+                  "vector", "sketch", "mockup", "portfolio", "brand", "stock panel",
+                  "illustration", "设计", "矢量", "插画", "品牌", "作品集"],
+    },
+    {
+        "id": "ai-news", "label": "模型与行业动态",
+        "desc": "大模型发布、能力突破与平台动向，用视频讲的行业快讯",
+        "words": ["openai", "anthropic", "deepseek", "deepmind", "claude", "gpt",
+                  "nvidia", "synthesia", "gemini", "llama", "ai race", "math",
+                  "subscription", "trillion", "发布", "行业", "模型"],
     },
 ]
 _OTHER_CAT = {

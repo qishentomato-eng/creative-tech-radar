@@ -6,7 +6,7 @@ SITE_TAGLINE = "一份关于海外 AI、创意工具与视觉技术的持续观�
 SITE_BY = "Shen Qi · Digital Media Art"
 SITE_URL = "https://qishentomato-eng.github.io/creative-tech-radar/"
 
-TIME_LABEL = "每天 08:00 自动更新（北京时间）"
+TIME_LABEL = "每天 07:15 自动更新（北京时间）"
 
 # Cross-issue tracking: how many past daily issues to look back for de-duplication and streaks.
 HISTORY_LOOKBACK = 14      # 14 daily issues = 14 days (matches the hotspot window)

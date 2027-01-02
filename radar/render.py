@@ -1020,7 +1020,7 @@ def _past_section(issue: dict) -> str:
         f'查看全部 {len(rows)} 期存档 ↓</button></div>'
         if len(rows) > 7 else
         (f'<div class="past-more"><span style="font-size:11.5px;color:var(--sub)">'
-         f'已存档 {len(rows)} 期 · 每天 08:00 自动新增一期</span></div>')
+         f'已存档 {len(rows)} 期 · 每天 07:15 自动新增一期</span></div>')
     )
     return f"""<section id="past"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Archive</span><h2>往期</h2>
@@ -1174,7 +1174,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 </div></div></section>
 
 <div style="padding:20px 0 0"><div class="wrap panel status-in">
-<span class="sticker st-lime">持续检索 · 每天 08:00</span>
+<span class="sticker st-lime">持续检索 · 每天 07:15</span>
 <span><b>{stats.get('new',0)}</b>本期新出现</span>
 <span><b>{stats.get('continuous',0)}</b>连续在榜</span>
 <span><b>{stats.get('rising',0)}</b>热度上升</span>
@@ -1224,7 +1224,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 <section id="about" style="padding-top:10px"><div class="wrap panel about-in">
 <div><span class="eyebrow">Sources &amp; method</span>
 <h2 style="margin:8px 0 0;font-size:20px">可核验的持续检索</h2>
-<p>每天 08:00（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式、阈值与六平台可得性见文末「口径依据」；主观观察独立收录在「我的判断」页（notes.html），不参与热点指数与自动分类。</p>
+<p>每天 07:15（北京时间）轮询公开接口；跨期按 URL 去重并追踪连续在榜、播放增量与增长率。热点榜只收可播放的 AI 热点视频，必须同时满足：标题/摘要/频道名有 AI 证据、发布时间可核验且 ≤ 14 天、播放 ≥ 5,000、以及爆发四条之一（增速 ≥ 300/h、倍数 ≥ 5×、跨期增长 ≥ 5%、跨期增量 ≥ 5,000）；再按「体量 25 + 增速 30 + 倍数 25 + 增长 10 + 持续 10」的热点指数排序。没有可比播放数的 X / Instagram / TikTok / Facebook 转引与非视频条目只列关联信号，不入榜、不编造数字。指标公式、阈值与六平台可得性见文末「口径依据」；主观观察独立收录在「我的判断」页（notes.html），不参与热点指数与自动分类。</p>
 </div><div class="about-stats">
 <div><b>{stats.get('channels',0)}</b><span>YouTube 频道</span></div>
 <div><b>{stats.get('sources',0)}</b><span>公开来源</span></div>

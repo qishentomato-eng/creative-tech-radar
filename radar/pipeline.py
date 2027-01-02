@@ -226,6 +226,7 @@ def render_only() -> Path | None:
         print("No snapshot yet. Run `python -m radar run` first.")
         return None
     issue = json.loads(latest.read_text(encoding="utf-8"))
+    issue["time_label"] = config.TIME_LABEL  # display copy follows current config
     _, past_issues = _history()
     if not issue.get("signals") or "related_signals" not in issue:
         _attach_monitoring(issue, past_issues)

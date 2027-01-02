@@ -513,7 +513,7 @@ def render_timeline(data: dict) -> Path:
 <div class="tl-meta"><span class="sticker st-lime">{e(data['range_start'])} — {e(data['range_end'])}</span>
 <span class="sticker st-coral">一共 {st['events']} 件</span>
 <span class="sticker st-violet">{st['sources']} 个公开来源</span>
-<span class="sticker st-ghost">每日 08:00 更新 · 本期 {e(data['date_display'])}</span></div>
+<span class="sticker st-ghost">每日 07:15 更新 · 本期 {e(data['date_display'])}</span></div>
 <div class="tl-jump"><a href="#windows">当期监测状态</a><a href="#axis">横向时间轴</a>
 <a href="#months">逐月看 · 文字讲解</a><a href="#history">YouTube 历史热点</a></div>
 </div></section>

@@ -1,9 +1,9 @@
-name: Daily radar (08:00 CST)
+name: Daily radar (07:15 CST)
 
 on:
   schedule:
-    # UTC 00:00 = Beijing 08:00, one issue per day
-    - cron: '0 0 * * *'
+    # UTC 23:15 = Beijing 07:15 next day; off the top-of-hour queue
+    - cron: '15 23 * * *'
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI 热点创作时间线：按日期追踪海外 AI 创意视频的跨期在榜、播放增量与爆发趋势，数据来自公开抓取快照。">
+<link rel="canonical" href="https://qishentomato-eng.github.io/creative-tech-radar/timeline.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 热点创作时间线 · 信号笔记">
+<meta property="og:url" content="https://qishentomato-eng.github.io/creative-tech-radar/timeline.html">
+<title>AI 热点创作时间线 · 信号笔记</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://qishentomato-eng.github.io/creative-tech-radar/#website",
+      "url": "https://qishentomato-eng.github.io/creative-tech-radar/",
+      "name": "信号笔记 · 海外 AI 创意视频每日雷达",
+      "description": "每日公开检索 YouTube、B站、TikTok、Instagram、Facebook、X 等平台的 AI 创意视频，按播放、增速、倍数与跨期增长计算热点指数。",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@type": "Person",
+        "name": "Shen Qi · Digital Media Art"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://qishentomato-eng.github.io/creative-tech-radar/timeline.html#page",
+      "url": "https://qishentomato-eng.github.io/creative-tech-radar/timeline.html",
+      "name": "AI 热点创作时间线 · 信号笔记",
+      "description": "按日期追踪海外 AI 创意视频的跨期在榜、播放增量与爆发趋势。",
+      "dateModified": "2027-01-02",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://qishentomato-eng.github.io/creative-tech-radar/#website"
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+ --bg:#0D0D10; --panel:#17171C; --panel-hi:#1E1E25; --ink:#F5F2EB; --sub:#9C99A8;
+ --line:rgba(255,255,255,.12); --lime:#C9FF3E; --coral:#FF4E62; --violet:#9B6BFF;
+ --sky:#43C6FF; --yellow:#FFD166; --r:14px;
+}
+html[data-theme="light"]{
+ --bg:#FAF8F2; --panel:#FFFFFF; --panel-hi:#F1EFE8; --ink:#15141A; --sub:#666270;
+ --line:rgba(21,20,26,.12); --lime:#88C400; --coral:#E8354C; --violet:#7340E0;
+ --sky:#0B8EC9; --yellow:#B87900;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-size:14px;line-height:1.65;
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px;position:relative}
+section{padding:66px 0;position:relative}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{margin:6px 0 4px;font-size:clamp(25px,3.2vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.sec-head p{margin:0;color:var(--sub);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;
+ border-radius:9px;font-size:13px;font-weight:700;border:1px solid transparent;cursor:pointer;font-family:inherit;
+ transition:transform .18s,background .18s,border-color .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-lime{background:var(--lime);color:#101208;box-shadow:4px 4px 0 var(--violet)}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:4px 4px 0 var(--lime)}
+.btn-outline{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-outline:hover{border-color:var(--lime);color:var(--lime)}
+
+/* Stickers & doodles */
+.sticker{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:800;
+ letter-spacing:.04em;transform:rotate(-2deg);white-space:nowrap}
+.st-lime{background:var(--lime);color:#101208}
+.st-coral{background:var(--coral);color:#fff;transform:rotate(2deg)}
+.st-violet{background:var(--violet);color:#fff}
+.st-ghost{border:1px solid var(--line);color:var(--sub);transform:none}
+.doodle{position:absolute;pointer-events:none;z-index:0}
+
+/* Nav */
+header.nav{position:sticky;top:0;z-index:60;background:rgba(13,13,16,.94);
+ border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+html[data-theme="light"] header.nav{background:rgba(250,248,242,.94)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--lime);color:#101208;
+ display:grid;place-items:center;font-size:17px;font-weight:900;transform:rotate(-8deg);flex:none}
+.brand small{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--sub);margin-left:4px}
+.nav-links{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--sub);flex:none}
+.nav-links a{white-space:nowrap}
+.nav-links a:hover{color:var(--lime)}
+button.mini{background:transparent;border:1px solid var(--line);color:var(--sub);border-radius:7px;
+ padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+button.mini:hover{color:var(--ink);border-color:var(--lime)}
+
+/* Hero: collage, not blue tech gradient */
+.hero{overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.85}
+.hero .b1{width:260px;height:260px;background:var(--violet);right:-70px;top:-80px;opacity:.32}
+.hero .b2{width:160px;height:160px;background:var(--coral);left:-60px;bottom:-70px;opacity:.26}
+.hero-in{padding:74px 0 80px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.75fr);gap:46px;align-items:center}
+.hero h1{margin:14px 0 18px;font-size:clamp(36px,5vw,60px);font-weight:900;line-height:1.1;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;position:relative;display:inline-block;color:var(--lime)}
+.hero h1 em:after{content:"";position:absolute;left:-2%;right:-2%;bottom:-6px;height:9px;
+ background:var(--coral);border-radius:8px;transform:rotate(-1.2deg);opacity:.85;z-index:-1}
+.hero p{margin:0 0 26px;max-width:520px;color:var(--sub);font-size:14.5px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-feature{background:var(--panel);border:2px solid var(--lime);border-radius:16px;padding:12px;
+ box-shadow:10px 10px 0 var(--coral);transform:rotate(1.2deg)}
+.hf-visual{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#08080A;cursor:pointer}
+.hf-visual img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.hf-visual:hover img{transform:scale(1.04)}
+.hf-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+ width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+ background:var(--lime);color:#101208;box-shadow:0 0 0 8px rgba(201,255,62,.22);transition:transform .2s}
+.hf-visual:hover .hf-play{transform:translate(-50%,-50%) scale(1.08)}
+.hf-play svg{width:20px;height:20px;margin-left:3px;fill:currentColor}
+.hf-k{position:absolute;left:12px;top:10px;z-index:2;background:var(--coral);color:#fff;
+ padding:4px 9px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:.08em}
+.hf-cap{padding:12px 6px 4px}
+.hf-cap a{font-size:14px;font-weight:700;line-height:1.45;display:block}
+.hf-cap a:hover{color:var(--lime)}
+.hf-m{font-size:11px;color:var(--sub);margin-top:6px;display:flex;justify-content:space-between;gap:10px}
+.hero-strip{border-top:1px solid var(--line);background:var(--panel)}
+.hero-strip-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 0;
+ font-size:11px;color:var(--sub);font-family:ui-monospace,Menlo,monospace}
+
+/* Status row */
+.status-in{display:flex;gap:22px;flex-wrap:wrap;align-items:center;padding:16px 22px;font-size:12px;color:var(--sub)}
+.status-in b{color:var(--lime);font-family:ui-monospace,Menlo,monospace;font-size:16px;margin-right:4px}
+.status-k{font-weight:800;color:var(--ink);letter-spacing:.04em}
+.status-n{margin-left:auto;font-size:11px;opacity:.85}
+
+/* Headlines: S/A analysis cards */
+.headlines{display:flex;flex-direction:column;gap:22px}
+.hl{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);overflow:hidden}
+.hl-media{padding:18px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line)}
+.hl-main{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#08080A;cursor:pointer}
+.hl-main img,.hl-main svg{width:100%;height:100%}
+.hl-main img{object-fit:cover;transition:transform .4s}
+.hl-main:hover img{transform:scale(1.03)}
+.hl-main .hf-play{width:52px;height:52px}
+.hl-main .hf-play svg{width:18px;height:18px}
+.hl-cap{font-size:12px;font-weight:600;line-height:1.45}
+.hl-cap a:hover{color:var(--lime)}
+.hl-cap small{display:block;margin-top:3px;font-size:10.5px;font-weight:500;color:var(--sub);
+ font-family:ui-monospace,Menlo,monospace}
+.hl-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hl-thumb{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#08080A;cursor:pointer}
+.hl-thumb img{width:100%;height:100%;object-fit:cover}
+.hl-thumb:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:11px;
+ color:#fff;background:rgba(5,5,8,.36);text-shadow:0 1px 6px #000}
+.hl-body{padding:24px 28px;display:flex;flex-direction:column}
+.hl-top{display:flex;align-items:flex-start;gap:13px}
+.grade{width:36px;height:36px;border-radius:9px;flex:none;display:grid;place-items:center;
+ font-size:19px;font-weight:900;font-family:ui-monospace,Menlo,monospace;transform:rotate(-6deg)}
+.grade.S{background:var(--coral);color:#fff;box-shadow:3px 3px 0 var(--lime)}
+.grade.A{background:var(--lime);color:#101208;box-shadow:3px 3px 0 var(--violet)}
+.hl-title{flex:1;min-width:0}
+.hl-title h3{margin:0;font-size:18px;font-weight:800;line-height:1.4}
+.news-kicker{margin-bottom:5px;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+ color:var(--violet);font-family:ui-monospace,Menlo,monospace}
+.news-lead{margin:16px 0 0;font-size:13px;line-height:1.85;color:#E7E4DC}
+html[data-theme="light"] .news-lead{color:#2C2A34}
+.news-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.news-fact{border:1px solid var(--line);border-radius:8px;padding:9px 8px;background:rgba(255,255,255,.025)}
+.news-fact b{display:block;font-size:15px;font-weight:900;font-family:ui-monospace,Menlo,monospace;color:var(--lime)}
+.news-fact span{display:block;margin-top:3px;font-size:10px;color:var(--sub)}
+.hl-sub{margin-top:5px;font-size:12px;color:var(--lime);font-weight:700;line-height:1.5}
+.share{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:6px;
+ padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.share:hover{color:var(--ink);border-color:var(--lime)}
+.hl-rows{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+.hl-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:baseline;font-size:12.5px;line-height:1.7}
+.hl-row b{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--sub)}
+.hl-row.why b,.hl-row.how b,.hl-row.next b{color:var(--lime)}
+.hl-row span{color:#E7E4DC}
+html[data-theme="light"] .hl-row span{color:#2C2A34}
+.hl-chip{align-self:flex-start;margin-top:auto;padding-top:14px}
+.chip{border:1px solid var(--violet);background:transparent;color:var(--ink);
+ border-radius:7px;padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+.chip:hover{background:var(--violet);color:#fff}
+
+/* Video topics: two-column collage cards */
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.tcard{padding:22px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.tcard:nth-child(even){border-top:3px solid var(--violet)}
+.tcard:nth-child(odd){border-top:3px solid var(--lime)}
+.tcard-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tcard-head h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;flex:1}
+.tcard-head .share{margin-left:auto}
+.tcard-desc{margin:12px 0 10px;color:#E7E4DC;font-size:13px;line-height:1.75}
+html[data-theme="light"] .tcard-desc{color:#2C2A34}
+.tcard-stats{font-size:11.5px;color:var(--yellow);font-family:ui-monospace,Menlo,monospace;font-weight:600}
+.tcard-lead{font-size:11.5px;color:var(--sub);margin:8px 0 14px}
+.tcard-lead b{color:var(--ink)}
+.tshot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tshot{background:var(--panel-hi);border:1px solid var(--line);border-radius:9px;overflow:hidden;cursor:pointer}
+.tshot-media{position:relative;aspect-ratio:16/9;background:#08080A}
+.tshot-media img{width:100%;height:100%;object-fit:cover}
+.tshot-media:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;
+ color:#fff;background:rgba(5,5,8,.32);text-shadow:0 1px 6px #000}
+.tshot p{margin:0;padding:8px 10px 9px;font-size:11px;font-weight:700;line-height:1.4;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tshot small{display:block;margin-top:3px;font-size:10px;color:var(--sub);font-weight:500}
+
+/* Category index */
+.controls{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:8px;
+ padding:8px 15px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.tab:hover{color:var(--ink);border-color:var(--lime)}
+.tab.on{background:var(--lime);color:#101208;border-color:var(--lime);transform:rotate(-1deg)}
+.tab i{font-style:normal;opacity:.7;margin-left:5px;font-family:ui-monospace,Menlo,monospace;font-size:10.5px}
+.signals-fold{margin-top:28px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 16px}
+.signals-fold summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--sub)}
+.signals-fold summary:hover{color:var(--ink)}
+.signals-list{margin-top:12px;max-height:340px;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.sig-line{font-size:11.5px;line-height:1.45;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sig-line a{color:var(--ink);text-decoration:none}
+.sig-line a:hover{color:var(--lime)}
+.sig-line small{display:block;color:var(--sub);font-size:10.5px;margin-top:2px}
+input.search{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;
+ padding:8px 14px;font-size:12px;min-width:230px;font-family:inherit;outline:none}
+input.search::placeholder{color:var(--sub)}
+input.search:focus{border-color:var(--lime)}
+.qchips{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.q-label{font-size:11.5px;color:var(--sub);font-weight:700;margin-right:4px}
+.qchip{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:999px;
+ padding:4px 11px;font-size:11px;cursor:pointer;font-family:inherit}
+.qchip:hover{color:var(--ink)}
+.qchip.on{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:700}
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gcard{overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.gcard:hover{transform:translateY(-3px);border-color:var(--lime)}
+.gcard-media{position:relative;cursor:pointer}
+.gcard-img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#08080A}
+.gcard svg.gcard-img{display:block}
+.gcard-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+ width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+ background:var(--lime);color:#101208;opacity:0;transition:opacity .2s,transform .2s}
+.gcard-media:hover .gcard-play{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+.gcard-play svg{width:16px;height:16px;margin-left:2px;fill:currentColor}
+.gcard-tag{position:absolute;left:10px;top:10px;z-index:2;font-size:9.5px;font-weight:800;letter-spacing:.08em;
+ background:var(--coral);color:#fff;padding:3px 8px;border-radius:4px}
+.gcard-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+.gcard-src{font-size:10.5px;font-weight:800;color:var(--lime);margin-bottom:6px}
+.gcard h3{margin:0 0 8px;font-size:13.5px;font-weight:700;line-height:1.5}
+.gcard h3 a:hover{color:var(--lime)}
+.gcard p{margin:0 0 10px;color:var(--sub);font-size:11.5px;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gcard-foot{margin-top:auto;padding-top:9px;border-top:1px solid var(--line);
+ display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--sub)}
+.tflag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:4px;margin-right:4px}
+.tflag.new{background:var(--lime);color:#101208}
+.tflag.keep{background:var(--violet);color:#fff}
+.tflag.cite{background:var(--panel-hi);color:var(--sub)}
+.more-row{text-align:center;margin-top:24px}
+.empty{padding:36px;text-align:center;color:var(--sub);border:1px dashed var(--line);grid-column:1/-1}
+
+/* Past issues */
+.past-list{display:flex;flex-direction:column;gap:10px}
+.past-row{display:grid;grid-template-columns:138px minmax(0,1fr);gap:18px;align-items:baseline;
+ padding:15px 20px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.past-row:hover{border-color:var(--lime)}
+.past-date{color:var(--lime);font-weight:800;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.past-row small{display:block;font-size:10px;color:var(--sub);font-weight:600}
+.past-line{font-size:12.5px;color:#E7E4DC}
+html[data-theme="light"] .past-line{color:#2C2A34}
+.past-more{text-align:center;margin-top:18px}
+.past-extra{display:none;margin-top:10px}
+.past-extra.open{display:flex}
+
+/* About + Footer */
+.about-in{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center;padding:26px 30px}
+.about-in p{margin:8px 0 0;color:var(--sub);font-size:12.5px;max-width:740px}
+.about-stats{display:flex;gap:24px;flex-wrap:wrap}
+.about-stats b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:22px;color:var(--lime)}
+.about-stats span{font-size:11px;color:var(--sub)}
+footer{color:var(--sub);padding:30px 0 34px;font-size:11.5px;border-top:1px solid var(--line)}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap;padding-bottom:24px;font-size:11.5px;color:var(--sub)}
+.foot-links a:hover{color:var(--lime)}
+
+#modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(8,8,11,.86);
+ backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:24px}
+#modalFrame iframe{width:100%;height:100%;border:0;display:block;background:#000}
+#modalBar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:12px}
+#modalOut{color:#C9FF3E;font-weight:800;text-decoration:none;border:1px solid rgba(201,255,62,.45);padding:5px 13px;border-radius:999px}
+#modalOut:hover{background:#C9FF3E;color:#101208}
+#modalNote{color:#FF8A96;font-size:11.5px}
+.player-close{position:absolute;right:-12px;top:-14px;z-index:3;width:36px;height:36px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.3);background:var(--coral);color:#fff;cursor:pointer;font-size:20px;line-height:1}
+/* Hot meme & breakout analysis */
+.viral-sub{margin:28px 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.viral-sub h3{font-size:16px;margin:0;letter-spacing:.01em}
+.viral-sub span{font-size:11.5px;color:var(--sub)}
+.meme-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.meme-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;
+ display:flex;flex-direction:column;gap:8px;position:relative}
+.meme-card:nth-child(1){border-top:3px solid var(--lime)}
+.meme-card:nth-child(2){border-top:3px solid var(--coral)}
+.meme-card:nth-child(3){border-top:3px solid var(--violet)}
+.meme-card:nth-child(4){border-top:3px solid var(--lime)}
+.meme-visual{aspect-ratio:16/9;border-radius:8px;overflow:hidden;position:relative;background:#191820;cursor:pointer}
+.meme-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.meme-visual:hover img{transform:scale(1.04)}
+.meme-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;
+ border-radius:50%;background:var(--lime);color:#101208;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(201,255,62,.22)}
+.meme-nums{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-family:ui-monospace,Menlo,monospace;color:var(--lime)}
+.meme-angle{font-size:11.5px;color:var(--sub);line-height:1.55}
+.meme-top{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px}
+.meme-top a{font-size:11px;color:var(--ink);text-decoration:none;line-height:1.4;display:block}
+.meme-top a:hover{color:var(--lime)}
+.bo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bo-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;
+ display:grid;grid-template-columns:43% minmax(0,1fr);gap:14px;position:relative}
+.bo-card:first-child{border:2px solid var(--lime);box-shadow:6px 6px 0 var(--violet)}
+.bo-media{aspect-ratio:16/9;border-radius:8px;overflow:hidden;position:relative;background:#191820;cursor:pointer}
+.bo-media img{width:100%;height:100%;object-fit:cover;display:block}
+.bo-ratio{position:absolute;left:8px;top:8px;background:var(--coral);color:#fff;font-weight:900;
+ font-size:13px;padding:4px 8px;border-radius:6px;transform:rotate(-2deg);font-family:ui-monospace,Menlo,monospace}
+.bo-body h4{font-size:13px;line-height:1.4;margin:6px 0 8px}
+.bo-body h4 a{color:var(--ink);text-decoration:none}
+.bo-body h4 a:hover{color:var(--lime)}
+.bo-metrics{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--lime);font-family:ui-monospace,Menlo,monospace}
+.bo-row{margin-top:8px;font-size:11.5px;line-height:1.55;color:var(--sub)}
+.bo-row b{color:var(--lime);margin-right:6px;font-weight:800}
+.bo-row.care b{color:var(--coral)}
+html[data-theme="light"] .bo-row{color:#3B3844}
+
+/* Reading guide & category roadmap */
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.guide-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;
+ display:flex;flex-direction:column;gap:7px;transition:transform .18s,border-color .18s}
+.guide-card:hover{transform:translateY(-3px);border-color:var(--lime)}
+.guide-card:nth-child(2n){border-top:3px solid var(--coral)}
+.guide-card:nth-child(odd){border-top:3px solid var(--lime)}
+.guide-num{font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:900;color:var(--lime)}
+.guide-card h3{margin:0;font-size:14px;font-weight:800}
+.guide-card p{margin:0;font-size:11px;color:var(--sub);line-height:1.55}
+.guide-card .guide-foot{margin-top:auto;font-size:10.5px;font-weight:800;color:var(--violet)}
+.catmap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.catmap{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;
+ display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink)}
+.catmap:hover{border-color:var(--lime);transform:translateY(-2px)}
+.catmap-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.catmap-top b{font-size:14px;font-weight:800}
+.catmap-top span{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:900;color:var(--lime)}
+.catmap small{font-size:11px;color:var(--sub);line-height:1.55}
+.catmap-go{font-size:10.5px;font-weight:800;color:var(--coral);margin-top:2px}
+
+/* Timeline preview on index */
+.tlprev-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.tlprev-track{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scrollbar-color:var(--violet) transparent}
+.tlprev-step{flex:none;width:212px;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+ padding:13px;position:relative;display:flex;flex-direction:column;gap:7px}
+.tlprev-step.big{border-color:var(--coral)}
+.tlprev-step:before{content:"";position:absolute;left:0;right:0;top:-4px;height:3px;border-radius:3px;background:var(--lime)}
+.tlprev-step.big:before{background:var(--coral)}
+.tlprev-date{font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:800;color:var(--lime)}
+.tlprev-step.big .tlprev-date{color:var(--coral)}
+.tlprev-step h4{margin:0;font-size:12.5px;line-height:1.45;font-weight:800}
+.tlprev-step h4 a:hover{color:var(--lime)}
+.tlprev-step p{margin:0;font-size:11px;color:var(--sub);line-height:1.55}
+.tlprev-meta{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--lime);margin-top:auto}
+
+/* Hotspot narrative + evidence table */
+.viral-lead{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lime);
+ border-radius:11px;padding:16px 20px;margin-bottom:20px;font-size:13px;line-height:1.8}
+.viral-lead b{color:var(--lime)}
+.evidence-wrap{overflow-x:auto;margin-bottom:22px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.evidence{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}
+.evidence th,.evidence td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}
+.evidence th{font-size:10.5px;letter-spacing:.06em;color:var(--sub);font-weight:800;white-space:nowrap}
+.evidence tr:last-child td{border-bottom:0}
+.evidence .num{font-family:ui-monospace,Menlo,monospace;font-weight:800;color:var(--lime)}
+.evidence .coral{color:var(--coral)}
+.meme-narr{font-size:11.5px;line-height:1.65;color:#E7E4DC;margin:0}
+html[data-theme="light"] .meme-narr{color:#2C2A34}
+.meme-narr b{color:var(--lime)}
+.meme-why{font-size:10.5px;color:var(--sub);line-height:1.55;border-top:1px dashed var(--line);padding-top:7px;margin:0}
+.meme-how{font-size:11px;line-height:1.55;color:var(--sub);margin:0}
+.meme-how b{color:var(--violet)}
+/* Metric-driven monitoring: definitions, thresholds, filter, ranking */
+.def-table{width:100%;border-collapse:collapse;font-size:12px;min-width:800px}
+.def-table th,.def-table td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+.def-table th{font-size:10.5px;letter-spacing:.06em;color:var(--sub);font-weight:800}
+.def-table td:first-child{color:var(--lime);font-family:ui-monospace,Menlo,monospace;font-weight:800;white-space:nowrap}
+.def-table td:nth-child(3){font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--sky)}
+.def-table tr:last-child td{border-bottom:0}
+.def-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.thresh-row{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 20px}
+.thresh{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:9px 13px;font-size:11.5px}
+.thresh b{color:var(--lime);font-family:ui-monospace,Menlo,monospace}
+/* Appendix: collapsed data basis at the end */
+#method{padding-top:26px;border-top:1px solid var(--line)}
+.appendix-head h2{font-size:17px;font-weight:800;margin:4px 0 0;color:var(--sub)}
+.appendix-head p{font-size:12px;color:var(--sub);margin:5px 0 0}
+.appendix-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.appendix-box{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.015)}
+.appendix-box summary{cursor:pointer;padding:12px 15px;font-size:12.5px;font-weight:700;
+ color:var(--sub);list-style:none;display:flex;align-items:center;gap:10px}
+.appendix-box summary::-webkit-details-marker{display:none}
+.appendix-box summary:before{content:"▸";color:var(--lime);font-size:12px;transition:transform .2s}
+.appendix-box[open] summary:before{transform:rotate(90deg)}
+.appendix-box summary:hover{color:var(--ink)}
+.appendix-box summary small{font-weight:500;font-size:10.5px;opacity:.7}
+.appendix-box .def-wrap{margin:0 14px 14px;border-radius:8px}
+.appendix-box .def-table{min-width:640px;font-size:11.5px}
+.appendix-box .def-table td:first-child{white-space:normal;color:var(--ink);font-family:inherit}
+.appendix-box .def-table td:nth-child(3){font-family:inherit;font-size:11.5px;color:var(--sub)}
+.appendix-rules{margin:0 14px 14px;padding-left:18px;font-size:11.5px;line-height:1.8;color:var(--sub)}
+.appendix-rules b{color:var(--lime)}
+@media(max-width:640px){.appendix-grid{gap:8px}}
+.time-views{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tv{border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:9px;
+ padding:8px 14px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;transition:border-color .18s,color .18s}
+.tv i{font-style:normal;font-family:ui-monospace,Menlo,monospace;opacity:.75;margin-left:5px}
+.tv.on{border-color:var(--lime);color:var(--lime);background:var(--panel-hi)}
+.view-note{font-size:11.5px;color:var(--sub);margin:0 0 12px;line-height:1.55}
+.note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.note-card{border:1px dashed var(--line);border-radius:12px;padding:18px;background:var(--panel);
+ display:flex;flex-direction:column;gap:10px}
+.note-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.note-title{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.note-verdict{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.nv-yes{background:var(--lime);color:#101208}
+.nv-wait{background:var(--yellow);color:#1A1400}
+.nv-no{border:1px solid var(--line);color:var(--sub)}
+.note-row{font-size:12px;line-height:1.65;color:var(--sub)}
+.note-row b{display:block;font-size:10.5px;letter-spacing:.06em;color:var(--lime);margin-bottom:2px}
+.note-src{font-size:11px;color:var(--sub);opacity:.8}
+.note-links{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:6px}
+.note-links a{font-size:11px;color:var(--sky);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.note-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.note-grid{grid-template-columns:1fr}}
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;
+ border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-bottom:14px}
+.filter-bar label{font-size:11.5px;color:var(--sub);font-weight:700;display:flex;align-items:center;gap:6px}
+.filter-bar select,.filter-bar button{border:1px solid var(--line);background:var(--panel-hi);color:var(--ink);
+ border-radius:7px;padding:6px 10px;font-size:11.5px;font-family:inherit;cursor:pointer}
+.filter-bar select:focus{border-color:var(--lime);outline:none}
+.filter-hit{margin-left:auto;font-size:12px;font-weight:800;color:var(--lime);font-family:ui-monospace,Menlo,monospace}
+.sig-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.sig-table{width:100%;border-collapse:collapse;font-size:11.5px;min-width:1150px}
+.sig-table th,.sig-table td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.sig-table th{font-size:10px;letter-spacing:.04em;color:var(--sub);font-weight:800;cursor:default}
+.sig-table tr:last-child td{border-bottom:0}
+.sig-table td.num{font-family:ui-monospace,Menlo,monospace;color:var(--lime);font-weight:700}
+.sig-table td.delta{font-family:ui-monospace,Menlo,monospace;color:var(--sky);font-weight:700}
+.sig-table td.idx{font-family:ui-monospace,Menlo,monospace;font-weight:900;color:var(--coral)}
+.sig-table a{color:var(--ink);font-weight:700}
+.sig-table a:hover{color:var(--lime)}
+.sig-grade{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;
+ font-size:11px;font-weight:900;font-family:ui-monospace,Menlo,monospace}
+.sig-grade.S{background:var(--coral);color:#fff}.sig-grade.A{background:var(--lime);color:#101208}
+.sig-grade.B{background:var(--panel-hi);color:var(--sub)}
+.sig-flag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:4px;margin-right:3px}
+.sig-flag.bo{background:var(--coral);color:#fff}.sig-flag.fast{background:var(--violet);color:#fff}
+.sig-flag.surge{background:var(--sky);color:#101208}
+.sig-play{background:var(--lime);color:#101208;border:0;border-radius:5px;width:20px;height:20px;
+ font-size:9px;cursor:pointer;margin-right:7px;vertical-align:middle;padding:0}
+.sig-play:hover{background:var(--coral);color:#fff}
+.cluster-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cluster-pill{border:1px solid var(--violet);border-radius:9px;padding:9px 13px;background:var(--panel);font-size:11.5px}
+.cluster-pill b{color:var(--violet);font-family:ui-monospace,Menlo,monospace}
+.cluster-pill span{color:var(--sub);margin-left:8px}
+.sig-title{background:none;border:0;padding:0;margin:0;color:var(--ink);font:inherit;font-weight:700;
+ text-align:left;cursor:pointer}
+.sig-title:hover{color:var(--lime);text-decoration:underline}
+.sig-src{margin-left:7px;font-size:11px;color:var(--sub);text-decoration:none}
+.sig-src:hover{color:var(--coral)}
+.rel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.rel-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:11px 12px;font-size:11.5px;line-height:1.5}
+.rel-card a{color:var(--ink);font-weight:700;display:block;margin:6px 0 5px}
+.rel-card a:hover{color:var(--lime)}
+.rel-top{display:flex;gap:6px;align-items:center}
+.rel-plat{font-size:10px;font-weight:800;color:var(--violet)}
+.rel-kind{font-size:10px;color:var(--sub)}
+.rel-meta{color:var(--sub);font-family:ui-monospace,Menlo,monospace;font-size:10.5px}
+@media(max-width:960px){
+ .meme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bo-list{grid-template-columns:1fr}
+ .hero-in,.hl,.topic-grid{grid-template-columns:1fr}
+ .hl-media{border-right:0;border-bottom:1px solid var(--line)}
+ .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-links{display:none}.status-n{margin-left:0}
+ .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catmap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .meme-grid,.bo-card{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .guide-grid,.catmap-grid{grid-template-columns:1fr}
+ .card-grid{grid-template-columns:1fr}
+ .hl-thumbs,.tshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .news-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .signals-list{grid-template-columns:1fr}
+ input.search{width:100%}.wrap{padding:0 18px}section{padding:46px 0}
+ .hero-in{padding:54px 0}.hl-body{padding:20px}.hl-media{padding:14px}
+ .past-row{grid-template-columns:1fr;gap:4px}.tcard{padding:16px}
+}
+
+/* Timeline page additions - shares render.CSS design tokens */
+.tl-hero{padding:62px 0 56px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.tl-hero .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.3}
+.tl-hero .b1{width:300px;height:300px;background:var(--violet);right:-90px;top:-120px}
+.tl-hero .b2{width:190px;height:190px;background:var(--lime);right:18%;bottom:-120px;opacity:.16}
+.tl-hero h1{margin:12px 0 16px;font-size:clamp(34px,4.6vw,54px);font-weight:900;letter-spacing:-.04em;line-height:1.12}
+.tl-hero h1 em{font-style:normal;color:var(--lime)}
+.tl-hero p{max-width:760px;margin:0 0 22px;color:var(--sub);font-size:14px;line-height:1.8}
+.tl-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tl-jump{display:flex;gap:8px;flex-wrap:wrap}
+.tl-jump a{border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;background:var(--panel)}
+.tl-jump a:hover{border-color:var(--lime);color:var(--lime)}
+.lane-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.lane-head h2{margin:6px 0 6px;font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.03em}
+.lane-head p{margin:0;color:var(--sub);font-size:13px;max-width:720px}
+.lane-switch{display:flex;gap:7px;flex-wrap:wrap}
+.lane-btn{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:8px;
+ padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.lane-btn.on{background:var(--lime);color:#101208;border-color:var(--lime)}
+.lane-btn[data-lane="tool"].on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.win-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.win-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.win-card:nth-child(1){border-top:3px solid var(--coral)}
+.win-card:nth-child(2){border-top:3px solid var(--lime)}
+.win-card:nth-child(3){border-top:3px solid var(--violet)}
+.win-card:nth-child(4){border-top:3px solid var(--sky)}
+.win-top{display:flex;gap:10px;align-items:center}
+.win-count{background:var(--coral);color:#fff;border-radius:8px;padding:6px 10px;font-family:ui-monospace,Menlo,monospace;
+ font-weight:900;font-size:11px;line-height:1.2;text-align:center;transform:rotate(-2deg);flex:none}
+.win-count b{font-size:21px;display:block}
+.win-title{font-size:14px;font-weight:800;line-height:1.4}
+.win-title a:hover{color:var(--lime)}
+.win-num{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--lime);font-weight:700}
+.win-text{font-size:11.5px;color:var(--sub);line-height:1.6;margin:0}
+.win-basis{font-size:10px;color:var(--sub);border-top:1px dashed var(--line);padding-top:7px;margin-top:auto;opacity:.85}
+.axis-wrap{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px 18px 22px;overflow:hidden}
+.axis-hint{font-size:11px;color:var(--sub);margin:0 0 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.axis-today-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:5px}
+.axis-scroll{overflow-x:auto;position:relative;padding-bottom:12px;scrollbar-color:var(--violet) transparent}
+.axis-inner{display:flex;gap:0;min-width:max-content;position:relative;border-top:2px solid var(--line);padding-top:18px}
+.axis-today{position:absolute;top:0;bottom:0;width:2px;background:var(--lime);z-index:3;pointer-events:none}
+.axis-today span{position:absolute;top:-2px;left:-26px;background:var(--lime);color:#101208;
+ font-size:10px;font-weight:900;padding:2px 7px;border-radius:0 0 5px 5px;white-space:nowrap}
+.axis-month{width:196px;flex:none;padding:0 10px;border-left:1px dashed var(--line);position:relative}
+.axis-month h4{margin:0 0 12px;font-size:12px;font-weight:800;color:var(--lime)}
+.axis-ev{display:block;position:relative;border-radius:9px;background:var(--panel-hi);border:1px solid var(--line);
+ margin-bottom:9px;overflow:hidden;transition:transform .18s,border-color .18s}
+.axis-ev:hover{transform:translateX(3px);border-color:var(--lime)}
+.axis-ev.big{border-color:var(--coral)}
+.axis-ev img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#08080A}
+.axis-ev .ax-cap{padding:7px 9px;font-size:11px;font-weight:700;line-height:1.4}
+.axis-ev .ax-date{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--lime);margin-right:5px}
+.axis-ev.big .ax-date{color:var(--coral)}
+.axis-empty{font-size:11px;color:var(--sub);opacity:.65;padding:10px 0}
+.month-list{display:flex;flex-direction:column;gap:20px}
+.month-block{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.month-block summary{cursor:pointer;padding:16px 22px;font-size:16px;font-weight:800;list-style:none;
+ display:flex;align-items:center;gap:12px}
+.month-block summary::-webkit-details-marker{display:none}
+.month-block summary:before{content:"+";color:var(--lime);font-family:ui-monospace,Menlo,monospace;font-size:18px}
+.month-block[open] summary:before{content:"−"}
+.month-block summary small{font-size:11px;color:var(--sub);font-weight:600}
+.ev-list{padding:0 22px 20px;display:flex;flex-direction:column;gap:14px}
+.ev{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px dashed var(--line)}
+.ev-date{font-family:ui-monospace,Menlo,monospace;color:var(--lime);font-size:13px;font-weight:800}
+.ev-date small{display:block;color:var(--sub);font-size:10.5px;font-weight:600;margin-top:2px}
+.ev h4{margin:6px 0 8px;font-size:15px;line-height:1.45;font-weight:800}
+.ev h4 a:hover{color:var(--lime)}
+.ev-explain{font-size:12.5px;line-height:1.75;color:#E7E4DC;margin:0 0 8px}
+html[data-theme="light"] .ev-explain{color:#2C2A34}
+.ev-rel{font-size:12px;line-height:1.65;color:var(--sub);padding:8px 12px;border-left:2px solid var(--violet);background:var(--panel-hi);border-radius:0 7px 7px 0;margin:0 0 8px}
+.ev-rel b{color:var(--violet)}
+.ev-data{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.ev-data span{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;font-weight:700;
+ border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--lime)}
+.ev-src{font-size:11px;color:var(--sub)}
+.ev-src a{color:var(--violet);font-weight:700}
+.ev-src a:hover{text-decoration:underline}
+.hist-table{width:100%;border-collapse:collapse;font-size:12px}
+.hist-table th,.hist-table td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+.hist-table th{font-size:10.5px;letter-spacing:.08em;color:var(--sub);text-transform:uppercase}
+.hist-table td a:hover{color:var(--lime)}
+.hist-table .num{font-family:ui-monospace,Menlo,monospace;color:var(--lime);font-weight:700}
+.ev-play,.hist-play{background:var(--lime);color:#101208;border:0;border-radius:6px;font-size:10.5px;font-weight:900;
+ padding:4px 9px;cursor:pointer;margin-right:8px;vertical-align:middle}
+.ev-play:hover,.hist-play:hover{background:var(--coral);color:#fff}
+.hist-play{padding:3px 7px;font-size:10px;margin-right:0}
+@media(max-width:1000px){.win-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.win-grid{grid-template-columns:1fr}.ev{grid-template-columns:1fr;gap:4px}
+ .month-block summary{padding:14px}.ev-list{padding:0 14px 16px}.tl-hero{padding:42px 0}}
+</style></head><body>
+
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="index.html"><span class="brand-mark">✳</span>信号笔记<small>TIMELINE</small></a>
+<nav class="nav-links"><a href="index.html">最新一期</a><a href="index.html#monitor">数据监测</a>
+<a href="timeline.html" style="color:var(--lime)">热点时间线</a><a href="index.html#viral">热点拆解</a><a href="index.html#topics">视频题材</a>
+<a href="index.html#index">分类索引</a><a href="index.html#past">往期</a></nav>
+<div class="nav-cta"><button class="mini" id="themeBtn" type="button">暗夜 / 日光</button>
+<a class="btn btn-lime" style="padding:8px 16px" href="index.html">回到本期</a></div>
+</div></header>
+
+<section class="tl-hero"><span class="blob b1"></span><span class="blob b2"></span>
+<div class="wrap"><span class="eyebrow">AI CREATIVE TIMELINE · 数据驱动</span>
+<h1>AI 热点<em>创作时间线</em></h1>
+<p>以今天为中心，把实际抓取到的 AI 二创热梗、低粉破圈视频与模型工具动态按发布日期排成一条线。
+往回看一个梗怎么扩散，往今看当期数据监测状态；每条都附播放、订阅与发布时间，视频可直接点播。
+所有日期与数字来自公开接口；热点状态由指标阈值判定，不虚构官宣日程或未来发布日。</p>
+<div class="tl-meta"><span class="sticker st-lime">2026 年 07 月 — 2027 年 07 月</span>
+<span class="sticker st-coral">一共 37 件</span>
+<span class="sticker st-violet">7 个公开来源</span>
+<span class="sticker st-ghost">每日 07:15 更新 · 本期 2027.01.02 17:35</span></div>
+<div class="tl-jump"><a href="#windows">当期监测状态</a><a href="#axis">横向时间轴</a>
+<a href="#months">逐月看 · 文字讲解</a><a href="#history">YouTube 历史热点</a></div>
+</div></section>
+
+<section id="windows"><div class="wrap">
+<div class="lane-head"><div><span class="eyebrow">Metric-defined status</span>
+<h2>当期监测状态</h2>
+<p>按首页「热点数据监测」公开的热点指数与阈值筛出的前 4 条；状态（破圈 / 快增 / 跨期跃升）全部由播放、倍数、增速与跨期增量判定，不是日程预测或人工挑选。</p></div>
+<a class="btn btn-outline" href="index.html#monitor">查看指标定义与筛选 →</a></div>
+<div class="win-grid"><article class="win-card">
+<div class="win-top"><div class="win-count"><b>91.2</b>指数</div>
+<div class="win-title"><a href="https://www.bilibili.com/video/BV1fk2azdENe" target="_blank" rel="noopener">我有一个超能力，按住这本书，我的声音就会变成字</a>
+<div class="win-num"><span class="sticker st-coral">跨期跃升</span>
+B站 · 1 天前 · 在榜 1 期</div></div></div>
+<img src="http://i2.hdslb.com/bfs/archive/6040a5e9376bccaf51e92374020e518e3aa6f9e8.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='http://i1.hdslb.com/bfs/storyff/_00003qv3xeeac6zzn2cfzrgapi9nxqb_firsti.jpg'" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#08080A;cursor:pointer" data-play="https://player.bilibili.com/player.html?bvid=BV1fk2azdENe&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1fk2azdENe" data-title="我有一个超能力，按住这本书，我的声音就会变成字">
+<div class="win-num">155.0万 播放 · 190.9× · 5.2万/h</div>
+<p class="win-text">155.0万 播放 / 8,117 订阅，190.9× 破圈倍数，5.2万 播放/h；本期 Δ +51.7万（50.0%），已在榜 1 期。</p>
+<div class="win-basis">热点指数 91.2（池内第 1 位）· 分级 S；状态由指标阈值判定，非日程预测。</div>
+</article><article class="win-card">
+<div class="win-top"><div class="win-count"><b>90.8</b>指数</div>
+<div class="win-title"><a href="https://www.bilibili.com/video/BV1cZ2kz4ErQ" target="_blank" rel="noopener">我有一个超能力，可以身体互换90秒</a>
+<div class="win-num"><span class="sticker st-coral">跨期跃升</span>
+B站 · 3 天前 · 在榜 1 期</div></div></div>
+<img src="http://i0.hdslb.com/bfs/archive/511787ef6140a1ca84bdee1f17d6a3c1e9f470c4.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='http://i2.hdslb.com/bfs/storyff/_000002fe701qzvndn2r87h6mybpt4zb_firsti.jpg'" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#08080A;cursor:pointer" data-play="https://player.bilibili.com/player.html?bvid=BV1cZ2kz4ErQ&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1cZ2kz4ErQ" data-title="我有一个超能力，可以身体互换90秒">
+<div class="win-num">121.7万 播放 · 150.0× · 1.6万/h</div>
+<p class="win-text">121.7万 播放 / 8,117 订阅，150.0× 破圈倍数，1.6万 播放/h；本期 Δ +22.2万（22.2%），已在榜 1 期。</p>
+<div class="win-basis">热点指数 90.8（池内第 2 位）· 分级 S；状态由指标阈值判定，非日程预测。</div>
+</article><article class="win-card">
+<div class="win-top"><div class="win-count"><b>81.7</b>指数</div>
+<div class="win-title"><a href="https://www.bilibili.com/video/BV1Kr2Pz9EKu" target="_blank" rel="noopener">为什么今年很有年味呢，因为这些全都是我们00后的童年【AI全民制作人】</a>
+<div class="win-num"><span class="sticker st-lime">破圈候选</span>
+B站 · 4 天前 · 在榜 1 期</div></div></div>
+<img src="http://i0.hdslb.com/bfs/archive/01f95fc0e8a2300b8b8061c73538e8451cc4e7c5.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='http://i0.hdslb.com/bfs/storyff/_00000sb12yvdbnag121bs0ms2r88uzb_firsti.jpg'" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#08080A;cursor:pointer" data-play="https://player.bilibili.com/player.html?bvid=BV1Kr2Pz9EKu&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1Kr2Pz9EKu" data-title="为什么今年很有年味呢，因为这些全都是我们00后的童年【AI全民制作人】">
+<div class="win-num">255.5万 播放 · 93.6× · 2.5万/h</div>
+<p class="win-text">255.5万 播放 / 2.7万 订阅，93.6× 破圈倍数，2.5万 播放/h；本期 Δ +0（0.0%），已在榜 1 期。</p>
+<div class="win-basis">热点指数 81.7（池内第 3 位）· 分级 S；状态由指标阈值判定，非日程预测。</div>
+</article><article class="win-card">
+<div class="win-top"><div class="win-count"><b>81.2</b>指数</div>
+<div class="win-title"><a href="https://www.bilibili.com/video/BV1xn2xzmEG8" target="_blank" rel="noopener">《天师且慢》第二回 | 【天下第一丑】你丑到我了！滚开，你这个吃人的妖怪！用GP</a>
+<div class="win-num"><span class="sticker st-coral">跨期跃升</span>
+B站 · 1 天前 · 在榜 1 期</div></div></div>
+<img src="http://i2.hdslb.com/bfs/archive/84842c31f0f3f170deeecfd77be7aed9a29b77a1.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='http://i2.hdslb.com/bfs/storyff/_00000w4vf2ooyg5m62qj746xdwey2pb_firsti.jpg'" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#08080A;cursor:pointer" data-play="https://player.bilibili.com/player.html?bvid=BV1xn2xzmEG8&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1xn2xzmEG8" data-title="《天师且慢》第二回 | 【天下第一丑】你丑到我了！滚开，你这个吃人的妖怪！用GPT6.3配合可灵4.5preview，7小时独立完成22分钟【UP动画剧场】">
+<div class="win-num">94.3万 播放 · 10.9× · 3.5万/h</div>
+<p class="win-text">94.3万 播放 / 8.6万 订阅，10.9× 破圈倍数，3.5万 播放/h；本期 Δ +37.7万（66.5%），已在榜 1 期。</p>
+<div class="win-basis">热点指数 81.2（池内第 4 位）· 分级 A；状态由指标阈值判定，非日程预测。</div>
+</article></div>
+</div></section>
+
+<section id="axis"><div class="wrap">
+<div class="lane-head"><div><span class="eyebrow">Timeline axis</span>
+<h2>时间轴</h2>
+<p>过去半年到今天，按「创作热点线」与「模型与工具线」混排；卡片带图为可播放视频或带公开封面的条目。</p></div>
+<div class="lane-switch" id="laneSwitch">
+<button class="lane-btn on" data-lane="all" type="button">全部 37</button>
+<button class="lane-btn" data-lane="meme" type="button">创作热点线 16</button>
+<button class="lane-btn" data-lane="tool" type="button">模型与工具线 21</button>
+</div></div>
+<div class="axis-wrap"><p class="axis-hint">
+<span><span class="axis-today-dot"></span>柠檬绿竖线 = 今天（2027 年 1 月 2 日）· 带珊瑚红边框的是大热点 / 破圈候选 · 左右滑动看前后半年</span>
+<span>点任意卡片跳到逐月讲解</span></p>
+<div class="axis-scroll"><div class="axis-inner">
+<div class="axis-today" style="left:1188px"><span>今天</span></div>
+<div class="axis-month"><h4>7 月</h4><div class="axis-empty">本轮未抓到该月条目</div></div><div class="axis-month"><h4>8 月</h4><div class="axis-empty">本轮未抓到该月条目</div></div><div class="axis-month"><h4>9 月</h4><a class="axis-ev" href="#ev-tube-com-watch-v-JJtNmD5iVCw"
+ data-lane="tool">
+<img src="https://i.ytimg.com/vi/JJtNmD5iVCw/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">09.25</span>Midjourney&#x27;s New Edit Model</div>
+</a></div><div class="axis-month"><h4>10 月</h4><a class="axis-ev" href="#ev-tube-com-watch-v-kAyslsGSxnQ"
+ data-lane="tool">
+<img src="https://i.ytimg.com/vi/kAyslsGSxnQ/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">10.30</span>ElevenLabs x OpenRouter: Live-casting </div>
+</a><a class="axis-ev" href="#ev-tube-com-watch-v-LfM96HcSaGc"
+ data-lane="tool">
+<img src="https://i.ytimg.com/vi/LfM96HcSaGc/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">10.30</span>Introducing SFX v3 for developers</div>
+</a><a class="axis-ev" href="#ev-tube-com-watch-v-RsWbRcSVBCo"
+ data-lane="tool">
+<img src="https://i.ytimg.com/vi/RsWbRcSVBCo/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">10.29</span>Change an ad’s outfit and location in </div>
+</a><a class="axis-ev" href="#ev-tube-com-watch-v-xujMt35yYlE"
+ data-lane="tool">
+<img src="https://i.ytimg.com/vi/xujMt35yYlE/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">10.23</span>Try Kling 4.0 in Luma</div>
+</a></div><div class="axis-month"><h4>11 月</h4><a class="axis-ev" href="#ev-tube-com-watch-v-4t4tOgVd8Kk"
+ data-lane="tool">
+<img src="https://i.ytimg.com/vi/4t4tOgVd8Kk/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">11.20</span>How to Make Al Videos With Consistent </div>
+</a><a class="axis-ev" href="#ev-tube-com-watch-v-JUw5HzSgHgU"
+ data-lane="tool">
+<img src="https://i.ytimg.com/vi/JUw5HzSgHgU/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">11.18</span>What is Your Creative Update? | Adobe </div>
+</a><a class="axis-ev" href="#ev-tube-com-watch-v-DhzxCI8ZlOY"
+ data-lane="tool">
+<img src="https://i.ytimg.com/vi/DhzxCI8ZlOY/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">11.11</span>Luma - Create a campaign without leavi</div>
+</a><a class="axis-ev" href="#ev-tube-com-watch-v-HTGP4WTUPh8"
+ data-lane="tool">
+<img src="https://i.ytimg.com/vi/HTGP4WTUPh8/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">11.11</span>How to Make Realistic AI Films (Full G</div>
+</a></div><div class="axis-month"><h4>12 月</h4><a class="axis-ev big" href="#ev-ibili-com-video-BV1332tzaELy"
+ data-lane="meme">
+<img src="http://i2.hdslb.com/bfs/archive/0ad817afa59915c998095499c52a3c3afb30ed47.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">12.31</span>下课先别走，耽误大家一分钟～【可灵AI动画百万挑战赛】</div>
+</a><a class="axis-ev big" href="#ev-tube-com-watch-v-X8MMsDuexN4"
+ data-lane="meme">
+<img src="https://i.ytimg.com/vi/X8MMsDuexN4/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">12.31</span>dola ai Memes Roblox ✨ #roblox #roblox</div>
+</a><a class="axis-ev big" href="#ev-ibili-com-video-BV1cZ2kz4ErQ"
+ data-lane="meme">
+<img src="http://i0.hdslb.com/bfs/archive/511787ef6140a1ca84bdee1f17d6a3c1e9f470c4.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">12.30</span>我有一个超能力，可以身体互换90秒</div>
+</a><a class="axis-ev big" href="#ev-ibili-com-video-BV1Kr2Pz9EKu"
+ data-lane="meme">
+<img src="http://i0.hdslb.com/bfs/archive/01f95fc0e8a2300b8b8061c73538e8451cc4e7c5.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">12.29</span>为什么今年很有年味呢，因为这些全都是我们00后的童年【AI全民制作人】</div>
+</a><a class="axis-ev big" href="#ev-tube-com-watch-v-OB0quSWlWco"
+ data-lane="meme">
+<img src="https://i.ytimg.com/vi/OB0quSWlWco/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">12.29</span>If We Laugh at AI Memes, We Get SLAPPE</div>
+</a><a class="axis-ev big" href="#ev-tube-com-watch-v-8lpf18JCs2s"
+ data-lane="meme">
+<img src="https://i.ytimg.com/vi/8lpf18JCs2s/maxresdefault.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">12.29</span>harry potter behind the scenes funny a</div>
+</a></div><div class="axis-month"><h4>1 月</h4><a class="axis-ev big" href="#ev-github-com-unslothai-unsloth"
+ data-lane="tool">
+
+<div class="ax-cap"><span class="ax-date">01.02</span>unslothai/unsloth</div>
+</a><a class="axis-ev big" href="#ev-github-com-mattpocock-skills"
+ data-lane="tool">
+
+<div class="ax-cap"><span class="ax-date">01.02</span>mattpocock/skills</div>
+</a><a class="axis-ev big" href="#ev-ibili-com-video-BV1fk2azdENe"
+ data-lane="meme">
+<img src="http://i2.hdslb.com/bfs/archive/6040a5e9376bccaf51e92374020e518e3aa6f9e8.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">01.01</span>我有一个超能力，按住这本书，我的声音就会变成字</div>
+</a><a class="axis-ev big" href="#ev-ibili-com-video-BV1W42tzHEdy"
+ data-lane="meme">
+<img src="http://i1.hdslb.com/bfs/archive/bb16ba896308843cbd260dd6206e1cd0af2ed673.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">01.01</span>乘坐本趟航班免费，但下飞机要钱！</div>
+</a><a class="axis-ev big" href="#ev-ibili-com-video-BV1hE2azVEAQ"
+ data-lane="meme">
+<img src="http://i2.hdslb.com/bfs/archive/6b4d223d4f7a420923c4088b8ee3c4429a5f9778.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">01.01</span>【AGI王】梁武锋VS马斯克【可灵AI动画百万挑战赛】</div>
+</a><a class="axis-ev big" href="#ev-ibili-com-video-BV1xn2xzmEG8"
+ data-lane="meme">
+<img src="http://i2.hdslb.com/bfs/archive/84842c31f0f3f170deeecfd77be7aed9a29b77a1.jpg" alt="" loading="lazy">
+<div class="ax-cap"><span class="ax-date">01.01</span>《天师且慢》第二回 | 【天下第一丑】你丑到我了！滚开，你这个吃人的妖怪！用</div>
+</a></div></div></div></div>
+</div></section>
+
+<section id="months"><div class="wrap">
+<div class="lane-head"><div><span class="eyebrow">Month by month</span>
+<h2>逐月看 · 文字讲解与数据支撑</h2>
+<p>按月份展开每条节点的现象说明、播放 / 订阅 / 倍数实数，以及「跟做视频的关系」；同一热点跨月发酵时可以直接对照。</p></div></div>
+<div class="month-list" id="monthList"><details class="month-block" open><summary>2027 年 1 月<small>13 条已收录</small></summary><div class="ev-list"><article class="ev" id="ev-github-com-unslothai-unsloth" data-lane="tool">
+<div class="ev-date">1 月 2 日<small>周六</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>1 月 2 日</span><span>热度 76</span><span>★ 86,740</span><span>+200 today</span></div>
+<h4><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a></h4>
+<p class="ev-explain">GitHub Trending 在 01 月 02 日 收录这条「AI 模型与智能体」方向动态；当期热度分 76，公开指标为 ★ 86,740 / +200 today。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">GitHub Trending · Python ·
+<a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-github-com-mattpocock-skills" data-lane="tool">
+<div class="ev-date">1 月 2 日<small>周六</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>1 月 2 日</span><span>热度 76</span><span>★ 365,389</span><span>+1,051 today</span></div>
+<h4><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></h4>
+<p class="ev-explain">GitHub Trending 在 01 月 02 日 收录这条「AI 模型与智能体」方向动态；当期热度分 76，公开指标为 ★ 365,389 / +1,051 today。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">GitHub Trending · Shell ·
+<a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-huggingface-speech-to-speech" data-lane="tool">
+<div class="ev-date">1 月 2 日<small>周六</small>
+</div>
+<div><div class="ev-data"><span>1 月 2 日</span><span>热度 74</span><span>★ 14,935</span><span>+195 today</span></div>
+<h4><a href="https://github.com/huggingface/speech-to-speech" target="_blank" rel="noopener">huggingface/speech-to-speech</a></h4>
+<p class="ev-explain">GitHub Trending 在 01 月 02 日 收录这条「AI 模型与智能体」方向动态；当期热度分 74，公开指标为 ★ 14,935 / +195 today。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">GitHub Trending · Python ·
+<a href="https://github.com/huggingface/speech-to-speech" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-isPirillo-117890982563323589" data-lane="tool">
+<div class="ev-date">1 月 2 日<small>周六</small>
+</div>
+<div><div class="ev-data"><span>1 月 2 日</span><span>热度 71</span><span>♥ 4</span></div>
+<h4><a href="https://mastodon.social/@ChrisPirillo/117890982563323589" target="_blank" rel="noopener">RePixel runs 11 open-source AI upscaling and restoration models locally in a free Rust app, from 3 MB anime scalers to 8.1 GB generative detail, with zero cloud subscriptions. http</a></h4>
+<p class="ev-explain">Mastodon 在 01 月 02 日 收录这条「开发者工具与开源」方向动态；当期热度分 71，公开指标为 ♥ 4。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">Mastodon · #generativeAI ·
+<a href="https://mastodon.social/@ChrisPirillo/117890982563323589" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-ithub-com-KeygraphHQ-shannon" data-lane="tool">
+<div class="ev-date">1 月 2 日<small>周六</small>
+</div>
+<div><div class="ev-data"><span>1 月 2 日</span><span>热度 70</span><span>★ 56,607</span><span>+444 today</span></div>
+<h4><a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">KeygraphHQ/shannon</a></h4>
+<p class="ev-explain">GitHub Trending 在 01 月 02 日 收录这条「开发者工具与开源」方向动态；当期热度分 70，公开指标为 ★ 56,607 / +444 today。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">GitHub Trending · TypeScript ·
+<a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-ibili-com-video-BV1fk2azdENe" data-lane="meme">
+<div class="ev-date">1 月 1 日<small>周五</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>155.0万 播放</span><span>8,117 订阅</span><span>190.9×</span><span>AI 热梗 / 恶搞短片</span><span>1 天前</span><span>热度 47</span><span>♥ 103,717</span></div>
+<h4><button class="ev-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1fk2azdENe&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1fk2azdENe" data-title="我有一个超能力，按住这本书，我的声音就会变成字">▶ 播放</button><a href="https://www.bilibili.com/video/BV1fk2azdENe" target="_blank" rel="noopener">我有一个超能力，按住这本书，我的声音就会变成字</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 1 天前 录得 155.0万 播放、8,117 订阅 / 190.9 倍、1 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">B站热门风向 · 呆毛王喵喵 ·
+<a href="https://www.bilibili.com/video/BV1fk2azdENe" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-ibili-com-video-BV1W42tzHEdy" data-lane="meme">
+<div class="ev-date">1 月 1 日<small>周五</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>100.2万 播放</span><span>600.4万 订阅</span><span>AI 热梗 / 恶搞短片</span><span>1 天前</span><span>热度 43</span><span>♥ 64,928</span></div>
+<h4><button class="ev-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1W42tzHEdy&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1W42tzHEdy" data-title="乘坐本趟航班免费，但下飞机要钱！">▶ 播放</button><a href="https://www.bilibili.com/video/BV1W42tzHEdy" target="_blank" rel="noopener">乘坐本趟航班免费，但下飞机要钱！</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 1 天前 录得 100.2万 播放、600.4万 订阅 / 0.2 倍、1 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">B站热门风向 · 与山0v0 ·
+<a href="https://www.bilibili.com/video/BV1W42tzHEdy" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-ibili-com-video-BV1hE2azVEAQ" data-lane="meme">
+<div class="ev-date">1 月 1 日<small>周五</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>97.3万 播放</span><span>10.1万 订阅</span><span>9.6×</span><span>AI 热梗 / 恶搞短片</span><span>23 小时前</span><span>热度 38</span><span>♥ 47,859</span></div>
+<h4><button class="ev-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1hE2azVEAQ&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1hE2azVEAQ" data-title="【AGI王】梁武锋VS马斯克【可灵AI动画百万挑战赛】">▶ 播放</button><a href="https://www.bilibili.com/video/BV1hE2azVEAQ" target="_blank" rel="noopener">【AGI王】梁武锋VS马斯克【可灵AI动画百万挑战赛】</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 23 小时前 录得 97.3万 播放、10.1万 订阅 / 9.6 倍、23 小时前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">B站热门风向 · 兰斯的画室LanceStudio ·
+<a href="https://www.bilibili.com/video/BV1hE2azVEAQ" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-ibili-com-video-BV1xn2xzmEG8" data-lane="meme">
+<div class="ev-date">1 月 1 日<small>周五</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>94.3万 播放</span><span>8.6万 订阅</span><span>10.9×</span><span>AI 热梗 / 恶搞短片</span><span>1 天前</span><span>热度 22</span><span>♥ 41,604</span></div>
+<h4><button class="ev-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1xn2xzmEG8&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1xn2xzmEG8" data-title="《天师且慢》第二回 | 【天下第一丑】你丑到我了！滚开，你这个吃人的妖怪！用GPT6.3配合可灵4.5preview，7小时独立完成22分钟【UP动画剧场】">▶ 播放</button><a href="https://www.bilibili.com/video/BV1xn2xzmEG8" target="_blank" rel="noopener">《天师且慢》第二回 | 【天下第一丑】你丑到我了！滚开，你这个吃人的妖怪！用GPT6.3配合可灵4.5preview，7小时独立完成22分钟【UP动画剧场】</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 1 天前 录得 94.3万 播放、8.6万 订阅 / 10.9 倍、1 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">B站热门风向 · 爱神北海 ·
+<a href="https://www.bilibili.com/video/BV1xn2xzmEG8" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-ibili-com-video-BV1on2bz5Es2" data-lane="meme">
+<div class="ev-date">1 月 1 日<small>周五</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>94.2万 播放</span><span>17.9万 订阅</span><span>5.3×</span><span>AI 热梗 / 恶搞短片</span><span>1 天前</span><span>热度 58</span><span>♥ 82,175</span></div>
+<h4><button class="ev-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1on2bz5Es2&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1on2bz5Es2" data-title="🐔替宗主&quot;你干嘛&quot;的坤🐔【鬼畜星探】">▶ 播放</button><a href="https://www.bilibili.com/video/BV1on2bz5Es2" target="_blank" rel="noopener">🐔替宗主&quot;你干嘛&quot;的坤🐔【鬼畜星探】</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 1 天前 录得 94.2万 播放、17.9万 订阅 / 5.3 倍、1 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">B站热门风向 · 浪迹天涯的小光 ·
+<a href="https://www.bilibili.com/video/BV1on2bz5Es2" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-ibili-com-video-BV1hC2vzXEWT" data-lane="meme">
+<div class="ev-date">1 月 1 日<small>周五</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>77.4万 播放</span><span>38.1万 订阅</span><span>2.0×</span><span>AI 热梗 / 恶搞短片</span><span>21 小时前</span><span>热度 38</span><span>♥ 49,329</span></div>
+<h4><button class="ev-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1hC2vzXEWT&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1hC2vzXEWT" data-title="《千万别报恩》「开番了!可灵原创动画大赛」">▶ 播放</button><a href="https://www.bilibili.com/video/BV1hC2vzXEWT" target="_blank" rel="noopener">《千万别报恩》「开番了!可灵原创动画大赛」</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 21 小时前 录得 77.4万 播放、38.1万 订阅 / 2.0 倍、21 小时前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">B站热门风向 · Flicker2045 ·
+<a href="https://www.bilibili.com/video/BV1hC2vzXEWT" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-WROOK7vLrYw" data-lane="meme">
+<div class="ev-date">1 月 1 日<small>周五</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>4.0万 播放</span><span>4,550 订阅</span><span>8.8×</span><span>AI 热梗 / 恶搞短片</span><span>1 天前</span><span>热度 46</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/WROOK7vLrYw" data-url="https://www.youtube.com/watch?v=WROOK7vLrYw" data-title="The Three Stooges in The Emir of Schmoe | A Wizard of Oz AI Parody">▶ 播放</button><a href="https://www.youtube.com/watch?v=WROOK7vLrYw" target="_blank" rel="noopener">The Three Stooges in The Emir of Schmoe | A Wizard of Oz AI Parody</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 1 天前 录得 4.0万 播放、4,550 订阅 / 8.8 倍、1 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">YouTube 热点检索 · Johnny Chaplin ·
+<a href="https://www.youtube.com/watch?v=WROOK7vLrYw" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-bT95KHNKgVc" data-lane="meme">
+<div class="ev-date">1 月 1 日<small>周五</small>
+</div>
+<div><div class="ev-data"><span>2.5万 播放</span><span>8,080 订阅</span><span>3.1×</span><span>哈利波特 / 角色二创</span><span>1 天前</span><span>热度 44</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/bT95KHNKgVc" data-url="https://www.youtube.com/watch?v=bT95KHNKgVc" data-title="Potter Can&#x27;t Stop Thinking About Malfoy | Malfoid AI Fan Film S2 E5">▶ 播放</button><a href="https://www.youtube.com/watch?v=bT95KHNKgVc" target="_blank" rel="noopener">Potter Can&#x27;t Stop Thinking About Malfoy | Malfoid AI Fan Film S2 E5</a></h4>
+<p class="ev-explain">角色关系改写与平行剧情，AI 生成演员化镜头。这条在 1 天前 录得 2.5万 播放、8,080 订阅 / 3.1 倍、1 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 从角色关系切入（师徒 / 对手 / 双主角），比复述主线更容易引发站队讨论</p>
+<div class="ev-src">YouTube 热点检索 · Matiel_AI ·
+<a href="https://www.youtube.com/watch?v=bT95KHNKgVc" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article></div></details><details class="month-block"><summary>2026 年 12 月<small>13 条已收录</small></summary><div class="ev-list"><article class="ev" id="ev-ibili-com-video-BV1332tzaELy" data-lane="meme">
+<div class="ev-date">12 月 31 日<small>周四</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>93.7万 播放</span><span>23.2万 订阅</span><span>4.0×</span><span>AI 热梗 / 恶搞短片</span><span>1 天前</span><span>热度 52</span><span>♥ 75,752</span></div>
+<h4><button class="ev-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1332tzaELy&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1332tzaELy" data-title="下课先别走，耽误大家一分钟～【可灵AI动画百万挑战赛】">▶ 播放</button><a href="https://www.bilibili.com/video/BV1332tzaELy" target="_blank" rel="noopener">下课先别走，耽误大家一分钟～【可灵AI动画百万挑战赛】</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 1 天前 录得 93.7万 播放、23.2万 订阅 / 4.0 倍、1 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">B站热门风向 · 麻子蹲 ·
+<a href="https://www.bilibili.com/video/BV1332tzaELy" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-X8MMsDuexN4" data-lane="meme">
+<div class="ev-date">12 月 31 日<small>周四</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>5.0万 播放</span><span>175 订阅</span><span>284.3×</span><span>AI 热梗 / 恶搞短片</span><span>2 天前</span><span>热度 54</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/X8MMsDuexN4" data-url="https://www.youtube.com/watch?v=X8MMsDuexN4" data-title="dola ai Memes Roblox ✨ #roblox #robloxedit">▶ 播放</button><a href="https://www.youtube.com/watch?v=X8MMsDuexN4" target="_blank" rel="noopener">dola ai Memes Roblox ✨ #roblox #robloxedit</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 2 天前 录得 5.0万 播放、175 订阅 / 284.3 倍、2 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">YouTube 热点检索 · ~Danish~ ·
+<a href="https://www.youtube.com/watch?v=X8MMsDuexN4" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-bkvr3OZtdRY" data-lane="tool">
+<div class="ev-date">12 月 31 日<small>周四</small>
+</div>
+<div><div class="ev-data"><span>12 月 31 日</span><span>热度 75</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/bkvr3OZtdRY" data-url="https://www.youtube.com/watch?v=bkvr3OZtdRY" data-title="ChatGPT vs Claude: 3D Giant Squid Animation">▶ 播放</button><a href="https://www.youtube.com/watch?v=bkvr3OZtdRY" target="_blank" rel="noopener">ChatGPT vs Claude: 3D Giant Squid Animation</a></h4>
+<p class="ev-explain">YouTube 在 12 月 31 日 收录这条「AI 创意视频」方向动态；当期热度分 75。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · Higgsfield AI ·
+<a href="https://www.youtube.com/watch?v=bkvr3OZtdRY" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-ibili-com-video-BV1cZ2kz4ErQ" data-lane="meme">
+<div class="ev-date">12 月 30 日<small>周三</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>121.7万 播放</span><span>8,117 订阅</span><span>150.0×</span><span>AI 热梗 / 恶搞短片</span><span>3 天前</span><span>热度 62</span><span>♥ 134,791</span></div>
+<h4><button class="ev-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1cZ2kz4ErQ&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1cZ2kz4ErQ" data-title="我有一个超能力，可以身体互换90秒">▶ 播放</button><a href="https://www.bilibili.com/video/BV1cZ2kz4ErQ" target="_blank" rel="noopener">我有一个超能力，可以身体互换90秒</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 3 天前 录得 121.7万 播放、8,117 订阅 / 150.0 倍、3 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">B站热门风向 · 呆毛王喵喵 ·
+<a href="https://www.bilibili.com/video/BV1cZ2kz4ErQ" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-ibili-com-video-BV1Kr2Pz9EKu" data-lane="meme">
+<div class="ev-date">12 月 29 日<small>周二</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>255.5万 播放</span><span>2.7万 订阅</span><span>93.6×</span><span>AI 热梗 / 恶搞短片</span><span>4 天前</span><span>热度 28</span><span>♥ 121,260</span></div>
+<h4><button class="ev-play" type="button" data-play="https://player.bilibili.com/player.html?bvid=BV1Kr2Pz9EKu&amp;page=1&amp;autoplay=0" data-url="https://www.bilibili.com/video/BV1Kr2Pz9EKu" data-title="为什么今年很有年味呢，因为这些全都是我们00后的童年【AI全民制作人】">▶ 播放</button><a href="https://www.bilibili.com/video/BV1Kr2Pz9EKu" target="_blank" rel="noopener">为什么今年很有年味呢，因为这些全都是我们00后的童年【AI全民制作人】</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 4 天前 录得 255.5万 播放、2.7万 订阅 / 93.6 倍、4 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">B站热门风向 · QQ软糖丫 ·
+<a href="https://www.bilibili.com/video/BV1Kr2Pz9EKu" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-OB0quSWlWco" data-lane="meme">
+<div class="ev-date">12 月 29 日<small>周二</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>30.6万 播放</span><span>151.0万 订阅</span><span>AI 热梗 / 恶搞短片</span><span>4 天前</span><span>热度 48</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/OB0quSWlWco" data-url="https://www.youtube.com/watch?v=OB0quSWlWco" data-title="If We Laugh at AI Memes, We Get SLAPPED! 💀">▶ 播放</button><a href="https://www.youtube.com/watch?v=OB0quSWlWco" target="_blank" rel="noopener">If We Laugh at AI Memes, We Get SLAPPED! 💀</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 4 天前 录得 30.6万 播放、151.0万 订阅 / 0.2 倍、4 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">YouTube 热点检索 · YesSmartyPie Shorts ·
+<a href="https://www.youtube.com/watch?v=OB0quSWlWco" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-8lpf18JCs2s" data-lane="meme">
+<div class="ev-date">12 月 29 日<small>周二</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>3.2万 播放</span><span>2,660 订阅</span><span>12.1×</span><span>哈利波特 / 角色二创</span><span>4 天前</span><span>热度 42</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/8lpf18JCs2s" data-url="https://www.youtube.com/watch?v=8lpf18JCs2s" data-title="harry potter behind the scenes funny ai parody">▶ 播放</button><a href="https://www.youtube.com/watch?v=8lpf18JCs2s" target="_blank" rel="noopener">harry potter behind the scenes funny ai parody</a></h4>
+<p class="ev-explain">角色关系改写与平行剧情，AI 生成演员化镜头。这条在 4 天前 录得 3.2万 播放、2,660 订阅 / 12.1 倍、4 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 从角色关系切入（师徒 / 对手 / 双主角），比复述主线更容易引发站队讨论</p>
+<div class="ev-src">YouTube 热点检索 · Movies pranks  ·
+<a href="https://www.youtube.com/watch?v=8lpf18JCs2s" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-7S1cyfN-ck4" data-lane="meme">
+<div class="ev-date">12 月 28 日<small>周一</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>17.5万 播放</span><span>8,080 订阅</span><span>21.7×</span><span>哈利波特 / 角色二创</span><span>5 天前</span><span>热度 48</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/7S1cyfN-ck4" data-url="https://www.youtube.com/watch?v=7S1cyfN-ck4" data-title="When Potter Met Malfoy | Malfoid AI Fan Film">▶ 播放</button><a href="https://www.youtube.com/watch?v=7S1cyfN-ck4" target="_blank" rel="noopener">When Potter Met Malfoy | Malfoid AI Fan Film</a></h4>
+<p class="ev-explain">角色关系改写与平行剧情，AI 生成演员化镜头。这条在 5 天前 录得 17.5万 播放、8,080 订阅 / 21.7 倍、5 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 从角色关系切入（师徒 / 对手 / 双主角），比复述主线更容易引发站队讨论</p>
+<div class="ev-src">YouTube 热点检索 · Matiel_AI ·
+<a href="https://www.youtube.com/watch?v=7S1cyfN-ck4" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-i-26z4YK9ig" data-lane="meme">
+<div class="ev-date">12 月 28 日<small>周一</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>11.0万 播放</span><span>3,460 订阅</span><span>31.9×</span><span>AI 热梗 / 恶搞短片</span><span>5 天前</span><span>热度 49</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/i-26z4YK9ig" data-url="https://www.youtube.com/watch?v=i-26z4YK9ig" data-title="Sheldon Is Home Alone On Christmas! ( Ai Parody )">▶ 播放</button><a href="https://www.youtube.com/watch?v=i-26z4YK9ig" target="_blank" rel="noopener">Sheldon Is Home Alone On Christmas! ( Ai Parody )</a></h4>
+<p class="ev-explain">热点句式填空 + 卡点节奏 + 一眼可懂的反转。这条在 5 天前 录得 11.0万 播放、3,460 订阅 / 31.9 倍、5 天前，可作为判断该梗是否仍在扩散的实数样本。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 先锁定当下正在扩散的句式或音效，再决定画面；热点窗口通常只有 7–14 天</p>
+<div class="ev-src">YouTube 热点检索 · Big Bang Fan Ai Parody Channel ·
+<a href="https://www.youtube.com/watch?v=i-26z4YK9ig" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-Izyt0UyiOIk" data-lane="tool">
+<div class="ev-date">12 月 24 日<small>周四</small>
+</div>
+<div><div class="ev-data"><span>12 月 24 日</span><span>热度 66</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/Izyt0UyiOIk" data-url="https://www.youtube.com/watch?v=Izyt0UyiOIk" data-title="Turn Sketches and Low-Res Logos into Clean Vectors in Illustrator">▶ 播放</button><a href="https://www.youtube.com/watch?v=Izyt0UyiOIk" target="_blank" rel="noopener">Turn Sketches and Low-Res Logos into Clean Vectors in Illustrator</a></h4>
+<p class="ev-explain">YouTube 在 12 月 24 日 收录这条「设计工具与创作流程」方向动态；当期热度分 66。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · Adobe Creative Cloud ·
+<a href="https://www.youtube.com/watch?v=Izyt0UyiOIk" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-GNVNTBHc0ZaeGlaa0Fac2VR-oc-5" data-lane="tool">
+<div class="ev-date">12 月 18 日<small>周五</small>
+</div>
+<div><div class="ev-data"><span>12 月 18 日</span><span>热度 67</span><span>Rank #10</span></div>
+<h4><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE1OaHFyNFh5ZEJRWUpMWl9XR21FN2pSV0ViZnJTMXJaWUxzaEVGc3p5aE1SbmZtVGVyeF9qMGN0T0xtdUpVUGNVNTBHc0ZaeGlaa0Fac2VR?oc=5" target="_blank" rel="noopener">Meta just released an AI video model for creators. 🎬 It’s called Muse Video 2 on Higgsfield, and as a UGC creator I had to test it on the content I actually make. One simple senten</a></h4>
+<p class="ev-explain">Instagram（转引） 在 12 月 18 日 收录这条「AI 创意视频」方向动态；当期热度分 67，公开指标为 Rank #10。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">Instagram（转引） · 公开报道转引 ·
+<a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE1OaHFyNFh5ZEJRWUpMWl9XR21FN2pSV0ViZnJTMXJaWUxzaEVGc3p5aE1SbmZtVGVyeF9qMGN0T0xtdUpVUGNVNTBHc0ZaeGlaa0Fac2VR?oc=5" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-R1lxb21EMlYyLVF1eTVOUzA-oc-5" data-lane="tool">
+<div class="ev-date">12 月 16 日<small>周三</small>
+</div>
+<div><div class="ev-data"><span>12 月 16 日</span><span>热度 67</span><span>Rank #12</span></div>
+<h4><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBsZk5ZODJ0NHROZDBYUHh3VkJvd2dnY0YzSkJGcXRZVG9XdzdHMlJQRW5KY2VTVDA1NlpXUmlSQU0zLWo5aldIblpjaHUwQjF6cXUtTDg0R1lxb21EMlYyLVF1eTVOUzA?oc=5" target="_blank" rel="noopener">What if the biggest benefit of AI video editing has nothing to do with editing? Our CEO, Chris Savage, breaks down his own AI video workflow and why it might change the way you thi</a></h4>
+<p class="ev-explain">TikTok（转引） 在 12 月 16 日 收录这条「AI 创意视频」方向动态；当期热度分 67，公开指标为 Rank #12。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">TikTok（转引） · 公开报道转引 ·
+<a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBsZk5ZODJ0NHROZDBYUHh3VkJvd2dnY0YzSkJGcXRZVG9XdzdHMlJQRW5KY2VTVDA1NlpXUmlSQU0zLWo5aldIblpjaHUwQjF6cXUtTDg0R1lxb21EMlYyLVF1eTVOUzA?oc=5" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-GIxcW9fQTJFcnRCVm8tZkNR-oc-5" data-lane="tool">
+<div class="ev-date">12 月 14 日<small>周一</small>
+<span class="sticker st-coral" style="margin-top:6px">大热点</span></div>
+<div><div class="ev-data"><span>12 月 14 日</span><span>热度 79</span><span>Rank #4</span></div>
+<h4><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rQmpZbVBVaUlvbVpSbkV5NGVXb1c1V29ENmRZQjNaMjhWUkpTV3FpLVYzektwUjJKS0R2ZzZNZkdQVm9VcGIxcW9fQTJFcnRCVm8tZkNR?oc=5" target="_blank" rel="noopener">Kling 4.5 Preview is LIVE on Higgsfield. Next-level animation in anime, 2D and stylized 3D, with hand-drawn timing and impact. &gt; Up to 45 seconds in one generation &gt; Realistic phys</a></h4>
+<p class="ev-explain">Instagram（转引） 在 12 月 14 日 收录这条「AI 创意视频」方向动态；当期热度分 79，公开指标为 Rank #4。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">Instagram（转引） · 公开报道转引 ·
+<a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rQmpZbVBVaUlvbVpSbkV5NGVXb1c1V29ENmRZQjNaMjhWUkpTV3FpLVYzektwUjJKS0R2ZzZNZkdQVm9VcGIxcW9fQTJFcnRCVm8tZkNR?oc=5" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article></div></details><details class="month-block"><summary>2026 年 11 月<small>5 条已收录</small></summary><div class="ev-list"><article class="ev" id="ev-tube-com-watch-v-4t4tOgVd8Kk" data-lane="tool">
+<div class="ev-date">11 月 20 日<small>周五</small>
+</div>
+<div><div class="ev-data"><span>11 月 20 日</span><span>热度 23</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/4t4tOgVd8Kk" data-url="https://www.youtube.com/watch?v=4t4tOgVd8Kk" data-title="How to Make Al Videos With Consistent Characters (Step by step)">▶ 播放</button><a href="https://www.youtube.com/watch?v=4t4tOgVd8Kk" target="_blank" rel="noopener">How to Make Al Videos With Consistent Characters (Step by step)</a></h4>
+<p class="ev-explain">YouTube 在 11 月 20 日 收录这条「AI 创意视频」方向动态；当期热度分 23。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · Luma ·
+<a href="https://www.youtube.com/watch?v=4t4tOgVd8Kk" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-JUw5HzSgHgU" data-lane="tool">
+<div class="ev-date">11 月 18 日<small>周三</small>
+</div>
+<div><div class="ev-data"><span>11 月 18 日</span><span>热度 21</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/JUw5HzSgHgU" data-url="https://www.youtube.com/watch?v=JUw5HzSgHgU" data-title="What is Your Creative Update? | Adobe MAX 2026 | Adobe Creative Cloud">▶ 播放</button><a href="https://www.youtube.com/watch?v=JUw5HzSgHgU" target="_blank" rel="noopener">What is Your Creative Update? | Adobe MAX 2026 | Adobe Creative Cloud</a></h4>
+<p class="ev-explain">YouTube 在 11 月 18 日 收录这条「设计工具与创作流程」方向动态；当期热度分 21。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · Adobe Creative Cloud ·
+<a href="https://www.youtube.com/watch?v=JUw5HzSgHgU" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-DhzxCI8ZlOY" data-lane="tool">
+<div class="ev-date">11 月 11 日<small>周三</small>
+</div>
+<div><div class="ev-data"><span>11 月 11 日</span><span>热度 35</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/DhzxCI8ZlOY" data-url="https://www.youtube.com/watch?v=DhzxCI8ZlOY" data-title="Luma - Create a campaign without leaving ChatGPT or Claude">▶ 播放</button><a href="https://www.youtube.com/watch?v=DhzxCI8ZlOY" target="_blank" rel="noopener">Luma - Create a campaign without leaving ChatGPT or Claude</a></h4>
+<p class="ev-explain">YouTube 在 11 月 11 日 收录这条「AI 模型与智能体」方向动态；当期热度分 35。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · Luma ·
+<a href="https://www.youtube.com/watch?v=DhzxCI8ZlOY" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-HTGP4WTUPh8" data-lane="tool">
+<div class="ev-date">11 月 11 日<small>周三</small>
+</div>
+<div><div class="ev-data"><span>11 月 11 日</span><span>热度 29</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/HTGP4WTUPh8" data-url="https://www.youtube.com/watch?v=HTGP4WTUPh8" data-title="How to Make Realistic AI Films (Full Guide)">▶ 播放</button><a href="https://www.youtube.com/watch?v=HTGP4WTUPh8" target="_blank" rel="noopener">How to Make Realistic AI Films (Full Guide)</a></h4>
+<p class="ev-explain">YouTube 在 11 月 11 日 收录这条「AI 创意视频」方向动态；当期热度分 29。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · Luma ·
+<a href="https://www.youtube.com/watch?v=HTGP4WTUPh8" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-nnZtTiQFWGo" data-lane="tool">
+<div class="ev-date">11 月 6 日<small>周五</small>
+</div>
+<div><div class="ev-data"><span>11 月 6 日</span><span>热度 47</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/nnZtTiQFWGo" data-url="https://www.youtube.com/watch?v=nnZtTiQFWGo" data-title="Try the Luma MCP for Claude and ChatGPT">▶ 播放</button><a href="https://www.youtube.com/watch?v=nnZtTiQFWGo" target="_blank" rel="noopener">Try the Luma MCP for Claude and ChatGPT</a></h4>
+<p class="ev-explain">YouTube 在 11 月 06 日 收录这条「AI 模型与智能体」方向动态；当期热度分 47。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · Luma ·
+<a href="https://www.youtube.com/watch?v=nnZtTiQFWGo" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article></div></details><details class="month-block"><summary>2026 年 10 月<small>5 条已收录</small></summary><div class="ev-list"><article class="ev" id="ev-tube-com-watch-v-kAyslsGSxnQ" data-lane="tool">
+<div class="ev-date">10 月 30 日<small>周五</small>
+</div>
+<div><div class="ev-data"><span>10 月 30 日</span><span>热度 9</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/kAyslsGSxnQ" data-url="https://www.youtube.com/watch?v=kAyslsGSxnQ" data-title="ElevenLabs x OpenRouter: Live-casting an LLM Battle Royale">▶ 播放</button><a href="https://www.youtube.com/watch?v=kAyslsGSxnQ" target="_blank" rel="noopener">ElevenLabs x OpenRouter: Live-casting an LLM Battle Royale</a></h4>
+<p class="ev-explain">YouTube 在 10 月 30 日 收录这条「AI 创意视频」方向动态；当期热度分 9。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · ElevenLabs ·
+<a href="https://www.youtube.com/watch?v=kAyslsGSxnQ" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-LfM96HcSaGc" data-lane="tool">
+<div class="ev-date">10 月 30 日<small>周五</small>
+</div>
+<div><div class="ev-data"><span>10 月 30 日</span><span>热度 9</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/LfM96HcSaGc" data-url="https://www.youtube.com/watch?v=LfM96HcSaGc" data-title="Introducing SFX v3 for developers">▶ 播放</button><a href="https://www.youtube.com/watch?v=LfM96HcSaGc" target="_blank" rel="noopener">Introducing SFX v3 for developers</a></h4>
+<p class="ev-explain">YouTube 在 10 月 30 日 收录这条「AI 创意视频」方向动态；当期热度分 9。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · ElevenLabs ·
+<a href="https://www.youtube.com/watch?v=LfM96HcSaGc" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-RsWbRcSVBCo" data-lane="tool">
+<div class="ev-date">10 月 29 日<small>周四</small>
+</div>
+<div><div class="ev-data"><span>10 月 29 日</span><span>热度 11</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/RsWbRcSVBCo" data-url="https://www.youtube.com/watch?v=RsWbRcSVBCo" data-title="Change an ad’s outfit and location in Luma">▶ 播放</button><a href="https://www.youtube.com/watch?v=RsWbRcSVBCo" target="_blank" rel="noopener">Change an ad’s outfit and location in Luma</a></h4>
+<p class="ev-explain">YouTube 在 10 月 29 日 收录这条「AI 创意视频」方向动态；当期热度分 11。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · Luma ·
+<a href="https://www.youtube.com/watch?v=RsWbRcSVBCo" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-xujMt35yYlE" data-lane="tool">
+<div class="ev-date">10 月 23 日<small>周五</small>
+</div>
+<div><div class="ev-data"><span>10 月 23 日</span><span>热度 23</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/xujMt35yYlE" data-url="https://www.youtube.com/watch?v=xujMt35yYlE" data-title="Try Kling 4.0 in Luma">▶ 播放</button><a href="https://www.youtube.com/watch?v=xujMt35yYlE" target="_blank" rel="noopener">Try Kling 4.0 in Luma</a></h4>
+<p class="ev-explain">YouTube 在 10 月 23 日 收录这条「AI 创意视频」方向动态；当期热度分 23。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · Luma ·
+<a href="https://www.youtube.com/watch?v=xujMt35yYlE" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article><article class="ev" id="ev-tube-com-watch-v-FoPxRVd3pEk" data-lane="tool">
+<div class="ev-date">10 月 20 日<small>周二</small>
+</div>
+<div><div class="ev-data"><span>10 月 20 日</span><span>热度 11</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/FoPxRVd3pEk" data-url="https://www.youtube.com/watch?v=FoPxRVd3pEk" data-title="Luma - See the art direction on the product">▶ 播放</button><a href="https://www.youtube.com/watch?v=FoPxRVd3pEk" target="_blank" rel="noopener">Luma - See the art direction on the product</a></h4>
+<p class="ev-explain">YouTube 在 10 月 20 日 收录这条「AI 创意视频」方向动态；当期热度分 11。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · Luma ·
+<a href="https://www.youtube.com/watch?v=FoPxRVd3pEk" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article></div></details><details class="month-block"><summary>2026 年 9 月<small>1 条已收录</small></summary><div class="ev-list"><article class="ev" id="ev-tube-com-watch-v-JJtNmD5iVCw" data-lane="tool">
+<div class="ev-date">9 月 25 日<small>周五</small>
+</div>
+<div><div class="ev-data"><span>9 月 25 日</span><span>热度 11</span></div>
+<h4><button class="ev-play" type="button" data-play="https://www.youtube.com/embed/JJtNmD5iVCw" data-url="https://www.youtube.com/watch?v=JJtNmD5iVCw" data-title="Midjourney&#x27;s New Edit Model">▶ 播放</button><a href="https://www.youtube.com/watch?v=JJtNmD5iVCw" target="_blank" rel="noopener">Midjourney&#x27;s New Edit Model</a></h4>
+<p class="ev-explain">YouTube 在 09 月 25 日 收录这条「AI 创意视频」方向动态；当期热度分 11。</p>
+<p class="ev-rel"><b>跟做视频的关系</b> 把它当作当期工具或模型的一手样本：先记录画面、节奏与生成限制，再用同一条提示词或镜头做一次可对照的复现。</p>
+<div class="ev-src">YouTube · Midjourney ·
+<a href="https://www.youtube.com/watch?v=JJtNmD5iVCw" target="_blank" rel="noopener">打开原条目 ↗</a></div>
+</div></article></div></details></div>
+</div></section>
+
+<section id="history"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Cross-issue tracking</span>
+<h2>YouTube / B 站历史热点</h2>
+<p>按 URL 跨期追踪最近 14 期快照，保留在榜期数、峰值播放与最高播放/订阅倍数。</p></div></div>
+<div class="panel" style="overflow-x:auto"><table class="hist-table">
+<thead><tr><th>视频</th><th>频道</th><th>峰值播放</th><th>最高倍数</th><th>在榜</th><th>首见 → 末见</th></tr></thead>
+<tbody><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/7S1cyfN-ck4" data-url="https://www.youtube.com/watch?v=7S1cyfN-ck4" data-title="When Potter Met Malfoy | Malfoid AI Fan Film" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=7S1cyfN-ck4" target="_blank" rel="noopener">When Potter Met Malfoy | Malfoid AI Fan Film</a></td>
+<td>Matiel_AI</td><td class="num">17.5万</td>
+<td class="num">21.7×</td><td class="num">5 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/8lpf18JCs2s" data-url="https://www.youtube.com/watch?v=8lpf18JCs2s" data-title="harry potter behind the scenes funny ai parody" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=8lpf18JCs2s" target="_blank" rel="noopener">harry potter behind the scenes funny ai parody</a></td>
+<td>Movies pranks </td><td class="num">3.2万</td>
+<td class="num">12.1×</td><td class="num">5 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/KuOjC502_e4" data-url="https://www.youtube.com/watch?v=KuOjC502_e4" data-title="harry potter deleted scenes funny ai parody" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=KuOjC502_e4" target="_blank" rel="noopener">harry potter deleted scenes funny ai parody</a></td>
+<td>Movies pranks </td><td class="num">2.1万</td>
+<td class="num">7.9×</td><td class="num">5 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/jnnYaCQCz7E" data-url="https://www.youtube.com/watch?v=jnnYaCQCz7E" data-title="Drarry | A Christmas HONK-HONK-HONKventure | Harry Potter AI Fan Film" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=jnnYaCQCz7E" target="_blank" rel="noopener">Drarry | A Christmas HONK-HONK-HONKventure | Harry Potter AI Fan</a></td>
+<td>Bezexa</td><td class="num">2.0万</td>
+<td class="num">7.8×</td><td class="num">5 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/OB0quSWlWco" data-url="https://www.youtube.com/watch?v=OB0quSWlWco" data-title="If We Laugh at AI Memes, We Get SLAPPED! 💀" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=OB0quSWlWco" target="_blank" rel="noopener">If We Laugh at AI Memes, We Get SLAPPED! 💀</a></td>
+<td>YesSmartyPie Shorts</td><td class="num">30.6万</td>
+<td class="num">0.2×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/YlLtShfDWZI" data-url="https://www.youtube.com/watch?v=YlLtShfDWZI" data-title="UFC Sorting Ceremony | AI Parody" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=YlLtShfDWZI" target="_blank" rel="noopener">UFC Sorting Ceremony | AI Parody</a></td>
+<td>Cage Culture</td><td class="num">18.3万</td>
+<td class="num">0.8×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/i-26z4YK9ig" data-url="https://www.youtube.com/watch?v=i-26z4YK9ig" data-title="Sheldon Is Home Alone On Christmas! ( Ai Parody )" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=i-26z4YK9ig" target="_blank" rel="noopener">Sheldon Is Home Alone On Christmas! ( Ai Parody )</a></td>
+<td>Big Bang Fan Ai Parody Channel</td><td class="num">11.0万</td>
+<td class="num">31.9×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/ci07FdY_BCw" data-url="https://www.youtube.com/watch?v=ci07FdY_BCw" data-title="THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parody" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=ci07FdY_BCw" target="_blank" rel="noopener">THE WAY OF THE GRIFTER | Trump Kung Fu Movie Parody</a></td>
+<td>Mr. Newberger&#x27;s AI Funnies</td><td class="num">7.2万</td>
+<td class="num">0.3×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/4FYLhaVpuYU" data-url="https://www.youtube.com/watch?v=4FYLhaVpuYU" data-title="The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI Cinematic)" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=4FYLhaVpuYU" target="_blank" rel="noopener">The Golden Pharaoh Queen | Epic Ancient Egypt Dance Ritual (AI C</a></td>
+<td>AIArtDen</td><td class="num">264</td>
+<td class="num">6.3×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/PNP3xLJublk" data-url="https://www.youtube.com/watch?v=PNP3xLJublk" data-title="new Gilla ai meme 👀👀👀👀👀👀👀👀👀👀👀👀👀👀👀👀🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=PNP3xLJublk" target="_blank" rel="noopener">new Gilla ai meme 👀👀👀👀👀👀👀👀👀👀👀👀👀👀👀👀🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥</a></td>
+<td>foxxoyt </td><td class="num">70</td>
+<td class="num">0.2×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/ConAeii-SLk" data-url="https://www.youtube.com/watch?v=ConAeii-SLk" data-title="You Wake Up in Ancient Egypt With AI on Your Phone" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=ConAeii-SLk" target="_blank" rel="noopener">You Wake Up in Ancient Egypt With AI on Your Phone</a></td>
+<td>Sciencionary</td><td class="num">22</td>
+<td class="num">0.1×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr><tr><td><button class="hist-play" type="button" data-play="https://www.youtube.com/embed/O5mOgPnXfWc" data-url="https://www.youtube.com/watch?v=O5mOgPnXfWc" data-title="Pharaoh&#x27;s Harvest | AI Short Film of Ancient Egypt" title="播放">▶</button> <a href="https://www.youtube.com/watch?v=O5mOgPnXfWc" target="_blank" rel="noopener">Pharaoh&#x27;s Harvest | AI Short Film of Ancient Egypt</a></td>
+<td>Leonardo da Alien</td><td class="num">19</td>
+<td class="num">0.1×</td><td class="num">4 期</td>
+<td>2026-12-31 → 2027-01-02</td></tr></tbody></table></div>
+</div></section>
+
+<footer><div class="wrap foot-bottom">
+<span>© 2027 信号笔记 · Shen Qi · Digital Media Art · 独立项目</span>
+<span>所有日期、播放与订阅数均为公开抓取快照；热点状态由指标阈值判定</span>
+</div></footer>
+
+<div id="modal"><div style="width:min(1080px,100%);position:relative">
+<button id="modalClose" type="button" class="player-close">×</button>
+<div id="modalFrame" style="aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)"></div>
+<div id="modalTitle" style="margin-top:12px;color:#F5F2EB;font-size:13px;font-weight:700;text-align:center"></div>
+<div id="modalBar"><a id="modalOut" target="_blank" rel="noopener">↗ 在平台观看原视频</a><span id="modalNote"></span></div>
+</div></div>
+
+<script>
+var theme=localStorage.getItem('sn-theme')||'dark';
+document.documentElement.dataset.theme=theme;
+document.getElementById('themeBtn').onclick=function(){
+ theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;
+ localStorage.setItem('sn-theme',theme);
+};
+var laneBtns=document.querySelectorAll('#laneSwitch .lane-btn');
+laneBtns.forEach(function(b){b.onclick=function(){
+ laneBtns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ var lane=b.dataset.lane;
+ document.querySelectorAll('.axis-ev,.ev').forEach(function(el){
+  el.style.display=(lane==='all'||el.dataset.lane===lane)?'':'none';
+ });
+ document.querySelectorAll('.axis-month').forEach(function(mo){
+  var vis=mo.querySelectorAll('.axis-ev:not([style*="display: none"])');
+  var emp=mo.querySelector('.axis-empty');
+  if(emp)emp.style.display=vis.length?'none':'block';
+ });
+};});
+var modal=document.getElementById('modal'),mFrame=document.getElementById('modalFrame'),mTitle=document.getElementById('modalTitle'),
+ mOut=document.getElementById('modalOut'),mNote=document.getElementById('modalNote');
+function canEmbed(){
+ try{
+  if(location.protocol!=='http:'&&location.protocol!=='https:')return false;
+  return window.self===window.top;
+ }catch(err){return false;}
+}
+function openPlayer(embed,title,url){
+ url=url||embed;if(!url)return;
+ if(embed){
+  mFrame.innerHTML='<iframe src="'+embed+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+ }else{
+  mFrame.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#F5F2EB;font-size:13px;padding:20px;text-align:center">该条目无可内嵌播放源，请点下方「在平台观看原视频」</div>';
+ }
+ mTitle.textContent=title||'';mOut.href=url;
+ if(!canEmbed()){
+  mNote.textContent='本地预览不支持内嵌平台播放器 → 已尝试在新窗口打开，或点右侧链接';
+  try{window.open(url,'_blank','noopener');}catch(err){}
+ }else{mNote.textContent='';}
+ modal.style.display='flex';
+}
+function closePlayer(){mFrame.innerHTML='';modal.style.display='none';}
+document.getElementById('modalClose').onclick=closePlayer;
+modal.onclick=function(ev){if(ev.target===modal)closePlayer();};
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closePlayer();});
+document.addEventListener('click',function(ev){
+ var el=ev.target.closest('[data-play]');
+ if(el){ev.preventDefault();openPlayer(el.dataset.play,el.dataset.title,el.dataset.url);}
+});
+</script></body></html>

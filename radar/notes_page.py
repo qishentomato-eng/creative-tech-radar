@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import render
+from . import config, render
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -106,6 +106,11 @@ def render_notes(issue: dict | None = None) -> Path:
     html_text = f"""<!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="我的判断：主观观察与信息流校准记录，每条附来源、数据校验与推翻条件，与自动热点榜完全隔离。">
+<link rel="canonical" href="{e(config.SITE_URL)}notes.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="我的判断 · {e(site_name)}">
+<meta property="og:url" content="{e(config.SITE_URL)}notes.html">
 <title>我的判断 · {e(site_name)}</title>
 <style>{render.CSS}{EXTRA_CSS}</style></head><body>
 

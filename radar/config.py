@@ -4,7 +4,7 @@ SITE_NAME = "信号笔记"
 SITE_NAME_EN = "Signal Notes"
 SITE_TAGLINE = "一份关于海外 AI、创意工具与视觉技术的持续观察"
 SITE_BY = "Shen Qi · Digital Media Art"
-SITE_URL = ""  # e.g. https://shenqi.github.io/creative-tech-radar/
+SITE_URL = "https://qishentomato-eng.github.io/creative-tech-radar/"
 
 TIME_LABEL = "每天 08:00 自动更新（北京时间）"
 

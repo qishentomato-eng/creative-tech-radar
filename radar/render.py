@@ -1137,8 +1137,14 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
     html_text = f"""<!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>{e(issue['site_name'])} · Vol. {issue['issue_no']}</title>
+<meta name="description" content="信号笔记：每日公开抓取 YouTube、B站、TikTok、Instagram、Facebook、X 等平台的 AI 创意视频，按播放、增速、倍数与跨期增长计算热点指数，附可播放视频、新闻快报、分类索引与热点时间线。">
+<link rel="canonical" href="{e(config.SITE_URL)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="信号笔记 · 海外 AI 创意视频每日数据雷达">
+<meta property="og:description" content="每日追踪全平台 AI 创意视频热点，客观数据榜 + 可播放视频 + 热点时间线。">
+<meta property="og:url" content="{e(config.SITE_URL)}">
+<meta name="twitter:card" content="summary_large_image">
+<title>信号笔记 · 海外 AI 创意视频每日雷达 Vol. {issue['issue_no']:03d}</title>
 <style>{CSS}</style></head><body>
 
 <header class="nav"><div class="wrap nav-in">

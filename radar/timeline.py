@@ -486,7 +486,11 @@ def render_timeline(data: dict) -> Path:
     page = f"""<!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="description" content="AI 热点创作时间线：按日期追踪海外 AI 创意视频的跨期在榜、播放增量与爆发趋势，数据来自公开抓取快照。">
+<link rel="canonical" href="{e(config.SITE_URL)}timeline.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 热点创作时间线 · {e(data['site_name'])}">
+<meta property="og:url" content="{e(config.SITE_URL)}timeline.html">
 <title>AI 热点创作时间线 · {e(data['site_name'])}</title>
 <style>{render.CSS}{TIMELINE_CSS}</style></head><body>
 

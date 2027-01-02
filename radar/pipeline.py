@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import config, metrics, notes_page, render, score, sources, timeline, viral
+from . import config, metrics, notes_page, render, score, seo, sources, timeline, viral
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -215,6 +215,7 @@ def run() -> dict:
     out = render.render(issue, tl_data)
     tl_out = timeline.render_timeline(tl_data)
     notes_out = notes_page.render_notes(issue)
+    seo.render_seo(issue)
     print(f"Done. Issue #{issue_no} ({date_str} {slot}) -> {out}, {tl_out}, {notes_out}")
     return issue
 
@@ -232,6 +233,7 @@ def render_only() -> Path | None:
     render.render(issue, tl_data)
     out = timeline.render_timeline(tl_data)
     notes_page.render_notes(issue)
+    seo.render_seo(issue)
     print(f"Rendered -> {out}")
     return out
 

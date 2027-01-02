@@ -69,7 +69,8 @@ html[data-theme="light"] header.nav{background:rgba(250,248,242,.94)}
 .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--lime);color:#101208;
  display:grid;place-items:center;font-size:17px;font-weight:900;transform:rotate(-8deg);flex:none}
 .brand small{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--sub);margin-left:4px}
-.nav-links{display:flex;gap:24px;font-size:13px;font-weight:600;color:var(--sub)}
+.nav-links{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--sub);flex:none}
+.nav-links a{white-space:nowrap}
 .nav-links a:hover{color:var(--lime)}
 button.mini{background:transparent;border:1px solid var(--line);color:var(--sub);border-radius:7px;
  padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
@@ -261,6 +262,8 @@ html[data-theme="light"] .past-line{color:#2C2A34}
 .about-stats span{font-size:11px;color:var(--sub)}
 footer{color:var(--sub);padding:30px 0 34px;font-size:11.5px;border-top:1px solid var(--line)}
 .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap;padding-bottom:24px;font-size:11.5px;color:var(--sub)}
+.foot-links a:hover{color:var(--lime)}
 
 #modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(8,8,11,.86);
  backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:24px}
@@ -1176,9 +1179,9 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 
 <header class="nav"><div class="wrap nav-in">
 <a class="brand" href="#top"><span class="brand-mark">✳</span>{e(issue['site_name'])}<small>{e(issue['site_name_en'])}</small></a>
-<nav class="nav-links"><a href="#guide">阅读导览</a><a href="#monitor">数据监测</a>
+<nav class="nav-links"><a href="#monitor">数据监测</a>
 <a href="#headlines">本期头条</a><a href="timeline.html">热点时间线</a><a href="#viral">热点拆解</a>
-<a href="#topics">视频题材</a><a href="#index">分类索引</a><a href="#past">往期</a><a href="#notes">我的判断</a><a href="#method">口径依据</a><a href="#about">关于</a></nav>
+<a href="#index">视频索引</a><a href="#notes">我的判断</a></nav>
 <div class="nav-cta"><button class="mini" id="themeBtn" type="button">暗夜 / 日光</button>
 <a class="btn btn-lime" style="padding:8px 16px" href="#monitor">看监测榜</a></div>
 </div></header>
@@ -1263,7 +1266,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 <footer><div class="wrap foot-bottom">
 <span>© {e(issue['date'][:4])} {e(issue['site_name'])} · {e(issue['site_by'])} · 独立项目</span>
 <span>Imagery from official YouTube / Bluesky / Mastodon thumbnails · X &amp; Instagram via public citations</span>
-</div></footer>
+</div><div class="wrap foot-links"><a href="#guide">阅读导览</a><a href="#topics">视频题材</a><a href="#past">往期存档</a><a href="#method">口径依据</a><a href="#about">关于</a></div></footer>
 
 <div id="modal"><div style="width:min(1080px,100%);position:relative">
 <button id="modalClose" type="button" class="player-close">×</button>

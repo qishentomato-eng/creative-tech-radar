@@ -194,6 +194,14 @@ html[data-theme="light"] .tcard-desc{color:#2C2A34}
 .tab:hover{color:var(--ink);border-color:var(--lime)}
 .tab.on{background:var(--lime);color:#101208;border-color:var(--lime);transform:rotate(-1deg)}
 .tab i{font-style:normal;opacity:.7;margin-left:5px;font-family:ui-monospace,Menlo,monospace;font-size:10.5px}
+.signals-fold{margin-top:28px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 16px}
+.signals-fold summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--sub)}
+.signals-fold summary:hover{color:var(--ink)}
+.signals-list{margin-top:12px;max-height:340px;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.sig-line{font-size:11.5px;line-height:1.45;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sig-line a{color:var(--ink);text-decoration:none}
+.sig-line a:hover{color:var(--lime)}
+.sig-line small{display:block;color:var(--sub);font-size:10.5px;margin-top:2px}
 input.search{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;
  padding:8px 14px;font-size:12px;min-width:230px;font-family:inherit;outline:none}
 input.search::placeholder{color:var(--sub)}
@@ -448,6 +456,7 @@ html[data-theme="light"] .meme-narr{color:#2C2A34}
  .card-grid{grid-template-columns:1fr}
  .hl-thumbs,.tshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .news-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .signals-list{grid-template-columns:1fr}
  input.search{width:100%}.wrap{padding:0 18px}section{padding:46px 0}
  .hero-in{padding:54px 0}.hl-body{padding:20px}.hl-media{padding:14px}
  .past-row{grid-template-columns:1fr;gap:4px}.tcard{padding:16px}
@@ -550,8 +559,18 @@ def _media_metric_line(it: dict) -> str:
     return _metric_line(it)
 
 
+def _cat_for(item: dict):
+    if not item.get("embed"):
+        return "signals", "其他来源线索"
+    for k in analysis.VIDEO_KINDS:
+        if analysis._cat_hit(item, k["words"]):
+            return k["id"], k["label"]
+    return "ai-video", "其他 AI 视频"
+
+
 def _headline(h: dict, idx: int) -> str:
     lead = h["lead"]
+    cat_id, cat_label = _cat_for(lead)
     thumbs = [t for t in h["thumbs"] if t["url"] != lead["url"]][:3]
     main = f"""<div class="hl-main" data-play="{e(lead.get('embed',''))}" data-url="{e(lead['url'])}" data-title="{e(lead['title'])}">
 {_img(lead['thumbnail'], lead.get('thumbnail_fallback',''), lead['title'])}
@@ -581,7 +600,7 @@ def _headline(h: dict, idx: int) -> str:
 <div class="hl-rows">
 <div class="hl-row why"><b>数据判读</b><span>{e(h['judge'])}</span></div>
 <div class="hl-row"><b>观察点</b><span>{e(h['watch'])}</span></div>
-</div><div class="hl-chip"><button class="chip" type="button" data-cat-go="{e(h['category'])}">{e(h['chip'])} →</button></div>
+</div><div class="hl-chip"><button class="chip" type="button" data-cat-go="{e(cat_id)}">{e('进入分类 · ' + cat_label)} →</button></div>
 </div></article>"""
 
 
@@ -871,7 +890,7 @@ def _guide_section(issue: dict, categories: list[dict]) -> str:
         ("03", "热点时间线", "以今天为中心看前后半年，含观察窗口、逐月文字讲解与历史热点", "timeline.html", f"{stats.get('hot', 0)} 条热点"),
         ("04", "热点创作监测", "法老替疼、灭霸、哈利波特等二创簇的扩散讲解，与低粉高赞视频拆解", "#viral", f"{stats.get('clusters', 0)} 簇 · {stats.get('breakouts', 0)} 条破圈"),
         ("05", "视频题材", "把可播放视频按题材聚成小专题，点封面直接看片", "#topics", "按题材看片"),
-        ("06", "分类索引", "全部条目按 6 个互斥分类筛选，支持关键词与来源搜索", "#index", f"{stats.get('total', 0)} 条全量"),
+        ("06", "分类索引", "按视频内容分题材筛选可播视频，支持关键词搜索", "#index", f"{stats.get('video', 0)} 条可播视频"),
         ("07", "往期", "每天一期存档，回看判断与热点是怎么变化的", "#past", f"已存 {len(issue.get('past_issues', []))} 期"),
         ("08", "口径依据", "指标定义、阈值与六平台可得性折叠备查，全部可核验", "#method", "0 密钥 · 0 费用"),
     ]
@@ -880,20 +899,21 @@ def _guide_section(issue: dict, categories: list[dict]) -> str:
 <h3>{e(label)}</h3><p>{e(desc)}</p><span class="guide-foot">{e(foot)} →</span></a>"""
         for num, label, desc, href, foot in steps
     )
+    video_cats = [c for c in categories if c["id"] != "signals"]
     catmap = "".join(
         f"""<button class="catmap" type="button" data-cat-go="{e(c['id'])}">
 <div class="catmap-top"><b>{e(c['label'])}</b><span>{c['count']} 条</span></div>
 <small>{e(c['desc'])}</small><span class="catmap-go">跳到该分类 →</span></button>"""
-        for c in categories
+        for c in video_cats
     )
     return f"""<section id="guide"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Reading guide</span>
-<h2>怎么读这一期</h2><p>先看导览选入口，再看分类地图直接跳到关心的条目；六个内容分类互斥，不会重复计数。</p></div>
+<h2>怎么读这一期</h2><p>先看导览选入口，再按视频题材直接跳到想看的片子；分类看内容，不看来源。</p></div>
 <span style="font-size:11.5px;color:var(--sub);max-width:330px;text-align:right">
 所有数字来自公开抓取快照 · 无密钥、无付费源</span></div>
 <div class="guide-grid">{cards}</div>
-<div class="viral-sub" style="margin-top:24px"><h3>内容分类地图</h3>
-<span>点任意分类可直接筛选下方「分类索引」；X / Instagram 为公开报道转引，单独成类便于核对来源</span></div>
+<div class="viral-sub" style="margin-top:24px"><h3>视频内容分类</h3>
+<span>按题材看可播视频；非视频与公开报道转引收在「分类索引」末项</span></div>
 <div class="catmap-grid">{catmap}</div>
 </div></section>"""
 
@@ -1041,20 +1061,33 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 <div class="hf-m"><span>{e(lead_video['source_label'])} · {e(lead_video['topic'])}</span><span>{lead_video.get('score', lead_video.get('hot_index', 0)):.0f} 分</span></div></div>
 </div>"""
 
+    video_cats = [c for c in categories if c["id"] != "signals" and c["count"] > 0]
+    signal_items = next((c["items"] for c in categories if c["id"] == "signals"), [])
     tabs = "".join(
         f'<button class="tab{" on" if i == 0 else ""}" type="button" data-cat="{e(c["id"])}">'
         f'{e(c["label"])}<i>{c["count"]}</i></button>'
-        for i, c in enumerate(categories) if c["count"] > 0
+        for i, c in enumerate(video_cats)
     )
     desc = "".join(
         f'<span class="cat-desc" data-desc="{e(c["id"])}" style="{"display:inline" if i == 0 else "display:none"}">'
         f'— {e(c["desc"])}</span>'
-        for i, c in enumerate(categories) if c["count"] > 0
+        for i, c in enumerate(video_cats)
     )
-    cards = "".join(_card(x, c["id"]) for c in categories for x in c["items"])
+    cards = "".join(_card(x, c["id"]) for c in video_cats for x in c["items"])
     if not cards:
-        cards = '<div class="empty">本期暂无内容。</div>'
-    initial_cat = next((c["id"] for c in categories if c["count"] > 0), "")
+        cards = '<div class="empty">本期暂无可播放视频。</div>'
+    initial_cat = video_cats[0]["id"] if video_cats else ""
+    signal_lines = "".join(
+        f'<div class="sig-line"><a href="{e(x["url"])}" target="_blank" rel="noopener">'
+        f'{e(x["title"][:88])}</a><small>{e(x.get("source_label", ""))} · {e(x.get("topic", ""))}</small></div>'
+        for x in signal_items
+    )
+    signal_fold = (
+        f'<details class="signals-fold"><summary>其他来源线索 {len(signal_items)} 条'
+        f'（非视频与公开报道转引，不参与上方视频筛选）</summary>'
+        f'<div class="signals-list">{signal_lines}</div></details>'
+        if signal_items else ""
+    )
 
     html_text = f"""<!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8">
@@ -1119,16 +1152,17 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 
 <section id="index"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Clean index</span>
-<h2>分类索引</h2><p>先选分类、再用关键词缩小范围；上方分类地图也可一键跳到这里。{desc}</p></div>
-<input class="search" id="search" type="search" placeholder="搜索标题、来源或关键词…"></div>
+<h2>分类索引</h2><p>按视频内容选题材、再用关键词缩小范围；其他来源线索折叠在下方。{desc}</p></div>
+<input class="search" id="search" type="search" placeholder="搜索视频标题、作者或关键词…"></div>
 <div class="controls"><div class="tabs" id="tabs">{tabs}</div>
 <span style="font-size:11px;color:var(--sub)">标记：<span class="tflag new">NEW</span>本期新出现
-<span class="tflag keep">连续</span>在榜 <span class="tflag cite">转引</span>非原帖直连</span></div>
+<span class="tflag keep">连续</span>在榜</span></div>
 <div class="qchips" id="qchips"><span class="q-label">AI 视频关键词</span>
 {''.join(f'<button class="qchip" data-q="{e(q)}" type="button">{e(q)}</button>' for q in config.VIDEO_CHIPS)}
 </div>
 <div class="card-grid" id="cardList">{cards}</div>
 <div class="more-row"><button class="btn btn-outline" id="moreBtn" type="button">显示更多</button></div>
+{signal_fold}
 </div></section>
 
 {_past_section(issue)}

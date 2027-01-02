@@ -7,6 +7,7 @@ invented: the "news" reads as a factual report of what the data shows today.
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 
 from . import metrics
@@ -222,63 +223,86 @@ def build_headlines(issue: dict, limit: int = 4) -> list[dict]:
     return out
 
 
-# Mutually exclusive, easy-to-scan categories for the index section.
-CATEGORIES = [
+# Video-first, content-based categories for the index section.
+# Non-playable items and public citations are not mixed into video categories.
+VIDEO_KINDS = [
     {
-        "id": "ai-video", "label": "AI 创意视频",
-        "desc": "视频生成模型、AI 短片、动画与 VFX，可就地播放",
-        "match": lambda x: x.get("topic") == "AI 创意视频"
-        and x["source"] not in {"x_mention", "instagram_mention"},
+        "id": "ai-parody", "label": "AI 二创与恶搞",
+        "desc": "角色二创、台词改写、梗与跨界对决，看同一套玩法怎么被复刻",
+        "words": ["parody", "meme", "funny", "spoof", "roast", "prank", "crossover",
+                  "matchup", "vs", "thanos", "avengers", "marvel", "harry potter",
+                  "hogwarts", "pharaoh", "villain", "well well well", "anime",
+                  "luffy", "goku", "naruto", "doraemon", "灭霸", "法老", "恶搞",
+                  "二创", "反派", "配音", "台词"],
     },
     {
-        "id": "social", "label": "海外社媒",
-        "desc": "Bluesky、Mastodon 原帖与 Product Hunt、Hugging Face 动态",
-        "match": lambda x: x["source"] in {"bluesky", "mastodon", "producthunt", "huggingface"},
+        "id": "ai-film", "label": "AI 短片与视觉",
+        "desc": "电影感镜头、动画短片与场景搭建，适合拆光线、运镜和世界观",
+        "words": ["cinematic", "film", "trailer", "animation", "animated", "3d",
+                  "scene", "visual", "camera", "short", "world", "电影", "短片",
+                  "动画", "电影感", "场景", "视觉", "运镜"],
     },
     {
-        "id": "dev", "label": "开源与模型",
-        "desc": "GitHub Trending、Hacker News 与 AI 模型、智能体项目",
-        "match": lambda x: x.get("topic") in {"开发者工具与开源", "AI 模型与智能体"}
-        and x["source"] not in {"bluesky", "mastodon", "producthunt", "huggingface"},
-    },
-    {
-        "id": "design", "label": "设计工具",
-        "desc": "创意软件、界面设计与创作流程",
-        "match": lambda x: x.get("topic") == "设计工具与创作流程"
-        and x["source"] not in {"bluesky", "mastodon", "producthunt", "huggingface"},
-    },
-    {
-        "id": "mentions", "label": "X · IG 转引",
-        "desc": "公开媒体对 X / Instagram 帖子的报道，非原帖直连",
-        "match": lambda x: x["source"] in {"x_mention", "instagram_mention"},
-    },
-    {
-        "id": "industry", "label": "行业观察",
-        "desc": "平台动态、版权与社区讨论",
-        "match": lambda x: x.get("topic") == "行业与社区观察"
-        and x["source"] not in {"bluesky", "mastodon", "producthunt", "huggingface"},
+        "id": "ai-tool", "label": "模型实测与教程",
+        "desc": "新模型效果对比、提示词与可复现工作流，看工具边界怎么推进",
+        "words": ["sora", "veo", "kling", "runway", "luma", "seedance", "higgsfield",
+                  "pika", "demo", "test", "model", "tutorial", "workflow", "prompt",
+                  "comfyui", "diffusion", "editing", "how to", "实测", "教程",
+                  "工作流", "提示词"],
     },
 ]
+_OTHER_CAT = {
+    "id": "ai-video", "label": "其他 AI 视频",
+    "desc": "其余可播放的 AI 创意视频",
+}
+_SIGNAL_CAT = {
+    "id": "signals", "label": "其他来源线索",
+    "desc": "非视频条目与公开报道转引，仅作来源核对",
+}
+
+
+def _cat_hit(item: dict, words: list[str]) -> bool:
+    text = " ".join(str(item.get(k) or "") for k in ("title", "summary", "author", "topic")).lower()
+    for w in words:
+        wl = w.lower()
+        if any("\u4e00" <= ch <= "\u9fff" for ch in wl):
+            if wl in text:
+                return True
+        elif re.search(r"(?<![a-z0-9])" + re.escape(wl) + r"s?(?![a-z0-9])", text):
+            return True
+    return False
 
 
 def build_categories(items: list[dict]) -> list[dict]:
-    """Partition items into clear, non-overlapping categories."""
-    used = set()
+    """Partition items by video content first; non-video / citations go last."""
+    videos = [x for x in items if x.get("embed")]
+    others = [x for x in items if not x.get("embed")]
+    def key(x):
+        return (bool(x.get("is_new")), x.get("score", 0), x.get("views", 0))
+
+    used: set[int] = set()
     result = []
-    for c in CATEGORIES:
-        group = [x for x in items if id(x) not in used and c["match"](x)]
+    for k in VIDEO_KINDS:
+        group = sorted(
+            [x for x in videos if id(x) not in used and _cat_hit(x, k["words"])],
+            key=key, reverse=True,
+        )
         used.update(id(x) for x in group)
-        group.sort(key=lambda x: (bool(x.get("embed")), bool(x.get("is_new")), x["score"]), reverse=True)
         result.append({
-            "id": c["id"], "label": c["label"], "desc": c["desc"],
+            "id": k["id"], "label": k["label"], "desc": k["desc"],
             "count": len(group), "items": group,
         })
-    # Safety net for any item missed by the partition rules.
-    leftover = [x for x in items if id(x) not in used]
-    if leftover:
-        result[0]["items"].extend(leftover)
-        result[0]["count"] += len(leftover)
-    return result
+    rest_v = sorted([x for x in videos if id(x) not in used], key=key, reverse=True)
+    result.append({
+        "id": _OTHER_CAT["id"], "label": _OTHER_CAT["label"], "desc": _OTHER_CAT["desc"],
+        "count": len(rest_v), "items": rest_v,
+    })
+    others.sort(key=key, reverse=True)
+    result.append({
+        "id": _SIGNAL_CAT["id"], "label": _SIGNAL_CAT["label"], "desc": _SIGNAL_CAT["desc"],
+        "count": len(others), "items": others,
+    })
+    return [c for c in result if c["count"] > 0]
 
 
 # Video-topic clusters for the "视频题材" module. Built only from real, playable items.

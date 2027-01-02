@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 
-from . import metrics
+from . import config, metrics
 
 # Human-readable labels for the automatically discovered title tokens.
 TOKEN_LABELS = {
@@ -226,6 +226,11 @@ def build_headlines(issue: dict, limit: int = 4) -> list[dict]:
 # Video-first, content-based categories for the index section.
 # Non-playable items and public citations are not mixed into video categories.
 VIDEO_KINDS = [
+    {
+        "id": "ai-template", "label": "创意模板与跟做",
+        "desc": "扎啤小镇 / 替法老疼 / 雨伞绅士：模板正片与 AI 跟做教程",
+        "words": [w for t in config.CREATIVE_TEMPLATES for w in t["keywords"]],
+    },
     {
         "id": "ai-parody", "label": "AI 二创与恶搞",
         "desc": "角色二创、台词改写、梗与跨界对决，看同一套玩法怎么被复刻",

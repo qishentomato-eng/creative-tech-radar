@@ -111,7 +111,7 @@ HOT_MEME_CLUSTERS = [
         "name": "法老替疼 / 古埃及寓言",
         "short": "法老",
         "queries": ["pharaoh AI", "替法老疼的人"],
-        "keywords": ["pharaoh", "egypt", "法老", "替法老疼", "红绳", "惨叫", "scream"],
+        "keywords": ["pharaoh", "法老", "替法老疼", "pharaoh's pain", "felt pharaoh"],
         "angle": "古埃及壁画视觉 + 痛觉转移设定 + 惨叫被听成配乐的音画错位",
     },
     {
@@ -137,6 +137,49 @@ HOT_MEME_CLUSTERS = [
         "queries": ["AI meme", "AI parody"],
         "keywords": ["meme", "parody", "spoof", "funny", "梗", "二创", "恶搞", "remix"],
         "angle": "热点句式填空 + 卡点节奏 + 一眼可懂的反转",
+    },
+    {
+        "id": "inthistown",
+        "name": "扎啤小镇 / In This Town",
+        "short": "扎啤小镇",
+        "queries": ["in this town AI", "inthistown AI", "in this world roblox AI"],
+        "keywords": ["in this town", "inthistown", "inthisworld", "in this world",
+                     "扎啤小镇", "在这个小镇上", "huss huss", "larpniverse"],
+        "angle": "一句荒诞小镇规则开场 → 人物遭遇 → 升级 → 反转；Roblox 方块人画风，AI 可批量续写",
+    },
+    {
+        "id": "umbrella",
+        "name": "雨伞绅士 / 非凡之爱",
+        "short": "雨伞绅士",
+        "queries": ["No Ordinary Love AI", "antrofrog AI", "雨伞绅士 AI"],
+        "keywords": ["no ordinary love", "antrofrog", "雨伞绅士", "非凡之爱",
+                     "umbrella gentleman", "george and gina"],
+        "angle": "雨中撑伞的浪漫名场面被替换成各种 CP，AI 渲染二创模板",
+    },
+]
+
+# Named creative templates shared by the video-content classifier and monitoring.
+# origin / home_platform are descriptive only; counts are always computed from real items.
+CREATIVE_TEMPLATES = [
+    {
+        "id": "inthistown", "name": "扎啤小镇 / In This Town", "short": "扎啤小镇",
+        "origin": "海外 #inthistown / #inthisworld 方块人规则怪谈短剧，2026.11 起全球刷屏",
+        "home_platform": "TikTok / YouTube Shorts",
+        "keywords": ["in this town", "inthistown", "inthisworld", "in this world",
+                     "扎啤小镇", "在这个小镇上", "huss huss", "larpniverse"],
+    },
+    {
+        "id": "pharaoh", "name": "法老替疼 / 古埃及寓言", "short": "替法老疼",
+        "origin": "古埃及壁画视觉 + 痛觉转移设定的 AI 寓言短剧",
+        "home_platform": "YouTube / B站",
+        "keywords": ["pharaoh", "法老", "替法老疼", "pharaoh's pain"],
+    },
+    {
+        "id": "umbrella", "name": "雨伞绅士 / 非凡之爱", "short": "雨伞绅士",
+        "origin": "antrofrog《No Ordinary Love》雨中撑伞名场面，被替换成各式 CP 二创",
+        "home_platform": "X / B站",
+        "keywords": ["no ordinary love", "antrofrog", "雨伞绅士", "非凡之爱",
+                     "umbrella gentleman", "george and gina"],
     },
 ]
 

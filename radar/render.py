@@ -12,7 +12,7 @@ import html
 import json
 from pathlib import Path
 
-from . import analysis, config, metrics, viral
+from . import analysis, config, metrics, seo, viral
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -1145,6 +1145,7 @@ def render(issue: dict, timeline_data: dict | None = None) -> Path:
 <meta property="og:url" content="{e(config.SITE_URL)}">
 <meta name="twitter:card" content="summary_large_image">
 <title>信号笔记 · 海外 AI 创意视频每日雷达 Vol. {issue['issue_no']:03d}</title>
+{seo.json_ld(issue, 'index')}
 <style>{CSS}</style></head><body>
 
 <header class="nav"><div class="wrap nav-in">

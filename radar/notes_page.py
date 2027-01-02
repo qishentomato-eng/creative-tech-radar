@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import config, render
+from . import config, render, seo
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -112,6 +112,7 @@ def render_notes(issue: dict | None = None) -> Path:
 <meta property="og:title" content="我的判断 · {e(site_name)}">
 <meta property="og:url" content="{e(config.SITE_URL)}notes.html">
 <title>我的判断 · {e(site_name)}</title>
+{seo.json_ld(issue, 'notes', data.get('updated', ''))}
 <style>{render.CSS}{EXTRA_CSS}</style></head><body>
 
 <header class="nav"><div class="wrap nav-in">

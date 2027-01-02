@@ -15,7 +15,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import config, render, viral
+from . import config, render, seo, viral
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -492,6 +492,7 @@ def render_timeline(data: dict) -> Path:
 <meta property="og:title" content="AI 热点创作时间线 · {e(data['site_name'])}">
 <meta property="og:url" content="{e(config.SITE_URL)}timeline.html">
 <title>AI 热点创作时间线 · {e(data['site_name'])}</title>
+{seo.json_ld({'date': str(data.get('generated_at', ''))[:10]}, 'timeline')}
 <style>{render.CSS}{TIMELINE_CSS}</style></head><body>
 
 <header class="nav"><div class="wrap nav-in">
